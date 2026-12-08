@@ -17,7 +17,7 @@ img{max-width:100%;display:block}
 .flagbar{height:6px;background:linear-gradient(90deg,var(--red) 0 50%,var(--green) 50% 100%)}
 
 /* Header */
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid #eadfcb}
+header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #eadfcb}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand-mark{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
@@ -347,4 +347,50 @@ dialog.reader::backdrop{background:rgba(20,18,16,.6)}
   .submenu{display:flex;margin:0;position:static;transform:none;box-shadow:none;background:none;padding:0;min-width:0;gap:1.4rem;text-align:center}
   .submenu a{padding:0}
   .submenu::before{display:none}
+}
+
+/* ---------- Phones & tablets (iOS / Android) ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,input,select,textarea,label{-webkit-tap-highlight-color:rgba(211,47,47,.15);touch-action:manipulation}
+/* 16px minimum stops iPhone from zooming in when a form field is tapped */
+input,select,textarea{font-size:16px;font-weight:400}
+select{-webkit-appearance:none;appearance:none;padding-right:2.4rem;
+  background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231d1b18' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right .9rem center}
+select:focus{background-color:#fff}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}
+/* Notch / rounded-corner safe areas (iPhone landscape, Android cut-outs, home indicator) */
+.wrap{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+footer{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
+dialog.reader{max-height:88vh;max-height:88dvh}
+/* Touch screens have no hover: the Contact menu opens with the ▾ button instead */
+@media (hover:none){
+  .dropdown:hover:not(.open) .submenu{display:none}
+}
+@media (pointer:coarse){
+  .dd-toggle{min-width:36px;min-height:40px;font-size:1rem}
+  .lang button{padding:.55rem .9rem}
+  .menu-btn{min-width:48px;min-height:48px}
+  .chips button,.tabs button{min-height:40px}
+  #navlist a:not(.btn){display:inline-block;padding:.35rem .5rem}
+}
+@media (max-width:1100px) and (pointer:coarse){
+  #navlist{max-height:calc(100dvh - 70px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* "Install the app" banner */
+.install{position:fixed;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:.8rem;
+  background:var(--ink);color:#fff;border-radius:16px;padding:.8rem .9rem;box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:520px;margin:0 auto;animation:slideup .35s ease-out}
+@keyframes slideup{from{transform:translateY(120%)}}
+.install img{width:44px;height:44px;border-radius:10px;flex:none}
+.install p{font-size:.88rem;line-height:1.35;flex:1}
+.install p b{display:block;font-size:.95rem}
+.install .go{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:.55rem 1rem;font:600 .9rem Inter,sans-serif;cursor:pointer;flex:none}
+.install .no{background:none;border:0;color:#bdb6a9;font-size:1.4rem;line-height:1;cursor:pointer;padding:.3rem;min-width:36px;min-height:36px}
+.ios-share{display:inline-block;vertical-align:-3px}
+/* Phones: smaller hero star so the headline is visible on the first screen */
+@media (max-width:600px){
+  .hero{background:linear-gradient(180deg,var(--red) 0 50%,var(--green) 50% 100%)}
+  .hero-inner{padding:2.2rem 0 3rem;gap:1rem}
+  .hero-star{width:92px;justify-self:start}
+  .hero h1{margin:.7rem 0}
 }

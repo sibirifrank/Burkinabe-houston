@@ -51,6 +51,15 @@ Edit `data/team.json` on GitHub (pencil icon) and type each person's name betwee
 
 Photos are optional: upload a square photo to an `images/` folder (Add file → Upload files) and write its path in `"photo"`, e.g. `"photo": "images/president.jpg"`. Without a photo, the person's initials are shown. Committees can be added, removed or renamed in `"commissions"`; positions without a deputy simply have no `"deputy"`.
 
+## Mobile app (Android & iPhone)
+
+The site is a *Progressive Web App*: visitors can install it on their phone's home screen, with the ABH icon, without any app store.
+
+- **Android (Chrome, Samsung Internet):** a banner offers **Installer** after a few seconds; or use the browser menu ⋮ → *Install app / Add to Home screen*.
+- **iPhone / iPad (Safari):** tap **Share** ⎋ → **Sur l'écran d'accueil / Add to Home Screen**. A banner explains this on first visit.
+
+Once installed it opens full screen, and pages already visited (including the latest news) work offline. Files involved: `manifest.webmanifest` (name, colors, icons), `sw.js` (offline cache), `icons/`. After a big change, raise `VERSION` in `sw.js` (e.g. `abh-v2`) so phones refresh their saved copy right away; otherwise they update on the next visit.
+
 ## News sources
 
 Headlines come from the RSS feeds listed at the top of `scripts/fetch-news.mjs`: Lefaso.net, Burkina24, Sidwaya, RFI Afrique (Burkina stories only) and Google News ("Burkina Faso"). Only the headline, a short excerpt and a link to the original article are shown. The page keeps the last 7 days (at most 60 headlines, 15 per source). If a source is down, the others still update and the previous headlines are kept. To add or remove a source, edit the `FEEDS` list.

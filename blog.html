@@ -2,7 +2,18 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d32f2f">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ABH">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Blog & Vlog · Association des Burkinabè de Houston</title>
 <meta name="description" content="Vlogs, articles and daily Burkina Faso news from the Association des Burkinabè de Houston.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,7 +156,8 @@ function openArticle(p){
     el('div', {className:'post-meta'}, el('span', {className:'pill article', textContent:T('Article','p.article')}),
       el('span', {textContent: fmtDate(p.date) + (p.author ? ' · ' + p.author : '')})),
     el('h2', {textContent: pick(p,'title')}), ...body);
-  document.getElementById('reader').showModal();
+  const dlg = document.getElementById('reader');
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); // older iPhones without <dialog>
   history.replaceState(null, '', '#' + p.id);
 }
 document.getElementById('reader').addEventListener('close', () => history.replaceState(null, '', location.pathname));
