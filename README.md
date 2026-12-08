@@ -19,7 +19,7 @@ Static website (no server or database needed) in French and English.
 1. Create a GitHub account and a new repository (e.g. `burkinabe-houston`), then upload all these files, **including the `.github` folder**.
 2. In the repository: **Settings → Pages → Source: Deploy from a branch → `main` / root**. The site is served at **https://burkinabehouston.org** (see *Custom domain* below).
 3. In **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions** (so the daily job can save the news).
-4. Go to **Actions → Daily Burkina Faso news → Run workflow** once to load the first headlines right away. After that it runs by itself every day at about 5:17 AM Houston time.
+4. Go to **Actions → Daily Burkina Faso news & music → Run workflow** once to load the first headlines right away. After that it runs by itself every day at about 5:17 AM Houston time.
 
 > The pages load their data with `fetch()`, so opening `index.html` by double-clicking won't show the news or posts. Use the online site, or preview locally with `python3 -m http.server` and open http://localhost:8000.
 
@@ -44,6 +44,12 @@ Static website (no server or database needed) in French and English.
 ```
 
 For a written article use `"type": "article"` and add `"body"` (and optionally `"body_en"`); separate paragraphs with a blank line (`\n\n`). The `_en` fields are optional: if missing, the French text is shown in English mode too. Each `id` must be unique; it becomes the link to the article (`blog.html#id`).
+
+## Musique du Faso (music player)
+
+The **Musique** tab of the Blog & Vlog page (`blog.html#musique`) plays the newest music videos of Burkinabè artists right on the site, one after another. Every morning the same GitHub job that collects the news also runs `scripts/fetch-music.mjs`: it reads each artist's official YouTube channel, keeps songs released in the last 12 months (up to 4 per artist), skips YouTube Shorts, teasers and videos whose owner blocks playback on other websites, and saves the list in `data/music.json`.
+
+To add or remove an artist, edit `data/music-artists.json`: each line has the artist's name and the ID of their **official** YouTube channel (starts with `UC`; on the channel page: *… → Share channel → Copy channel ID*).
 
 ## Update the organigram
 

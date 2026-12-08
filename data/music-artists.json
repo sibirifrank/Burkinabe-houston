@@ -1,0 +1,18 @@
+{
+  "_help": "Burkinabè artists whose newest YouTube music videos appear in 'Musique du Faso' on the Blog & Vlog page (refreshed daily). To add an artist, add a line with their name and the ID of their OFFICIAL YouTube channel (starts with UC…; on the channel page: … → Share channel → Copy channel ID). To remove one, delete its line.",
+  "artists": [
+    { "name": "Floby",            "channel": "UCngSrQijTyY5hYEr47qOWHg" },
+    { "name": "Tanya",            "channel": "UCyLT7oXyylZPC71-WluCqxA" },
+    { "name": "Smarty",           "channel": "UCENCnYQ9GgWU2yoscbnogoQ" },
+    { "name": "Reman",            "channel": "UCHDR-ejnw-tf3NcHxXGAdtQ" },
+    { "name": "Dez Altino",       "channel": "UCKp1f-iVrtoG5wbohocrqAA" },
+    { "name": "Amzy",             "channel": "UCe3dFlBNm0wnEJEZBlHkA7g" },
+    { "name": "Kayawoto",         "channel": "UC_W_vEW1j7brbHWtwTaXINA" },
+    { "name": "Privat",           "channel": "UCY9waymMam8qGUdJqyLkvFg" },
+    { "name": "Imilo Lechanceux", "channel": "UCrQTbLxzgHNy-2lZ8cQrvxQ" },
+    { "name": "Greg Burkimbila",  "channel": "UCrl2ZwVMf6TM1B2I9I4qpKw" },
+    { "name": "Alif Naaba",       "channel": "UCEsSF4jJBvCjY8z64weCrFg" },
+    { "name": "Bil Aka Kora",     "channel": "UC8Y3p_nY72SeUQgLX9qGMtA" },
+    { "name": "Sana Bob",         "channel": "UCTFS1WW_DUM2-LXNv86bSSw" }
+  ]
+}

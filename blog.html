@@ -68,6 +68,7 @@
     <div class="tabs" role="tablist">
       <button class="on" data-tab="all" data-i18n="tab.all">Tout</button>
       <button data-tab="video" data-i18n="tab.video">Vlogs</button>
+      <button data-tab="music" data-i18n="tab.music">Musique</button>
       <button data-tab="article" data-i18n="tab.article">Articles</button>
       <button data-tab="news" data-i18n="tab.news">Actualités du Faso</button>
     </div>
@@ -81,6 +82,32 @@
       <h2 data-i18n="ps.title">Nos vlogs & articles</h2>
     </div>
     <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section class="blog-sec music-sec" id="music-sec">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:1.4rem">
+      <span class="kicker" data-i18n="ms.kicker">Nouveautés · mise à jour chaque jour</span>
+      <h2 data-i18n="ms.title">Musique du Faso</h2>
+      <p data-i18n="ms.p">Les derniers clips des artistes burkinabè, à écouter directement ici. Les morceaux s'enchaînent automatiquement.</p>
+    </div>
+    <div class="chips" id="artistChips"></div>
+    <div class="music-grid">
+      <div class="player">
+        <div class="player-frame" id="playerFrame"></div>
+        <div class="now">
+          <div class="now-txt"><span class="lbl" id="nowLbl">Prêt à jouer</span><b id="nowTitle">—</b><span id="nowArtist"></span></div>
+          <div class="ctrls">
+            <button type="button" id="prevBtn" aria-label="Précédent"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button type="button" id="ppBtn" class="pp" aria-label="Lecture"><svg id="ppIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+            <button type="button" id="nextBtn" aria-label="Suivant"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <ol class="tracklist" id="tracklist" aria-label="Liste de lecture"></ol>
+    </div>
+    <p class="music-note" data-i18n="ms.note">Vidéos diffusées depuis les chaînes YouTube officielles des artistes. Abonnez-vous à leurs chaînes pour les soutenir !</p>
   </div>
 </section>
 
@@ -119,7 +146,8 @@ window.I18N_EN = {
   "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","nav.contactus.d":"Email, phone, address","nav.org.d":"Board and committees","nav.contact":"Contact","nav.join":"Join",
   "bh.eyebrow":"📹 Blog, vlogs & news","bh.title":"Community life, and news from Faso",
   "bh.p":"Our videos and articles about Burkinabè life in Houston, plus a daily selection of news from Burkina Faso.",
-  "tab.all":"All","tab.video":"Vlogs","tab.article":"Articles","tab.news":"Faso news",
+  "tab.all":"All","tab.video":"Vlogs","tab.music":"Music",
+  "ms.kicker":"New releases · updated daily","ms.title":"Music from Faso","ms.p":"The latest videos from Burkinabè artists, to play right here. Songs play one after another automatically.","ms.ready":"Ready to play","ms.note":"Videos streamed from the artists' official YouTube channels. Subscribe to their channels to support them!","tab.article":"Articles","tab.news":"Faso news",
   "ps.kicker":"From the community","ps.title":"Our vlogs & articles",
   "ns.kicker":"Updated daily","ns.title":"Burkina Faso news","ns.all":"All sources",
   "ns.disc":"Headlines automatically selected from third-party media, with a link to the original article. Their content is the sole responsibility of their publishers and does not reflect the association's positions.",
@@ -201,11 +229,13 @@ function renderNews(){
 function applyTab(){
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.getElementById('news-sec').hidden = !(tab === 'all' || tab === 'news');
-  document.getElementById('posts-sec').hidden = tab === 'news';
+  document.getElementById('posts-sec').hidden = !(tab === 'all' || tab === 'video' || tab === 'article');
+  document.getElementById('music-sec').hidden = !(tab === 'all' || tab === 'music');
   document.querySelectorAll('.post').forEach(c => c.hidden = !(tab === 'all' || tab === c.dataset.type));
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; applyTab(); });
 if (location.hash === '#actualites' || location.hash === '#news') tab = 'news';
+if (location.hash === '#musique' || location.hash === '#music') tab = 'music';
 
 document.addEventListener('langchange', () => { renderPosts(); renderNews(); });
 
@@ -216,6 +246,119 @@ fetch('data/posts.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   if (deep) openArticle(deep);
 }).catch(() => renderPosts());
 loadNews().then(d => { news = d; renderNews(); }).catch(() => { news = 'error'; renderNews(); });
+
+/* ---------- Musique du Faso: on-site player (data/music.json) ---------- */
+const music = { all: [], list: [], i: -1, current: null, artist: 'all', player: null, playing: false, apiPromise: null };
+const $ = id => document.getElementById(id);
+const thumb = (id, q = 'mqdefault') => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+function cleanTitle(t){
+  const a = t.artist.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return t.title.replace(new RegExp(`^\\s*(\\d+\\.\\s*)?${a}\\s*[-–—:]\\s*`, 'i'), '').trim() || t.title;
+}
+function loadYT(){
+  if (music.apiPromise) return music.apiPromise;
+  music.apiPromise = new Promise(resolve => {
+    if (window.YT && YT.Player) return resolve();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev && prev(); resolve(); };
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+  });
+  return music.apiPromise;
+}
+function setPP(playing){
+  music.playing = playing;
+  $('ppIcon').innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+  $('ppBtn').setAttribute('aria-label', playing ? (currentLang()==='en'?'Pause':'Pause') : (currentLang()==='en'?'Play':'Lecture'));
+  document.querySelectorAll('.track').forEach(b => b.classList.toggle('paused', !playing));
+  $('nowLbl').textContent = !music.current ? T('Prêt à jouer','ms.ready') : playing ? (currentLang()==='en'?'Now playing':'En cours de lecture') : (currentLang()==='en'?'Paused':'En pause');
+}
+function showNow(){
+  const t = music.current || music.list[0]; // the song actually loaded, even if a filter hides it
+  $('nowTitle').textContent = t ? cleanTitle(t) : '—';
+  $('nowArtist').textContent = t ? `${t.artist} · ${fmtDate(t.date, {day:'numeric', month:'short', year:'numeric'})}` : '';
+  document.querySelectorAll('.track').forEach((b, k) => { b.classList.toggle('current', k === music.i); b.setAttribute('aria-current', k === music.i ? 'true' : 'false'); });
+  const cur = document.querySelectorAll('.track')[music.i];
+  if (cur){ const list = $('tracklist'); const top = cur.offsetTop - list.offsetTop; if (top < list.scrollTop || top > list.scrollTop + list.clientHeight - cur.offsetHeight) list.scrollTo({top: top - 8, behavior: 'smooth'}); }
+  $('prevBtn').disabled = music.i <= 0; $('nextBtn').disabled = music.i >= music.list.length - 1 && music.i !== -1;
+  if (t && 'mediaSession' in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({ title: cleanTitle(t), artist: t.artist, album: 'Musique du Faso · ABH', artwork: [{src: thumb(t.id, 'hqdefault'), sizes: '480x360', type: 'image/jpeg'}] });
+  }
+}
+function poster(){
+  const t = music.list[0];
+  if (!t){ $('playerFrame').replaceChildren(); return; }
+  const b = el('button', {className: 'poster', type: 'button', ariaLabel: T('Lire','p.play')});
+  b.style.backgroundImage = `url(${thumb(t.id, 'hqdefault')})`;
+  b.innerHTML = '<span class="big-play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>';
+  b.append(el('span', {className: 'poster-label', textContent: `▶ ${currentLang()==='en' ? 'Play all' : 'Tout écouter'} · ${music.list.length} ${currentLang()==='en' ? 'songs' : 'titres'}`}));
+  b.onclick = () => play(0);
+  $('playerFrame').replaceChildren(b);
+}
+async function play(i){
+  if (i < 0 || i >= music.list.length) return;
+  music.i = i; music.current = music.list[i]; showNow();
+  const id = music.list[i].id;
+  if (music.player && music.player.loadVideoById){ music.player.loadVideoById(id); return; }
+  $('playerFrame').replaceChildren(el('div', {id: 'ytPlayer'}));
+  await loadYT();
+  music.player = new YT.Player('ytPlayer', {
+    host: 'https://www.youtube-nocookie.com', videoId: id,
+    playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+    events: {
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) setPP(true);
+        else if (e.data === YT.PlayerState.PAUSED) setPP(false);
+        else if (e.data === YT.PlayerState.ENDED){ setPP(false); if (music.i < music.list.length - 1) play(music.i + 1); }
+      },
+      onError: () => { if (music.i < music.list.length - 1) setTimeout(() => play(music.i + 1), 800); } // removed or blocked video: skip it
+    }
+  });
+}
+$('ppBtn').onclick = () => {
+  if (!music.player) return play(Math.max(0, music.i));
+  music.playing ? music.player.pauseVideo() : music.player.playVideo();
+};
+$('prevBtn').onclick = () => play(music.i - 1);
+$('nextBtn').onclick = () => play(music.i + 1);
+if ('mediaSession' in navigator){
+  try {
+    navigator.mediaSession.setActionHandler('previoustrack', () => play(music.i - 1));
+    navigator.mediaSession.setActionHandler('nexttrack', () => play(music.i + 1));
+  } catch (e) {}
+}
+function renderTracks(){
+  $('tracklist').replaceChildren(...music.list.map((t, k) => {
+    const b = el('button', {className: 'track' + (k === music.i ? ' current' : '') + (music.playing ? '' : ' paused'), type: 'button', onclick: () => play(k)});
+    const th = el('span', {className: 'thumb'}, el('img', {src: thumb(t.id), alt: '', loading: 'lazy'}));
+    th.insertAdjacentHTML('beforeend', '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>');
+    b.append(th, el('span', {className: 't'}, el('b', {textContent: cleanTitle(t)}), el('span', {textContent: `${t.artist} · ${fmtDate(t.date, {month:'short', year:'numeric'})}`})));
+    return el('li', {}, b);
+  }));
+}
+function renderArtists(){
+  const artists = [...new Set(music.all.map(t => t.artist))].sort((a, b) => a.localeCompare(b, 'fr'));
+  $('artistChips').replaceChildren(...['all', ...artists].map(a => el('button', {
+    type: 'button', className: a === music.artist ? 'on' : '', textContent: a === 'all' ? (currentLang()==='en' ? 'All artists' : 'Tous les artistes') : a,
+    onclick: () => {
+      const playingId = music.list[music.i]?.id;
+      music.artist = a;
+      music.list = a === 'all' ? music.all : music.all.filter(t => t.artist === a);
+      music.i = music.list.findIndex(t => t.id === playingId); // keep the current song highlighted if it is still listed
+      renderArtists(); renderTracks(); showNow(); setPP(music.playing); if (!music.player) poster();
+    }})));
+}
+function renderMusic(){
+  if (!music.all.length){
+    $('music-sec').querySelector('.music-grid').replaceChildren(el('div', {className:'empty', textContent: currentLang()==='en' ? 'New songs will appear here after the next daily update.' : 'Les nouveautés apparaîtront ici après la prochaine mise à jour quotidienne.'}));
+    return;
+  }
+  renderArtists(); renderTracks(); showNow(); setPP(music.playing); if (!music.player) poster();
+}
+document.addEventListener('langchange', () => { if (music.all.length) renderMusic(); });
+fetch('data/music.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+  music.all = music.list = d.items || [];
+  renderMusic();
+}).catch(() => { music.all = music.list = []; renderMusic(); });
 applyTab();
 </script>
 </body>
