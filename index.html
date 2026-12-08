@@ -239,7 +239,8 @@
         </label>
       </div>
     </div>
-    <form id="joinForm" class="reveal" novalidate>
+    <!-- data-endpoint: address of the Cloudflare relay that saves members to the private GitHub repo (see worker/SETUP.md) -->
+    <form id="joinForm" class="reveal" novalidate data-endpoint="">
       <h3 data-i18n="f.title">Formulaire d'adhésion</h3>
       <div class="row">
         <label><span data-i18n="f.first">Prénom</span><input name="first" required autocomplete="given-name"></label>
@@ -260,7 +261,10 @@
       </div>
       <label><span data-i18n="f.msg">Comment souhaitez-vous contribuer ?</span><textarea name="msg" rows="3"></textarea></label>
       <label class="check"><input type="checkbox" name="news" checked><span data-i18n="f.news">Je souhaite recevoir les nouvelles et invitations de l'association.</span></label>
+      <!-- Spam trap: hidden from people, bots fill it in -->
+      <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn btn-red" type="submit" data-i18n="f.submit">Envoyer ma demande</button>
+      <p class="privacy" data-i18n="f.privacy">Vos informations servent uniquement au bureau de l'ABH pour gérer votre adhésion. Elles ne sont ni publiées ni partagées. Pour les consulter, les corriger ou les supprimer, contactez-nous.</p>
       <div class="form-msg" id="formMsg" role="status"></div>
     </form>
   </div>
@@ -369,7 +373,7 @@ window.I18N_EN = {
   "j.pick":"Choose your membership:","t1.t":"Student","t1.p":"With a valid student ID","t2.t":"Individual","t2.p":"Access to all programs","t3.t":"Family","t3.p":"Couple and dependent children",
   "yr":"/yr","yr2":"/yr","yr3":"/yr",
   "f.title":"Membership form","f.first":"First name","f.last":"Last name","f.email":"Email","f.phone":"Phone","f.type":"Membership type","f.city":"City / neighborhood",
-  "f.msg":"How would you like to contribute?","f.news":"I'd like to receive news and invitations from the association.","f.submit":"Send my application",
+  "f.msg":"How would you like to contribute?","f.news":"I'd like to receive news and invitations from the association.","f.submit":"Send my application","f.privacy":"Your information is used only by the ABH board to manage your membership. It is never published or shared. To see, correct or delete it, contact us.",
   "d.title":"Support the solidarity fund","d.p":"Every gift helps a family in our community through a hard time. “One hand alone cannot gather flour.”","d.cta":"Donate",
   "ct.kicker":"Contact","ct.title":"Let's stay in touch","ct.p":"A question, an idea, a need? The board will get back to you.",
   "ct.email":"Email","ct.phone":"Phone","ct.addr":"Mailing address","ct.org":"Who keeps the association going? Meet the board members and committee leads.","ct.orgcta":"See the organization chart",
@@ -392,7 +396,6 @@ loadNews().then(d => { teaser = d; renderTeaser(); })
 document.addEventListener('langchange', renderTeaser);
 </script>
 <script>
-// Membership form (front-end only: connect to a form service or email to receive submissions)
 // Membership options: the cards and the form's "Type d'adhésion" field stay in sync.
 const tierSelect = document.querySelector('#joinForm select[name="tier"]');
 const tierRadios = [...document.querySelectorAll('input[name="tierpick"]')];
@@ -408,22 +411,44 @@ tierRadios.forEach(r => r.addEventListener('change', () => {
 tierSelect.addEventListener('change', () => showTier(tierSelect.value));
 document.getElementById('joinForm').addEventListener('reset', () => setTimeout(() => showTier(tierSelect.value)));
 
-document.getElementById('joinForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target, msg = document.getElementById('formMsg');
-  const missing = ['first','last','email'].filter(k => !f[k].value.trim());
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value);
+// Membership form → Cloudflare relay → members.csv in the private GitHub repository.
+const joinForm = document.getElementById('joinForm');
+const formOpened = Date.now();
+const say = (kind, fr, en) => {
+  const msg = document.getElementById('formMsg');
   msg.style.display = 'block';
-  if(missing.length || !emailOk){
-    msg.style.background = '#fde4e4'; msg.style.color = '#a61e1e';
-    msg.textContent = lang === 'en' ? 'Please fill in your first name, last name and a valid email.' : 'Veuillez renseigner votre prénom, nom et un courriel valide.';
-    return;
+  msg.style.background = kind === 'error' ? '#fde4e4' : '';
+  msg.style.color = kind === 'error' ? '#a61e1e' : '';
+  msg.textContent = lang === 'en' ? en : fr;
+};
+joinForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, btn = f.querySelector('button[type=submit]');
+  const missing = ['first','last','email'].filter(k => !f[k].value.trim());
+  if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())){
+    return say('error', 'Veuillez renseigner votre prénom, nom et un courriel valide.', 'Please fill in your first name, last name and a valid email.');
   }
-  msg.style.background = ''; msg.style.color = '';
-  msg.textContent = (lang === 'en' ? 'Thank you, ' : 'Merci, ') + f.first.value.trim() + (lang === 'en'
-    ? '! Your application has been received. A board member will contact you soon. Barka!'
-    : ' ! Votre demande a bien été reçue. Un membre du bureau vous contactera bientôt. Barka !');
-  f.reset();
+  const endpoint = f.dataset.endpoint;
+  if (!endpoint){
+    return say('error', "Les adhésions en ligne seront ouvertes très bientôt. En attendant, contactez le bureau (voir Contact).", 'Online membership will open very soon. Meanwhile, please contact the board (see Contact).');
+  }
+  const first = f.first.value.trim();
+  btn.disabled = true; const label = btn.textContent; btn.textContent = lang === 'en' ? 'Sending…' : 'Envoi en cours…';
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ first, last: f.last.value, email: f.email.value, phone: f.phone.value, tier: f.tier.value,
+        city: f.city.value, msg: f.msg.value, news: f.news.checked, lang, website: f.website.value, t: Date.now() - formOpened })
+    });
+    if (!res.ok) throw new Error(res.status);
+    say('ok', `Merci, ${first} ! Votre demande d'adhésion est bien enregistrée. Un membre du bureau vous contactera bientôt. Barka !`,
+              `Thank you, ${first}! Your membership application has been recorded. A board member will contact you soon. Barka!`);
+    f.reset();
+  } catch (err) {
+    say('error', "Désolé, l'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou contactez le bureau.", "Sorry, your application could not be sent. Check your connection and try again, or contact the board.");
+  } finally {
+    btn.disabled = false; btn.textContent = label;
+  }
 });
 </script>
 </body>

@@ -10,6 +10,7 @@ Static website (no server or database needed) in French and English.
 | `blog.html` | Blog & Vlog page: community videos/articles plus daily Burkina Faso news |
 | `data/posts.json` | **Your vlogs and articles**: edit this to publish |
 | `data/news.json` | Burkina Faso headlines: **updated automatically every day**, don't edit by hand |
+| `worker/` | **Membership database**: relay that saves each application to a private GitHub repo (see `worker/SETUP.md`) |
 | `scripts/fetch-news.mjs` | Script that collects the headlines |
 | `.github/workflows/daily-news.yml` | Runs that script every morning on GitHub |
 | `css/style.css`, `js/*.js` | Shared design and behavior |
@@ -44,6 +45,10 @@ Static website (no server or database needed) in French and English.
 ```
 
 For a written article use `"type": "article"` and add `"body"` (and optionally `"body_en"`); separate paragraphs with a blank line (`\n\n`). The `_en` fields are optional: if missing, the French text is shown in English mode too. Each `id` must be unique; it becomes the link to the article (`blog.html#id`).
+
+## Membership applications (database)
+
+Applications from the membership form are saved as rows of `members.csv` in a **private** repository (`sibirifrank/abh-membres`), through a small free Cloudflare Worker that holds the GitHub key. Member data is never stored in this public repository. Setup and day-to-day use: **[`worker/SETUP.md`](worker/SETUP.md)**. Until the Worker address is set in `index.html` (`data-endpoint`), the form tells visitors that online membership opens soon.
 
 ## Musique du Faso (music player)
 

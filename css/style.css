@@ -524,3 +524,8 @@ section[id],[id="top"]{scroll-margin-top:72px}
 /* Rights notice in the footer */
 .credits{font-size:.8rem;line-height:1.5;color:#8f887c;max-width:62rem;margin:0 0 1.1rem}
 .credits a{color:#bdb6a9}
+
+/* Membership form: spam trap and privacy note */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+form .privacy{font-size:.8rem;color:var(--muted);line-height:1.45}
+form button[disabled]{opacity:.7;cursor:wait}
