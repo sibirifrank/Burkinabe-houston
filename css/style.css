@@ -117,8 +117,6 @@ section{padding:5.5rem 0}
 /* Join */
 .join-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem}
 .tiers{display:grid;gap:1rem}
-.tier{display:flex;justify-content:space-between;align-items:center;background:var(--white);padding:1.2rem 1.4rem;border-radius:var(--radius);box-shadow:var(--shadow);border:2px solid transparent}
-.tier.feat{border-color:var(--green)}
 .tier b{font-family:Fraunces,serif;font-size:1.1rem}
 .tier small{display:block;color:var(--muted)}
 .tier .price{font-family:Fraunces,serif;font-size:1.5rem;color:var(--green-dk);white-space:nowrap}
@@ -447,3 +445,19 @@ dialog.reader{max-height:88vh;max-height:88dvh}
   .submenu,.menu-btn span,.tabs-nav>li>a::after,.navpanel.open{transition:none;animation:none}
 }
 section[id],[id="top"]{scroll-margin-top:72px}
+
+/* Membership options (selectable cards) */
+.tiers-hint{font-weight:600;font-size:.95rem;margin-bottom:-.2rem}
+.tier{position:relative;display:flex;align-items:center;gap:1rem;background:var(--white);padding:1.2rem 1.4rem;border-radius:var(--radius);box-shadow:var(--shadow);
+  border:2px solid transparent;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;-webkit-user-select:none;user-select:none}
+.tier:hover{border-color:#cfe9d8;transform:translateY(-2px)}
+.tier input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tier-txt{flex:1}
+.tick{width:24px;height:24px;border-radius:50%;border:2px solid #c9b99c;flex:none;display:grid;place-items:center;background:#fff;transition:border-color .15s,background .15s}
+.tick::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px);opacity:0;transition:opacity .15s}
+.tier.selected{border-color:var(--green);background:#f2faf5}
+.tier.selected .tick{border-color:var(--green);background:var(--green)}
+.tier.selected .tick::after{opacity:1}
+.tier:has(input:focus-visible){outline:2.5px solid var(--green);outline-offset:3px}
+@media (max-width:600px){.tier{padding:1rem 1.1rem;gap:.8rem}.tier .price{font-size:1.3rem}}
+#joinForm{scroll-margin-top:84px}

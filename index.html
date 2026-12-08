@@ -217,10 +217,26 @@
         <h2 data-i18n="j.title">Rejoignez la famille</h2>
         <p data-i18n="j.p">L'adhésion est ouverte à tous les Burkinabè du Grand Houston et à toute personne qui aime le Burkina Faso. Les cotisations financent la caisse de solidarité et nos activités.</p>
       </div>
-      <div class="tiers">
-        <div class="tier"><div><b data-i18n="t1.t">Étudiant</b><small data-i18n="t1.p">Sur présentation d'une carte étudiante</small></div><span class="price">$25<small data-i18n="yr">/an</small></span></div>
-        <div class="tier feat"><div><b data-i18n="t2.t">Individuel</b><small data-i18n="t2.p">Accès à tous les programmes</small></div><span class="price">$60<small data-i18n="yr2">/an</small></span></div>
-        <div class="tier"><div><b data-i18n="t3.t">Famille</b><small data-i18n="t3.p">Couple et enfants à charge</small></div><span class="price">$100<small data-i18n="yr3">/an</small></span></div>
+      <div class="tiers" role="radiogroup" aria-labelledby="tiersLabel">
+        <p class="tiers-hint" id="tiersLabel" data-i18n="j.pick">Choisissez votre formule :</p>
+        <label class="tier">
+          <input type="radio" name="tierpick" value="student">
+          <span class="tick" aria-hidden="true"></span>
+          <span class="tier-txt"><b data-i18n="t1.t">Étudiant</b><small data-i18n="t1.p">Sur présentation d'une carte étudiante</small></span>
+          <span class="price">$25<small data-i18n="yr">/an</small></span>
+        </label>
+        <label class="tier selected">
+          <input type="radio" name="tierpick" value="individual" checked>
+          <span class="tick" aria-hidden="true"></span>
+          <span class="tier-txt"><b data-i18n="t2.t">Individuel</b><small data-i18n="t2.p">Accès à tous les programmes</small></span>
+          <span class="price">$60<small data-i18n="yr2">/an</small></span>
+        </label>
+        <label class="tier">
+          <input type="radio" name="tierpick" value="family">
+          <span class="tick" aria-hidden="true"></span>
+          <span class="tier-txt"><b data-i18n="t3.t">Famille</b><small data-i18n="t3.p">Couple et enfants à charge</small></span>
+          <span class="price">$100<small data-i18n="yr3">/an</small></span>
+        </label>
       </div>
     </div>
     <form id="joinForm" class="reveal" novalidate>
@@ -349,7 +365,7 @@ window.I18N_EN = {
   "cu4.t":"Masks & music","cu4":"Djembe, balafon, kora and traditional masks set the rhythm of our celebrations.",
   "j.kicker":"Membership","j.title":"Join the family",
   "j.p":"Membership is open to all Burkinabè in Greater Houston and to anyone who loves Burkina Faso. Dues fund the solidarity fund and our activities.",
-  "t1.t":"Student","t1.p":"With a valid student ID","t2.t":"Individual","t2.p":"Access to all programs","t3.t":"Family","t3.p":"Couple and dependent children",
+  "j.pick":"Choose your membership:","t1.t":"Student","t1.p":"With a valid student ID","t2.t":"Individual","t2.p":"Access to all programs","t3.t":"Family","t3.p":"Couple and dependent children",
   "yr":"/yr","yr2":"/yr","yr3":"/yr",
   "f.title":"Membership form","f.first":"First name","f.last":"Last name","f.email":"Email","f.phone":"Phone","f.type":"Membership type","f.city":"City / neighborhood",
   "f.msg":"How would you like to contribute?","f.news":"I'd like to receive news and invitations from the association.","f.submit":"Send my application",
@@ -376,6 +392,21 @@ document.addEventListener('langchange', renderTeaser);
 </script>
 <script>
 // Membership form (front-end only: connect to a form service or email to receive submissions)
+// Membership options: the cards and the form's "Type d'adhésion" field stay in sync.
+const tierSelect = document.querySelector('#joinForm select[name="tier"]');
+const tierRadios = [...document.querySelectorAll('input[name="tierpick"]')];
+function showTier(value){
+  tierRadios.forEach(r => { r.checked = r.value === value; r.closest('.tier').classList.toggle('selected', r.checked); });
+  tierSelect.value = value;
+}
+tierRadios.forEach(r => r.addEventListener('change', () => {
+  showTier(r.value);
+  // On phones the form is further down: bring it into view so people see their choice applied.
+  if (matchMedia('(max-width: 900px)').matches) document.getElementById('joinForm').scrollIntoView({behavior: 'smooth', block: 'start'});
+}));
+tierSelect.addEventListener('change', () => showTier(tierSelect.value));
+document.getElementById('joinForm').addEventListener('reset', () => setTimeout(() => showTier(tierSelect.value)));
+
 document.getElementById('joinForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, msg = document.getElementById('formMsg');
