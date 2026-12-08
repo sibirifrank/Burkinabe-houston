@@ -115,7 +115,7 @@ async function appendRow(env, row) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     const ref = env.GITHUB_BRANCH ? `?ref=${encodeURIComponent(env.GITHUB_BRANCH)}` : '';
     const cur = await fetch(api + ref, { headers });
-    let content = '﻿' + COLUMNS.join(',') + '\n'; // BOM so Excel shows accents correctly
+    let content = '\uFEFF' + COLUMNS.join(',') + '\n'; // BOM so Excel shows accents correctly
     let sha;
     if (cur.ok) {
       const j = await cur.json();
