@@ -2,8 +2,9 @@
 // Fetches Burkina Faso headlines from public RSS feeds and writes data/news.json.
 // Runs daily from .github/workflows/daily-news.yml. No dependencies: Node 20+.
 //
-// Only headlines, a short excerpt and a link back to the original article are kept,
-// so readers go to the publisher's site to read the full story.
+// Copyright: only the headline, the source name, the date and a link to the original
+// article are kept. No article text or photos are copied: readers go to the publisher's
+// site to read the story. Feeds are the publishers' own public RSS feeds.
 //
 //   node scripts/fetch-news.mjs
 //
@@ -22,7 +23,6 @@ const FEEDS = process.env.NEWS_FEEDS ? JSON.parse(process.env.NEWS_FEEDS) : [
   { name: 'Burkina24',   url: 'https://burkina24.com/feed/' },
   { name: 'Sidwaya',     url: 'https://www.sidwaya.info/feed/' },
   { name: 'RFI Afrique', url: 'https://www.rfi.fr/fr/afrique/rss', filter: true },
-  { name: 'Google Actualités', url: 'https://news.google.com/rss/search?q=%22Burkina+Faso%22+when:2d&hl=fr&gl=BF&ceid=BF:fr', google: true },
 ];
 
 const KEEP_DAYS = 7;        // drop items older than this
@@ -62,41 +62,22 @@ function attr(xml, name, attribute) {
   return m ? decode(m[1]) : '';
 }
 
-function truncate(text, n = 220) {
-  if (text.length <= n) return text;
-  return text.slice(0, text.lastIndexOf(' ', n) > 0 ? text.lastIndexOf(' ', n) : n).replace(/[\s,;:.]+$/, '') + '…';
-}
 
-function imageOf(item) {
-  const img = attr(item, 'media:content', 'url') || attr(item, 'media:thumbnail', 'url') ||
-    (/<enclosure[^>]*type=["']image/i.test(item) ? attr(item, 'enclosure', 'url') : '');
-  if (img) return img;
-  const inHtml = decode(tag(item, 'content:encoded') || tag(item, 'description')).match(/<img[^>]+src=["']([^"']+)["']/i);
-  return inHtml ? inHtml[1] : '';
-}
 
 function parseFeed(xml, feed) {
   const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/gi) || [];
   return blocks.map((item) => {
-    let title = stripTags(tag(item, 'title'));
-    let link = stripTags(tag(item, 'link')) || attr(item, 'link', 'href');
-    let source = feed.name;
-    if (feed.google) {
-      // Google News titles look like "Headline - Publisher"; the publisher is also in <source>.
-      const src = stripTags(tag(item, 'source'));
-      if (src) { source = src; title = title.replace(new RegExp(`\\s+-\\s+${src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), ''); }
-    }
+    const title = stripTags(tag(item, 'title'));
+    const link = stripTags(tag(item, 'link')) || attr(item, 'link', 'href');
+    const source = feed.name;
     const rawDate = stripTags(tag(item, 'pubDate') || tag(item, 'dc:date') || tag(item, 'published') || tag(item, 'updated'));
     const date = new Date(rawDate);
-    let excerpt = feed.google ? '' : truncate(stripTags(tag(item, 'description') || tag(item, 'summary')));
-    if (excerpt.toLowerCase().startsWith(title.toLowerCase())) excerpt = '';
     return {
-      title, link, source, excerpt,
-      image: feed.google ? '' : imageOf(item),
+      title, link, source,
       date: isNaN(date) ? null : date.toISOString(),
     };
   }).filter((it) => it.title && /^https?:\/\//.test(it.link))
-    .filter((it) => !feed.filter || KEYWORDS.test(`${it.title} ${it.excerpt}`));
+    .filter((it) => !feed.filter || KEYWORDS.test(it.title));
 }
 
 async function fetchFeed(feed) {
@@ -137,7 +118,8 @@ async function main() {
   const seen = new Set();
   const perSource = {};
   const items = [...fresh, ...previous]
-    .map((it) => ({ ...it, source: canonicalSource(it.source) }))
+    .filter((it) => !/news\.google\./.test(it.link))
+    .map(({ title, link, source, date }) => ({ title, link, source: canonicalSource(source), date }))
     .filter((it) => it.date && new Date(it.date).getTime() >= cutoff && new Date(it.date).getTime() <= Date.now() + 864e5)
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .filter((it) => {

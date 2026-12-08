@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Collects the newest music videos of Burkinabè artists from their official YouTube
-// channels (public RSS feeds, no API key) and writes data/music.json.
+// channels and writes data/music.json. Only YouTube's public interfaces are used:
+// the channel RSS feed and oEmbed. Songs are played on the site through YouTube's
+// official embedded player, and only videos whose owner allows embedding are kept,
+// so artists keep their views, ads and rights.
 // Runs daily from .github/workflows/daily-news.yml. Artists: data/music-artists.json.
 //
 //   node scripts/fetch-music.mjs
@@ -26,13 +29,6 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; community-music-bot/1.0)' }
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const tag = (xml, name) => (xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`)) || [])[1]?.trim() || '';
 
-async function isShort(id) {
-  // youtube.com/shorts/<id> answers 200 for a Short and redirects (303) for a normal video.
-  try {
-    const r = await fetch(`https://www.youtube.com/shorts/${id}`, { method: 'HEAD', redirect: 'manual', headers: UA, signal: AbortSignal.timeout(15000) });
-    return r.status === 200;
-  } catch { return false; }
-}
 
 async function embeddable(id) {
   // oEmbed refuses (401/403) videos whose owner blocked playback on other websites.
@@ -58,7 +54,9 @@ async function artistVideos({ name, channel }) {
     if (!MUSIC.test(title) || NOT_MUSIC.test(title)) continue;
     const key = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     if (seenTitles.has(key)) continue; // e.g. part 1 / part 2 uploads with the same title
-    if (await isShort(id) || !(await embeddable(id))) continue;
+    // The feed links Shorts as youtube.com/shorts/<id>: skip them (not songs).
+    if (/\/shorts\//.test(entry.match(/<link rel="alternate" href="([^"]+)"/)?.[1] || '')) continue;
+    if (!(await embeddable(id))) continue;
     seenTitles.add(key);
     picked.push({ id, title, artist: name, channel, date });
   }

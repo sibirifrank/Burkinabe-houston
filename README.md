@@ -68,7 +68,7 @@ Once installed it opens full screen, and pages already visited (including the la
 
 ## News sources
 
-Headlines come from the RSS feeds listed at the top of `scripts/fetch-news.mjs`: Lefaso.net, Burkina24, Sidwaya, RFI Afrique (Burkina stories only) and Google News ("Burkina Faso"). Only the headline, a short excerpt and a link to the original article are shown. The page keeps the last 7 days (at most 60 headlines, 15 per source). If a source is down, the others still update and the previous headlines are kept. To add or remove a source, edit the `FEEDS` list.
+Headlines come from the publishers' own public RSS feeds listed at the top of `scripts/fetch-news.mjs`: Lefaso.net, Burkina24, Sidwaya and RFI Afrique (Burkina stories only). Only the headline, the source, the date and a link to the original article are shown. The page keeps the last 7 days (at most 60 headlines, 15 per source). If a source is down, the others still update and the previous headlines are kept. To add or remove a source, edit the `FEEDS` list.
 
 ## Custom domain: burkinabehouston.org
 
@@ -83,3 +83,15 @@ The `CNAME` file tells GitHub Pages to serve the site at `burkinabehouston.org`.
 | CNAME | `www` | `sibirifrank.github.io` |
 
 Then in **Settings → Pages**, the custom domain should read `burkinabehouston.org`; tick **Enforce HTTPS** once GitHub offers it (it can take up to a day after DNS is set).
+
+## Copyright & credits
+
+How the site avoids copyright problems:
+
+- **Music videos** are never copied or downloaded. They are played with **YouTube's official embedded player**, straight from each artist's **official channel**, and only when the artist allows embedding (checked daily through YouTube's oEmbed). Views, ads and rights stay with the artists. The player is never hidden or shrunk below YouTube's 200×200 minimum, and audio is never separated from the video. The daily job uses only YouTube's public channel RSS feeds and oEmbed — no scraping.
+- **News**: only the **headline, source, date and a link** to the original article, taken from the publishers' own public RSS feeds. No article text or photos are copied; readers click through to the publisher's site. (Google News is not used: its feeds are for personal use.)
+- **Fonts**: Fraunces and Inter from Google Fonts (SIL Open Font License — free for websites).
+- **Images**: the logo, star, flag drawing, Faso Dan Fani pattern and app icons were drawn for this site in code/SVG. National flags and mottos are not protected by copyright. Emoji are displayed by the visitor's own device.
+- **Texts** on the site were written for the association. Do not paste articles, lyrics or photos from other sites into `data/posts.json`: link to them instead, or ask the author's permission and credit them.
+- **Your own vlogs**: only use music you have the rights to (YouTube may mute or block videos with copyrighted songs).
+- **Takedown requests**: every page footer invites rights holders to write to the association through the Contact section. If a request arrives, remove the artist from `data/music-artists.json` or the outlet from `FEEDS` in `scripts/fetch-news.mjs`.
