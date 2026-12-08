@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organigramme · Association des Burkinabè de Houston</title>
+<meta name="description" content="Organization chart and board of the Association des Burkinabè de Houston.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="flagbar"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Accueil">
+      <span class="brand-mark">
+        <svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true">
+          <rect width="60" height="30" fill="#d32f2f"/><rect y="30" width="60" height="30" fill="#009a44"/>
+          <polygon fill="#fcd116" points="30,17 33.5,26.5 43.5,26.5 35.5,32.5 38.5,42 30,36 21.5,42 24.5,32.5 16.5,26.5 26.5,26.5"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>Burkinabè de Houston</strong><span>Association · ABH</span></span>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navlist').classList.toggle('open')">☰</button>
+      <ul id="navlist">
+        <li><a href="index.html#about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="index.html#programs" data-i18n="nav.programs">Activités</a></li>
+        <li><a href="index.html#events" data-i18n="nav.events">Événements</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog & Vlog</a></li>
+        <li><a href="organigramme.html" class="active" aria-current="page" data-i18n="nav.org">Organigramme</a></li>
+        <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        <li><a class="btn btn-red" style="padding:.5rem 1.1rem;color:#fff" href="index.html#join" data-i18n="nav.join">Adhérer</a></li>
+        <li class="lang" role="group" aria-label="Language">
+          <button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero" style="padding:0">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="oh.eyebrow">🏛️ Notre organisation</span>
+    <h1 data-i18n="oh.title">Organigramme</h1>
+    <p data-i18n="oh.p">Les femmes et les hommes qui font vivre l'association, au service de toute la communauté burkinabè de Houston.</p>
+    <span class="term" id="term" hidden></span>
+  </div>
+</section>
+
+<section class="org-sec">
+  <div class="wrap">
+    <div class="org" id="org"></div>
+    <div class="org-cta">
+      <p data-i18n="oc.p">Vous souhaitez vous engager dans une commission ou contacter un membre du bureau ?</p>
+      <a class="btn btn-red" href="index.html#contact" data-i18n="oc.cta">Contacter le bureau</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">
+      <span>© <span id="yr"></span> Association des Burkinabè de Houston</span>
+      <span>🇧🇫 ❤️ 🇺🇸</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.I18N_EN = {
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization","nav.contact":"Contact","nav.join":"Join",
+  "oh.eyebrow":"🏛️ Our organization","oh.title":"Organization chart",
+  "oh.p":"The women and men who keep the association going, serving the whole Burkinabè community of Houston.",
+  "oc.p":"Would you like to join a committee or contact a board member?","oc.cta":"Contact the board"
+};
+</script>
+<script src="js/site.js"></script>
+<script>
+// Builds the chart from data/team.json. Names are inserted as text, never as HTML.
+const isEn = () => document.documentElement.lang === 'en';
+const L = (o, f) => (isEn() && o[f + '_en']) || o[f] || '';
+const TBC = () => isEn() ? 'To be confirmed' : 'À confirmer';
+const h = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+function initials(name){
+  return name.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+}
+function avatar(p){
+  const a = h('span', 'avatar' + (p.name ? '' : ' empty'));
+  if (p.photo){
+    const img = h('img'); img.src = p.photo; img.alt = p.name || ''; img.loading = 'lazy';
+    img.onerror = () => { img.remove(); a.textContent = initials(p.name || '') || '?'; };
+    a.append(img);
+  } else if (p.name){
+    a.textContent = initials(p.name);
+  } else {
+    a.innerHTML = '<svg width="55%" height="55%" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z"/></svg>';
+  }
+  return a;
+}
+function card(p, kind = ''){
+  const c = h('div', 'pcard ' + kind);
+  const txt = h('div');
+  txt.append(h('span', 'role', L(p, 'role')), h('span', 'name' + (p.name ? '' : ' tbc'), p.name || TBC()));
+  c.append(avatar(p), txt);
+  return c;
+}
+
+let team = null;
+function render(){
+  const org = document.getElementById('org');
+  if (!team) return;
+  const term = L(team, 'term');
+  const t = document.getElementById('term'); t.hidden = !term; t.textContent = term;
+
+  const top = h('div', 'org-top');
+  const ag = h('div', 'assembly');
+  ag.append(h('b', null, L(team.assembly, 'role')), h('span', null, L(team.assembly, 'note')));
+  top.append(ag);
+  if (team.auditors?.length){
+    const aud = h('div', 'auditors'), stack = h('div', 'stack');
+    team.auditors.forEach(p => stack.append(card(p, 'small')));
+    aud.append(h('span', 'dash'), stack);
+    top.append(aud);
+  }
+
+  const branch = h('div', 'branch');
+  (team.executive || []).forEach(p => {
+    const col = h('div', 'col');
+    col.append(card(p));
+    if (p.deputy) col.append(h('div', 'vline short'), card(p.deputy, 'deputy'));
+    branch.append(col);
+  });
+
+  const nodes = [top, h('div', 'vline'), card(team.president, 'lead')];
+  if (branch.children.length) nodes.push(h('div', 'vline'), branch);
+
+  if (team.commissions?.length){
+    const sec = h('div', 'commissions');
+    sec.append(h('h2', null, isEn() ? 'Committees' : 'Commissions'),
+      h('p', 'sub', isEn() ? 'Each committee is led by a chair who reports to the executive board.' : 'Chaque commission est animée par un(e) responsable qui rend compte au bureau exécutif.'));
+    const grid = h('div', 'com-grid');
+    team.commissions.forEach(c => {
+      const el = h('div', 'com');
+      const txt = h('div');
+      txt.append(h('b', null, L(c, 'role')), h('span', 'lbl', (isEn() ? 'Chair: ' : 'Responsable : ')),
+        h('span', 'who' + (c.name ? '' : ' tbc'), c.name || TBC()));
+      el.append(h('span', 'ico', c.icon || '•'), txt);
+      grid.append(el);
+    });
+    sec.append(grid);
+    nodes.push(sec);
+  }
+  org.replaceChildren(...nodes);
+}
+document.addEventListener('langchange', render);
+fetch('data/team.json', {cache: 'no-cache'}).then(r => r.json()).then(d => { team = d; render(); })
+  .catch(() => document.getElementById('org').replaceChildren(h('div', 'empty', isEn() ? 'The organization chart could not be loaded.' : "L'organigramme n'a pas pu être chargé.")));
+</script>
+</body>
+</html>

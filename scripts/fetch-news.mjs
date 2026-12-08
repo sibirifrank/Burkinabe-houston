@@ -28,6 +28,15 @@ const FEEDS = process.env.NEWS_FEEDS ? JSON.parse(process.env.NEWS_FEEDS) : [
 const KEEP_DAYS = 7;        // drop items older than this
 const MAX_ITEMS = 60;       // total items kept in news.json
 const MAX_PER_SOURCE = 15;  // so one outlet doesn't crowd out the others
+// Google News names some outlets differently from their own feeds; merge them.
+const SOURCE_ALIASES = [
+  [/^lefaso\.net\b/i, 'Lefaso.net'],
+  [/^burkina24(\.com)?$/i, 'Burkina24'],
+  [/^sidwaya\b/i, 'Sidwaya'],
+  [/^rfi\b/i, 'RFI Afrique'],
+];
+const canonicalSource = (name) => (SOURCE_ALIASES.find(([re]) => re.test(name)) || [, name])[1];
+
 const KEYWORDS = /burkina|ouagadougou|bobo-dioulasso|faso\b|burkinab/i;
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»',
@@ -128,6 +137,7 @@ async function main() {
   const seen = new Set();
   const perSource = {};
   const items = [...fresh, ...previous]
+    .map((it) => ({ ...it, source: canonicalSource(it.source) }))
     .filter((it) => it.date && new Date(it.date).getTime() >= cutoff && new Date(it.date).getTime() <= Date.now() + 864e5)
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .filter((it) => {

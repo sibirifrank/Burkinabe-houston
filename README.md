@@ -5,6 +5,8 @@ Static website (no server or database needed) in French and English.
 | File | What it is |
 |---|---|
 | `index.html` | Homepage (about, programs, events, culture, membership, contact) |
+| `organigramme.html` | Organization chart (board and committees) |
+| `data/team.json` | **Names of board members**: edit this to update the organigram |
 | `blog.html` | Blog & Vlog page: community videos/articles plus daily Burkina Faso news |
 | `data/posts.json` | **Your vlogs and articles**: edit this to publish |
 | `data/news.json` | Burkina Faso headlines: **updated automatically every day**, don't edit by hand |
@@ -42,6 +44,12 @@ Static website (no server or database needed) in French and English.
 ```
 
 For a written article use `"type": "article"` and add `"body"` (and optionally `"body_en"`); separate paragraphs with a blank line (`\n\n`). The `_en` fields are optional: if missing, the French text is shown in English mode too. Each `id` must be unique; it becomes the link to the article (`blog.html#id`).
+
+## Update the organigram
+
+Edit `data/team.json` on GitHub (pencil icon) and type each person's name between the quotes of `"name"`, for example `"name": "Awa Ouédraogo"`. An empty name shows *À confirmer / To be confirmed*. Put the board's term in `"term"` (e.g. `"Mandat 2025 – 2027"`) and `"term_en"`.
+
+Photos are optional: upload a square photo to an `images/` folder (Add file → Upload files) and write its path in `"photo"`, e.g. `"photo": "images/president.jpg"`. Without a photo, the person's initials are shown. Committees can be added, removed or renamed in `"commissions"`; positions without a deputy simply have no `"deputy"`.
 
 ## News sources
 
