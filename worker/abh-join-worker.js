@@ -30,6 +30,17 @@ export default {
     const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: okOrigin ? 204 : 403, headers: cors });
+    // Opening the relay's address in a browser shows a status check (no secrets, only what is missing).
+    if (request.method === 'GET') {
+      const missing = ['GITHUB_TOKEN', 'GITHUB_REPO', 'ALLOWED_ORIGINS'].filter((k) => !env[k]);
+      return new Response(JSON.stringify({
+        service: 'ABH adhesions relay',
+        ready: missing.length === 0,
+        missing,
+        repo: env.GITHUB_REPO || null,
+        note: missing.length ? 'Add the missing settings under Settings > Variables and secrets, then Deploy.' : 'OK. The website form can send applications here.',
+      }, null, 2), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+    }
     if (request.method !== 'POST') return reply(405, { ok: false, error: 'method' });
     if (!okOrigin) return reply(403, { ok: false, error: 'origin' });
     if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return reply(500, { ok: false, error: 'config' });
