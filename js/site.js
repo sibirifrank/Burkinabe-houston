@@ -21,7 +21,6 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 try{ const saved = localStorage.getItem('abh-lang'); if(saved) lang = saved; }catch(e){}
 setLang(lang);
 
-document.querySelectorAll('#navlist a').forEach(a => a.addEventListener('click', () => document.getElementById('navlist').classList.remove('open')));
 const yrEl = document.getElementById('yr');
 if(yrEl) yrEl.textContent = new Date().getFullYear();
 
@@ -43,15 +42,74 @@ const co = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
 
 
-// Contact drop-down: the ▾ button opens it on touch screens and keyboards.
-document.querySelectorAll('.dd-toggle').forEach(btn => btn.addEventListener('click', e => {
-  e.stopPropagation();
-  const dd = btn.closest('.dropdown');
-  btn.setAttribute('aria-expanded', dd.classList.toggle('open'));
-}));
-document.addEventListener('click', () => document.querySelectorAll('.dropdown.open').forEach(d => {
-  d.classList.remove('open'); d.querySelector('.dd-toggle').setAttribute('aria-expanded', 'false');
-}));
+// ---------- Header navigation ----------
+(() => {
+  const header = document.querySelector('.site-header');
+  const panel = document.getElementById('navlist');
+  const burger = document.querySelector('.menu-btn');
+  if (!header || !panel) return;
+  const mobile = matchMedia('(max-width: 1100px)');
+
+  function setMenu(open) {
+    panel.classList.toggle('open', open);
+    burger?.setAttribute('aria-expanded', open);
+    document.documentElement.classList.toggle('menu-open', open && mobile.matches);
+  }
+  function closeDropdowns() {
+    document.querySelectorAll('.dropdown.open').forEach(d => {
+      d.classList.remove('open'); d.querySelector('.dd-toggle')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+  burger?.addEventListener('click', e => { e.stopPropagation(); setMenu(!panel.classList.contains('open')); });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { setMenu(false); closeDropdowns(); }));
+
+  // Contact drop-down: hover on desktop; the arrow button opens it on touch screens and keyboards.
+  document.querySelectorAll('.dd-toggle').forEach(btn => btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const dd = btn.closest('.dropdown');
+    const open = !dd.classList.contains('open');
+    closeDropdowns();
+    dd.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  }));
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.dropdown')) closeDropdowns();
+    if (panel.classList.contains('open') && !header.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (document.querySelector('.dropdown.open')) { closeDropdowns(); return; }
+    if (panel.classList.contains('open')) { setMenu(false); burger?.focus(); }
+  });
+  mobile.addEventListener?.('change', () => { setMenu(false); closeDropdowns(); });
+
+  // Soft shadow once the page is scrolled.
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // Homepage: highlight the tab of the section currently on screen.
+  const spyLinks = [...document.querySelectorAll('.tabs-nav a[data-spy]')].filter(a => a.getAttribute('href').startsWith('#'));
+  const sections = spyLinks.map(a => document.getElementById(a.dataset.spy)).filter(Boolean);
+  if (sections.length) {
+    const visible = new Set();
+    const mark = () => {
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      const current = atBottom ? sections[sections.length - 1] : sections.filter(s => visible.has(s)).pop();
+      spyLinks.forEach(a => {
+        const on = current && a.dataset.spy === current.id;
+        a.classList.toggle('current', !!on);
+        on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+      });
+    };
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => en.isIntersecting ? visible.add(en.target) : visible.delete(en.target));
+      mark();
+    }, {rootMargin: '-40% 0px -55% 0px'});
+    sections.forEach(s => spy.observe(s));
+    addEventListener('scroll', mark, {passive: true});
+  }
+})();
 
 // ---------- App mode (Android & iOS) ----------
 // Offline support: register the service worker (needs https, which GitHub Pages provides).

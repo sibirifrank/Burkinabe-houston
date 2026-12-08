@@ -2,7 +2,7 @@
 // - Pages, styles, scripts and icons: served from the cache, refreshed in the background.
 // - data/*.json (news, posts, team): fetched fresh when online, cached copy when offline.
 // Bump VERSION whenever you want every phone to drop its old cache.
-const VERSION = 'abh-v1';
+const VERSION = 'abh-v2';
 const SHELL = [
   './', 'index.html', 'blog.html', 'organigramme.html',
   'css/style.css', 'js/site.js', 'js/news.js',

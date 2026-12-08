@@ -17,19 +17,10 @@ img{max-width:100%;display:block}
 .flagbar{height:6px;background:linear-gradient(90deg,var(--red) 0 50%,var(--green) 50% 100%)}
 
 /* Header */
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #eadfcb}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand-mark{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .brand-text strong{display:block;font-family:Fraunces,serif;font-size:1.05rem;line-height:1.1}
 .brand-text span{font-size:.75rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-#navlist{display:flex;gap:1.4rem;list-style:none;align-items:center}
-nav a{text-decoration:none;font-weight:500;font-size:.95rem}
-nav a:hover{color:var(--red)}
-.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:transparent;padding:.3rem .7rem;font:600 .8rem Inter,sans-serif;cursor:pointer}
-.lang button.on{background:var(--ink);color:#fff}
-.menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
 
 .btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-2px)}
@@ -166,11 +157,6 @@ footer a:hover{color:var(--gold)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero-star{animation:none}}
 
-@media (max-width:1100px){
-  .menu-btn{display:block}
-  #navlist{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--sand);padding:1rem;border-bottom:1px solid #eadfcb}
-  #navlist.open{display:flex}
-}
 @media (max-width:900px){
   .hero-inner,.about-grid,.join-grid{grid-template-columns:1fr}
   .hero-star{width:180px;order:-1}
@@ -188,16 +174,6 @@ footer a:hover{color:var(--gold)}
 }
 
 /* ---------- Blog & Vlog page ---------- */
-nav a.active{color:var(--red)}
-/* Contact drop-down menu */
-.dropdown{position:relative;display:flex;align-items:center;gap:.15rem}
-.dd-toggle{background:none;border:0;cursor:pointer;font-size:.8rem;padding:.2rem;color:inherit}
-.submenu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);list-style:none;flex-direction:column;min-width:210px;
-  background:var(--white);border-radius:12px;box-shadow:0 14px 34px rgba(40,25,10,.16);padding:.45rem;margin-top:.6rem;z-index:60}
-.submenu::before{content:"";position:absolute;left:0;right:0;top:-.8rem;height:.8rem}
-.submenu a{display:block;padding:.6rem .85rem;border-radius:8px;white-space:nowrap}
-.submenu a:hover{background:var(--sand)}
-.dropdown:hover .submenu,.dropdown:focus-within .submenu,.dropdown.open .submenu{display:flex}
 .page-hero{background:linear-gradient(180deg,var(--red) 0 50%,var(--green) 50% 100%);color:#fff;position:relative;overflow:hidden}
 .page-hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 22px)}
 .page-hero .wrap{position:relative;z-index:1;padding:4rem 0 3.5rem}
@@ -339,16 +315,6 @@ dialog.reader::backdrop{background:rgba(20,18,16,.6)}
 
 .org-link{margin-top:1.6rem;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted)}
 
-/* Mobile menu: show the Contact sub-items as plain menu entries (kept last so it overrides the drop-down styles) */
-@media (max-width:1100px){
-  .dd-toggle{display:none}
-  .dropdown{display:flex;flex-direction:column;align-items:center}
-  .dropdown>a{display:none}
-  .submenu{display:flex;margin:0;position:static;transform:none;box-shadow:none;background:none;padding:0;min-width:0;gap:1.4rem;text-align:center}
-  .submenu a{padding:0}
-  .submenu::before{display:none}
-}
-
 /* ---------- Phones & tablets (iOS / Android) ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,input,select,textarea,label{-webkit-tap-highlight-color:rgba(211,47,47,.15);touch-action:manipulation}
@@ -362,19 +328,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}
 .wrap{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 footer{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
 dialog.reader{max-height:88vh;max-height:88dvh}
-/* Touch screens have no hover: the Contact menu opens with the ▾ button instead */
-@media (hover:none){
-  .dropdown:hover:not(.open) .submenu{display:none}
-}
 @media (pointer:coarse){
-  .dd-toggle{min-width:36px;min-height:40px;font-size:1rem}
-  .lang button{padding:.55rem .9rem}
-  .menu-btn{min-width:48px;min-height:48px}
   .chips button,.tabs button{min-height:40px}
-  #navlist a:not(.btn){display:inline-block;padding:.35rem .5rem}
-}
-@media (max-width:1100px) and (pointer:coarse){
-  #navlist{max-height:calc(100dvh - 70px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 }
 
 /* "Install the app" banner */
@@ -394,3 +349,101 @@ dialog.reader{max-height:88vh;max-height:88dvh}
   .hero-star{width:92px;justify-self:start}
   .hero h1{margin:.7rem 0}
 }
+
+/* =========================================================
+   Header & navigation (all pages)
+   ========================================================= */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid #eadfcb;transition:box-shadow .25s}
+.site-header.scrolled{box-shadow:0 6px 24px rgba(40,25,10,.09)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;min-height:72px;transition:min-height .25s}
+.site-header.scrolled .nav{min-height:62px}
+.navpanel{display:flex;align-items:center;gap:1.4rem}
+.tabs-nav{display:flex;align-items:center;gap:.35rem;list-style:none}
+.tabs-nav>li>a{position:relative;display:block;padding:.55rem .7rem;border-radius:10px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink);transition:color .15s,background .15s}
+.tabs-nav>li>a::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:.2rem;height:2.5px;border-radius:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.tabs-nav>li>a:hover{color:var(--red)}
+.tabs-nav>li>a:hover::after{transform:scaleX(.45)}
+.tabs-nav>li>a[aria-current],.tabs-nav>li>a.current{color:var(--red);font-weight:600}
+.tabs-nav>li>a[aria-current]::after,.tabs-nav>li>a.current::after{transform:scaleX(1)}
+.nav a:focus-visible,.nav button:focus-visible{outline:2.5px solid var(--green);outline-offset:2px;border-radius:10px}
+
+/* Contact drop-down */
+.dropdown{position:relative;display:flex;align-items:center}
+.dropdown>.dd-link{padding-right:.25rem}
+.dropdown>.dd-link::after{right:.25rem}
+.dd-toggle{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;transition:background .15s,transform .2s}
+.dd-toggle:hover{background:var(--clay);color:var(--ink)}
+.dd-toggle svg{transition:transform .2s}
+.dropdown.open .dd-toggle svg,.dropdown:hover .dd-toggle svg{transform:rotate(180deg)}
+.submenu{position:absolute;top:calc(100% + .55rem);right:-.5rem;min-width:270px;list-style:none;background:var(--white);border:1px solid #eee3d0;border-radius:14px;
+  box-shadow:0 18px 40px rgba(40,25,10,.16);padding:.45rem;display:flex;flex-direction:column;gap:.15rem;z-index:60;
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s linear .18s}
+.submenu::before{content:"";position:absolute;left:0;right:0;top:-.7rem;height:.7rem}
+.dropdown.open .submenu,.dropdown:has(:focus-visible) .submenu{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+@media (hover:hover){.dropdown:hover .submenu{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}}
+.submenu a{display:flex;align-items:center;gap:.75rem;padding:.6rem .7rem;border-radius:10px;text-decoration:none;color:var(--ink)}
+.submenu a:hover,.submenu a[aria-current]{background:var(--sand)}
+.submenu a[aria-current] b{color:var(--red)}
+.sm-ico{width:38px;height:38px;border-radius:10px;background:var(--clay);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.submenu b{display:block;font-size:.95rem;font-weight:600}
+.submenu small{display:block;font-size:.8rem;color:var(--muted)}
+
+/* Right-hand actions */
+.nav-actions{display:flex;align-items:center;gap:.8rem;padding-left:1.2rem;border-left:1px solid #e5d9c3}
+.btn-join{padding:.55rem 1.2rem;font-size:.95rem;color:#fff}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;padding:.32rem .7rem;font:600 .8rem Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff}
+
+/* Hamburger */
+.menu-btn{display:none;width:46px;height:46px;border:0;border-radius:12px;background:none;cursor:pointer;position:relative;flex:none}
+.menu-btn:hover{background:var(--clay)}
+.menu-btn span{position:absolute;left:12px;right:12px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s,top .25s}
+.menu-btn span:nth-child(1){top:15px}.menu-btn span:nth-child(2){top:22px}.menu-btn span:nth-child(3){top:29px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* Laptop widths: tighten spacing so everything fits on one line */
+@media (max-width:1240px) and (min-width:1101px){
+  .tabs-nav>li>a{padding:.55rem .5rem}
+  .tabs-nav>li>a::after{left:.5rem;right:.5rem}
+  .navpanel{gap:1rem}.nav-actions{padding-left:.9rem}
+}
+
+/* Tablets & phones: slide-down panel */
+@media (max-width:1100px){
+  .menu-btn{display:block}
+  .navpanel{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--white);border-bottom:1px solid #eadfcb;box-shadow:0 24px 40px rgba(40,25,10,.14);
+    max-height:calc(100dvh - 62px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding:.4rem max(4%, env(safe-area-inset-right)) calc(1.2rem + env(safe-area-inset-bottom)) max(4%, env(safe-area-inset-left))}
+  .navpanel.open{display:flex;animation:navdown .22s ease-out}
+  @keyframes navdown{from{opacity:0;transform:translateY(-8px)}}
+  html.menu-open{overflow:hidden}
+  .tabs-nav{flex-direction:column;align-items:stretch;gap:0}
+  .tabs-nav>li{border-bottom:1px solid #f0e8da}
+  .tabs-nav>li>a{display:flex;justify-content:space-between;align-items:center;padding:1rem .3rem;font-size:1.05rem;border-radius:0}
+  .tabs-nav>li>a::before{content:"›";order:2;color:#c0b29a;font-size:1.4rem;line-height:1}
+  .tabs-nav>li>a::after{left:0;right:auto;width:4px;top:.8rem;bottom:.8rem;height:auto;transform:scaleY(0);transform-origin:center}
+  .tabs-nav>li>a[aria-current]::after,.tabs-nav>li>a.current::after{transform:scaleY(1)}
+  .tabs-nav>li>a:hover::after{transform:scaleY(0)}
+  .tabs-nav>li>a[aria-current],.tabs-nav>li>a.current{padding-left:.9rem}
+  .dropdown{display:block;border-bottom:0!important}
+  .dropdown::before{content:"Contact";display:block;padding:1.1rem .3rem .2rem;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .dropdown>.dd-link,.dd-toggle{display:none}
+  .submenu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-radius:0;min-width:0;padding:.3rem 0;background:none}
+  .submenu::before{display:none}
+  .submenu li{border-bottom:1px solid #f0e8da}
+  .submenu a{padding:.75rem .3rem;border-radius:0}
+  .submenu a[aria-current]{background:none}
+  .nav-actions{flex-direction:column;align-items:stretch;gap:1rem;border-left:0;padding:1.2rem 0 0}
+  .btn-join{text-align:center;padding:.9rem 1rem;font-size:1.05rem}
+  .lang{align-self:center}
+  .lang button{padding:.55rem 1.1rem;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .submenu,.menu-btn span,.tabs-nav>li>a::after,.navpanel.open{transition:none;animation:none}
+}
+section[id],[id="top"]{scroll-margin-top:72px}

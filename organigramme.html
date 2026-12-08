@@ -24,9 +24,9 @@
 <body>
 
 <div class="flagbar"></div>
-<header>
+<header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="index.html" aria-label="Accueil">
+    <a class="brand" href="index.html" aria-label="Association des Burkinabè de Houston – Accueil">
       <span class="brand-mark">
         <svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true">
           <rect width="60" height="30" fill="#d32f2f"/><rect y="30" width="60" height="30" fill="#009a44"/>
@@ -35,25 +35,26 @@
       </span>
       <span class="brand-text"><strong>Burkinabè de Houston</strong><span>Association · ABH</span></span>
     </a>
-    <nav>
-      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navlist').classList.toggle('open')">☰</button>
-      <ul id="navlist">
-        <li><a href="index.html#about" data-i18n="nav.about">À propos</a></li>
-        <li><a href="index.html#programs" data-i18n="nav.programs">Activités</a></li>
-        <li><a href="index.html#events" data-i18n="nav.events">Événements</a></li>
+    <button class="menu-btn" type="button" aria-controls="navlist" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="navlist" class="navpanel" aria-label="Menu principal">
+      <ul class="tabs-nav">
+        <li><a href="index.html#about" data-spy="about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="index.html#programs" data-spy="programs" data-i18n="nav.programs">Activités</a></li>
+        <li><a href="index.html#events" data-spy="events" data-i18n="nav.events">Événements</a></li>
         <li><a href="blog.html" data-i18n="nav.blog">Blog & Vlog</a></li>
         <li class="dropdown">
-          <a href="index.html#contact" class="active" data-i18n="nav.contact">Contact</a><button class="dd-toggle" aria-label="Contact menu" aria-expanded="false">▾</button>
-          <ul class="submenu">
-            <li><a href="index.html#contact" data-i18n="nav.contactus">Nous contacter</a></li>
-            <li><a href="organigramme.html" aria-current="page" data-i18n="nav.org">Organigramme</a></li>
+          <a href="index.html#contact" class="dd-link current" data-spy="contact" data-i18n="nav.contact">Contact</a>
+          <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="submenu-contact" aria-label="Contact – menu"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu" id="submenu-contact">
+            <li><a href="index.html#contact"><span class="sm-ico" aria-hidden="true">✉️</span><span><b data-i18n="nav.contactus">Nous contacter</b><small data-i18n="nav.contactus.d">Courriel, téléphone, adresse</small></span></a></li>
+            <li><a href="organigramme.html" aria-current="page"><span class="sm-ico" aria-hidden="true">🏛️</span><span><b data-i18n="nav.org">Organigramme</b><small data-i18n="nav.org.d">Bureau et commissions</small></span></a></li>
           </ul>
         </li>
-        <li><a class="btn btn-red" style="padding:.5rem 1.1rem;color:#fff" href="index.html#join" data-i18n="nav.join">Adhérer</a></li>
-        <li class="lang" role="group" aria-label="Language">
-          <button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button>
-        </li>
       </ul>
+      <div class="nav-actions">
+        <a class="btn btn-red btn-join" href="index.html#join" data-i18n="nav.join">Adhérer</a>
+        <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" class="on">FR</button><button type="button" data-lang="en">EN</button></div>
+      </div>
     </nav>
   </div>
 </header>
@@ -90,7 +91,7 @@
 
 <script>
 window.I18N_EN = {
-  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","nav.contact":"Contact","nav.join":"Join",
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","nav.contactus.d":"Email, phone, address","nav.org.d":"Board and committees","nav.contact":"Contact","nav.join":"Join",
   "oh.eyebrow":"🏛️ Our organization","oh.title":"Organization chart",
   "oh.p":"The women and men who keep the association going, serving the whole Burkinabè community of Houston.",
   "oc.p":"Would you like to join a committee or contact a board member?","oc.cta":"Contact the board"
