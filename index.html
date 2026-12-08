@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Association des Burkinabè de Houston</title>
+<meta name="description" content="Association des Burkinabè de Houston: community, culture and solidarity for Burkinabè and friends of Burkina Faso in the Greater Houston area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="flagbar"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Accueil">
+      <span class="brand-mark">
+        <svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true">
+          <rect width="60" height="30" fill="#d32f2f"/><rect y="30" width="60" height="30" fill="#009a44"/>
+          <polygon fill="#fcd116" points="30,17 33.5,26.5 43.5,26.5 35.5,32.5 38.5,42 30,36 21.5,42 24.5,32.5 16.5,26.5 26.5,26.5"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>Burkinabè de Houston</strong><span>Association · ABH</span></span>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navlist').classList.toggle('open')">☰</button>
+      <ul id="navlist">
+        <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="#programs" data-i18n="nav.programs">Activités</a></li>
+        <li><a href="#events" data-i18n="nav.events">Événements</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog & Vlog</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li><a class="btn btn-red" style="padding:.5rem 1.1rem;color:#fff" href="#join" data-i18n="nav.join">Adhérer</a></li>
+        <li class="lang" role="group" aria-label="Language">
+          <button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow" data-i18n="hero.eyebrow">🇧🇫 Houston, Texas · Depuis la communauté, pour la communauté</span>
+      <h1 data-i18n="hero.title">Le Faso au cœur de Houston</h1>
+      <p class="lead" data-i18n="hero.lead">L'Association des Burkinabè de Houston rassemble les Burkinabè et les amis du Burkina Faso du Grand Houston autour de la solidarité, de l'entraide et de la fierté de notre culture.</p>
+      <div class="hero-ctas">
+        <a href="#join" class="btn btn-gold" data-i18n="hero.cta1">Devenir membre</a>
+        <a href="#events" class="btn btn-ghost" data-i18n="hero.cta2">Prochains événements</a>
+      </div>
+      <p class="hero-motto">« Unité – Progrès – Justice »</p>
+    </div>
+    <svg class="hero-star" viewBox="0 0 200 200" aria-hidden="true">
+      <polygon fill="#fcd116" stroke="#e0b400" stroke-width="3" points="100,10 123,75 192,75 136,115 158,182 100,141 42,182 64,115 8,75 77,75"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b data-count="250">0</b><span data-i18n="stats.members">membres & familles</span></div>
+    <div class="stat"><b data-count="12">0</b><span data-i18n="stats.events">événements par an</span></div>
+    <div class="stat"><b data-count="40">0</b><span data-i18n="stats.students">étudiants accompagnés</span></div>
+    <div class="stat"><b>1</b><span data-i18n="stats.family">grande famille</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:1.5rem">
+        <span class="kicker" data-i18n="about.kicker">Qui sommes-nous</span>
+        <h2 data-i18n="about.title">Une famille loin de la maison</h2>
+        <p data-i18n="about.p">Organisation à but non lucratif, l'ABH accueille les nouveaux arrivants, soutient les familles dans les moments heureux comme difficiles, et fait rayonner la culture burkinabè au Texas.</p>
+      </div>
+      <div class="about-card">
+        <h3 style="margin-bottom:.4rem" data-i18n="about.mission.t">Notre mission</h3>
+        <p style="color:var(--muted)" data-i18n="about.mission.p">Promouvoir l'unité et l'entraide entre Burkinabè de Houston, préserver notre patrimoine culturel auprès des jeunes générations, et créer des ponts entre Houston et le Burkina Faso.</p>
+        <div class="values">
+          <div class="value"><i>🤝</i><div><b data-i18n="v1.t">Solidarité</b><small data-i18n="v1.p">Entraide en toutes circonstances</small></div></div>
+          <div class="value"><i>🌍</i><div><b data-i18n="v2.t">Intégration</b><small data-i18n="v2.p">Accueil des nouveaux arrivants</small></div></div>
+          <div class="value"><i>🎶</i><div><b data-i18n="v3.t">Culture</b><small data-i18n="v3.p">Transmettre nos traditions</small></div></div>
+          <div class="value"><i>📚</i><div><b data-i18n="v4.t">Éducation</b><small data-i18n="v4.p">Soutien aux étudiants</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pattern reveal" role="img" aria-label="Motif inspiré du Faso Dan Fani">
+      <div class="pattern-label">
+        <b>Faso Dan Fani</b>
+        <p data-i18n="about.fdf">Le pagne tissé du Faso, symbole de fierté et de savoir-faire, inspire l'identité de notre association.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" class="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="prog.kicker">Nos activités</span>
+      <h2 data-i18n="prog.title">Ce que nous faisons ensemble</h2>
+      <p data-i18n="prog.p">Des programmes portés par des bénévoles, pour toutes les générations.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><div class="ico bg-y">🏠</div><h3 data-i18n="c1.t">Accueil & orientation</h3><p data-i18n="c1.p">Logement, emploi, écoles, démarches administratives : nous guidons les nouveaux arrivants dans leurs premiers pas à Houston.</p></article>
+      <article class="card reveal"><div class="ico bg-r">❤️</div><h3 data-i18n="c2.t">Caisse de solidarité</h3><p data-i18n="c2.p">Un fonds d'entraide pour soutenir les membres lors des décès, rapatriements, maladies et autres coups durs.</p></article>
+      <article class="card reveal"><div class="ico bg-g">🎓</div><h3 data-i18n="c3.t">Étudiants & jeunesse</h3><p data-i18n="c3.p">Mentorat, aide aux candidatures universitaires, réseautage professionnel et activités pour les enfants de la diaspora.</p></article>
+      <article class="card reveal"><div class="ico bg-g">🥁</div><h3 data-i18n="c4.t">Fêtes & culture</h3><p data-i18n="c4.p">Fête nationale, soirées culturelles, danses traditionnelles, cuisine et projections de films africains.</p></article>
+      <article class="card reveal"><div class="ico bg-y">⚽</div><h3 data-i18n="c5.t">Sport & loisirs</h3><p data-i18n="c5.p">Matchs de football, pique-niques familiaux et sorties pour renforcer les liens entre membres.</p></article>
+      <article class="card reveal"><div class="ico bg-r">🌱</div><h3 data-i18n="c6.t">Projets au Faso</h3><p data-i18n="c6.p">Collectes et partenariats pour soutenir écoles, centres de santé et initiatives communautaires au Burkina Faso.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="ev.kicker">Agenda</span>
+      <h2 data-i18n="ev.title">Événements à venir</h2>
+      <p data-i18n="ev.p">Toute la communauté et les amis du Burkina sont les bienvenus.</p>
+    </div>
+    <div class="events-list">
+      <article class="event reveal">
+        <div class="date"><b>11</b><span data-i18n="m.dec">Déc</span></div>
+        <div><h3 data-i18n="e1.t">Célébration de la Fête nationale</h3><div class="meta" data-i18n="e1.m">Proclamation de la République · Repas, musique & défilé en Faso Dan Fani · Lieu à confirmer, Houston</div></div>
+        <span class="tag" data-i18n="tag.fete">Fête</span>
+      </article>
+      <article class="event reveal">
+        <div class="date"><b>17</b><span data-i18n="m.jan">Jan</span></div>
+        <div><h3 data-i18n="e2.t">Assemblée générale annuelle</h3><div class="meta" data-i18n="e2.m">Bilan de l'année, élections du bureau et projets 2027 · 15h00</div></div>
+        <span class="tag" data-i18n="tag.members">Membres</span>
+      </article>
+      <article class="event reveal">
+        <div class="date"><b>28</b><span data-i18n="m.feb">Fév</span></div>
+        <div><h3 data-i18n="e3.t">Soirée cinéma africain</h3><div class="meta" data-i18n="e3.m">Projection et débat, en écho au FESPACO de Ouagadougou</div></div>
+        <span class="tag" data-i18n="tag.culture">Culture</span>
+      </article>
+      <article class="event reveal">
+        <div class="date"><b>18</b><span data-i18n="m.apr">Avr</span></div>
+        <div><h3 data-i18n="e4.t">Pique-nique familial & tournoi de foot</h3><div class="meta" data-i18n="e4.m">Parc à confirmer · Grillades, jeux pour enfants, match amical</div></div>
+        <span class="tag" data-i18n="tag.family">Famille</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS TEASER (latest headlines from data/news.json) -->
+<section class="teaser" id="actualites">
+  <div class="wrap">
+    <div class="news-head">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="kicker" data-i18n="nt.kicker">Nouvelles du pays</span>
+        <h2 data-i18n="nt.title">Actualités du Burkina Faso</h2>
+      </div>
+      <a href="blog.html#actualites" class="btn btn-red" data-i18n="nt.cta">Toutes les actualités & vlogs</a>
+    </div>
+    <div class="news-list" id="teaserNews"></div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section id="culture" class="culture">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker" data-i18n="cu.kicker">Le pays des hommes intègres</span>
+      <h2 data-i18n="cu.title">Notre culture, notre fierté</h2>
+      <p data-i18n="cu.p">Burkina Faso signifie « la patrie des hommes intègres ». Voici quelques trésors que nous partageons avec Houston.</p>
+    </div>
+    <div class="culture-grid">
+      <div class="cult reveal"><span class="em">🧵</span><h3>Faso Dan Fani</h3><p data-i18n="cu1">Le pagne tissé à la main, porté avec fierté lors de nos fêtes.</p></div>
+      <div class="cult reveal"><span class="em">🎬</span><h3>FESPACO</h3><p data-i18n="cu2">Ouagadougou accueille le plus grand festival de cinéma africain.</p></div>
+      <div class="cult reveal"><span class="em">🍲</span><h3 data-i18n="cu3.t">Cuisine</h3><p data-i18n="cu3">Tô et sauce gombo, riz gras, poulet bicyclette, babenda, bissap et zoom-koom.</p></div>
+      <div class="cult reveal"><span class="em">🎭</span><h3 data-i18n="cu4.t">Masques & musique</h3><p data-i18n="cu4">Djembé, balafon, kora et masques traditionnels rythment nos célébrations.</p></div>
+    </div>
+    <div class="greet reveal">
+      <span><em>Ne y windiga</em> · Mooré</span>
+      <span><em>I ni sɔgɔma</em> · Dioula</span>
+      <span><em>Jam waali</em> · Fulfulde</span>
+      <span><em>Bonjour</em> · Français</span>
+      <span><em>Howdy</em> · Texas 🤠</span>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="wrap join-grid">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:1.5rem">
+        <span class="kicker" data-i18n="j.kicker">Adhésion</span>
+        <h2 data-i18n="j.title">Rejoignez la famille</h2>
+        <p data-i18n="j.p">L'adhésion est ouverte à tous les Burkinabè du Grand Houston et à toute personne qui aime le Burkina Faso. Les cotisations financent la caisse de solidarité et nos activités.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier"><div><b data-i18n="t1.t">Étudiant</b><small data-i18n="t1.p">Sur présentation d'une carte étudiante</small></div><span class="price">$25<small data-i18n="yr">/an</small></span></div>
+        <div class="tier feat"><div><b data-i18n="t2.t">Individuel</b><small data-i18n="t2.p">Accès à tous les programmes</small></div><span class="price">$60<small data-i18n="yr2">/an</small></span></div>
+        <div class="tier"><div><b data-i18n="t3.t">Famille</b><small data-i18n="t3.p">Couple et enfants à charge</small></div><span class="price">$100<small data-i18n="yr3">/an</small></span></div>
+      </div>
+    </div>
+    <form id="joinForm" class="reveal" novalidate>
+      <h3 data-i18n="f.title">Formulaire d'adhésion</h3>
+      <div class="row">
+        <label><span data-i18n="f.first">Prénom</span><input name="first" required autocomplete="given-name"></label>
+        <label><span data-i18n="f.last">Nom</span><input name="last" required autocomplete="family-name"></label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="f.email">Courriel</span><input type="email" name="email" required autocomplete="email"></label>
+        <label><span data-i18n="f.phone">Téléphone</span><input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="f.type">Type d'adhésion</span>
+          <select name="tier">
+            <option value="student" data-i18n="t1.t">Étudiant</option>
+            <option value="individual" selected data-i18n="t2.t">Individuel</option>
+            <option value="family" data-i18n="t3.t">Famille</option>
+          </select></label>
+        <label><span data-i18n="f.city">Ville / quartier</span><input name="city" placeholder="Katy, Sugar Land, Pearland…"></label>
+      </div>
+      <label><span data-i18n="f.msg">Comment souhaitez-vous contribuer ?</span><textarea name="msg" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="news" checked><span data-i18n="f.news">Je souhaite recevoir les nouvelles et invitations de l'association.</span></label>
+      <button class="btn btn-red" type="submit" data-i18n="f.submit">Envoyer ma demande</button>
+      <div class="form-msg" id="formMsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- DONATE -->
+<div class="band">
+  <div class="wrap">
+    <div>
+      <h2 data-i18n="d.title">Soutenez la caisse de solidarité</h2>
+      <p data-i18n="d.p">Chaque don aide une famille de la communauté à traverser un moment difficile. « Une seule main ne peut ramasser la farine. »</p>
+    </div>
+    <a href="#contact" class="btn btn-gold" data-i18n="d.cta">Faire un don</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="ct.kicker">Contact</span>
+      <h2 data-i18n="ct.title">Restons en contact</h2>
+      <p data-i18n="ct.p">Une question, une idée, un besoin ? Le bureau vous répond.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal"><h3>✉️ <span data-i18n="ct.email">Courriel</span></h3><a href="mailto:contact@example.org">contact@example.org</a></div>
+      <div class="contact-card reveal"><h3>📞 <span data-i18n="ct.phone">Téléphone</span></h3><a href="tel:+17130000000">(713) 000-0000</a></div>
+      <div class="contact-card reveal"><h3>📍 <span data-i18n="ct.addr">Adresse postale</span></h3><p>P.O. Box 0000<br>Houston, TX 77000</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Association des Burkinabè de Houston</h4>
+        <p data-i18n="ft.p">Organisation communautaire à but non lucratif au service de la diaspora burkinabè du Grand Houston, Texas.</p>
+      </div>
+      <div>
+        <h4 data-i18n="ft.links">Liens</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+          <li><a href="#events" data-i18n="nav.events">Événements</a></li>
+          <li><a href="blog.html" data-i18n="nav.blog">Blog & Vlog</a></li>
+          <li><a href="#join" data-i18n="nav.join">Adhérer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ft.follow">Suivez-nous</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr"></span> Association des Burkinabè de Houston</span>
+      <span>🇧🇫 ❤️ 🇺🇸</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.I18N_EN = {
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.culture":"Culture","nav.contact":"Contact","nav.join":"Join","nav.blog":"Blog & Vlog",
+  "nt.kicker":"News from home","nt.title":"Burkina Faso news","nt.cta":"All news & vlogs","nt.empty":"The latest headlines from Burkina Faso will appear here every day.",
+  "hero.eyebrow":"🇧🇫 Houston, Texas · By the community, for the community",
+  "hero.title":"The heart of Faso in Houston",
+  "hero.lead":"The Association of Burkinabè in Houston brings together Burkinabè and friends of Burkina Faso across Greater Houston through solidarity, mutual support and pride in our culture.",
+  "hero.cta1":"Become a member","hero.cta2":"Upcoming events",
+  "stats.members":"members & families","stats.events":"events per year","stats.students":"students supported","stats.family":"big family",
+  "about.kicker":"Who we are","about.title":"A family far from home",
+  "about.p":"A nonprofit organization, ABH welcomes newcomers, supports families in happy and difficult times, and shares Burkinabè culture across Texas.",
+  "about.mission.t":"Our mission",
+  "about.mission.p":"To foster unity and mutual aid among Burkinabè in Houston, preserve our cultural heritage for younger generations, and build bridges between Houston and Burkina Faso.",
+  "v1.t":"Solidarity","v1.p":"Support in every circumstance","v2.t":"Integration","v2.p":"Welcoming newcomers","v3.t":"Culture","v3.p":"Passing on our traditions","v4.t":"Education","v4.p":"Supporting students",
+  "about.fdf":"The handwoven cloth of Faso, a symbol of pride and craftsmanship, inspires our association's identity.",
+  "prog.kicker":"Our programs","prog.title":"What we do together","prog.p":"Volunteer-led programs for every generation.",
+  "c1.t":"Welcome & orientation","c1.p":"Housing, jobs, schools, paperwork: we guide newcomers through their first steps in Houston.",
+  "c2.t":"Solidarity fund","c2.p":"A mutual-aid fund supporting members through bereavement, repatriation, illness and other hardships.",
+  "c3.t":"Students & youth","c3.p":"Mentoring, college application help, professional networking and activities for children of the diaspora.",
+  "c4.t":"Celebrations & culture","c4.p":"National Day, cultural evenings, traditional dance, food and African film screenings.",
+  "c5.t":"Sports & recreation","c5.p":"Soccer games, family picnics and outings that strengthen ties between members.",
+  "c6.t":"Projects in Faso","c6.p":"Fundraisers and partnerships supporting schools, health centers and community initiatives in Burkina Faso.",
+  "ev.kicker":"Calendar","ev.title":"Upcoming events","ev.p":"The whole community and friends of Burkina are welcome.",
+  "m.dec":"Dec","m.jan":"Jan","m.feb":"Feb","m.apr":"Apr",
+  "e1.t":"National Day celebration","e1.m":"Proclamation of the Republic · Food, music & Faso Dan Fani parade · Venue TBA, Houston",
+  "e2.t":"Annual general assembly","e2.m":"Year in review, board elections and 2027 plans · 3:00 PM",
+  "e3.t":"African cinema night","e3.m":"Screening and discussion, inspired by FESPACO in Ouagadougou",
+  "e4.t":"Family picnic & soccer tournament","e4.m":"Park TBA · Grill, kids' games, friendly match",
+  "tag.fete":"Celebration","tag.members":"Members","tag.culture":"Culture","tag.family":"Family",
+  "cu.kicker":"Land of upright people","cu.title":"Our culture, our pride",
+  "cu.p":"Burkina Faso means “the land of upright people.” Here are a few treasures we share with Houston.",
+  "cu1":"Handwoven cloth worn with pride at our celebrations.","cu2":"Ouagadougou hosts Africa's largest film festival.",
+  "cu3.t":"Cuisine","cu3":"Tô with okra sauce, riz gras, poulet bicyclette, babenda, bissap and zoom-koom.",
+  "cu4.t":"Masks & music","cu4":"Djembe, balafon, kora and traditional masks set the rhythm of our celebrations.",
+  "j.kicker":"Membership","j.title":"Join the family",
+  "j.p":"Membership is open to all Burkinabè in Greater Houston and to anyone who loves Burkina Faso. Dues fund the solidarity fund and our activities.",
+  "t1.t":"Student","t1.p":"With a valid student ID","t2.t":"Individual","t2.p":"Access to all programs","t3.t":"Family","t3.p":"Couple and dependent children",
+  "yr":"/yr","yr2":"/yr","yr3":"/yr",
+  "f.title":"Membership form","f.first":"First name","f.last":"Last name","f.email":"Email","f.phone":"Phone","f.type":"Membership type","f.city":"City / neighborhood",
+  "f.msg":"How would you like to contribute?","f.news":"I'd like to receive news and invitations from the association.","f.submit":"Send my application",
+  "d.title":"Support the solidarity fund","d.p":"Every gift helps a family in our community through a hard time. “One hand alone cannot gather flour.”","d.cta":"Donate",
+  "ct.kicker":"Contact","ct.title":"Let's stay in touch","ct.p":"A question, an idea, a need? The board will get back to you.",
+  "ct.email":"Email","ct.phone":"Phone","ct.addr":"Mailing address",
+  "ft.p":"A nonprofit community organization serving the Burkinabè diaspora in Greater Houston, Texas.","ft.links":"Links","ft.follow":"Follow us"
+};
+</script>
+<script src="js/site.js"></script>
+<script src="js/news.js"></script>
+<script>
+// Homepage teaser: 3 latest headlines; hidden if nothing can be loaded.
+let teaser = null;
+function renderTeaser(){
+  const box = document.getElementById('teaserNews');
+  if (!teaser) return;
+  box.replaceChildren(...(teaser.items.length ? teaser.items.slice(0, 3).map(newsCard)
+    : [el('div', {className:'empty', textContent: currentLang()==='en' ? EN['nt.empty'] : "Les derniers titres du Burkina Faso s'afficheront ici chaque jour."})]));
+}
+loadNews().then(d => { teaser = d; renderTeaser(); })
+  .catch(() => document.getElementById('actualites').remove());
+document.addEventListener('langchange', renderTeaser);
+</script>
+<script>
+// Membership form (front-end only: connect to a form service or email to receive submissions)
+document.getElementById('joinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('formMsg');
+  const missing = ['first','last','email'].filter(k => !f[k].value.trim());
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value);
+  msg.style.display = 'block';
+  if(missing.length || !emailOk){
+    msg.style.background = '#fde4e4'; msg.style.color = '#a61e1e';
+    msg.textContent = lang === 'en' ? 'Please fill in your first name, last name and a valid email.' : 'Veuillez renseigner votre prénom, nom et un courriel valide.';
+    return;
+  }
+  msg.style.background = ''; msg.style.color = '';
+  msg.textContent = (lang === 'en' ? 'Thank you, ' : 'Merci, ') + f.first.value.trim() + (lang === 'en'
+    ? '! Your application has been received. A board member will contact you soon. Barka!'
+    : ' ! Votre demande a bien été reçue. Un membre du bureau vous contactera bientôt. Barka !');
+  f.reset();
+});
+</script>
+</body>
+</html>

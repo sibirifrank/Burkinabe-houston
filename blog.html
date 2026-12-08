@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog & Vlog · Association des Burkinabè de Houston</title>
+<meta name="description" content="Vlogs, articles and daily Burkina Faso news from the Association des Burkinabè de Houston.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="flagbar"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Accueil">
+      <span class="brand-mark">
+        <svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true">
+          <rect width="60" height="30" fill="#d32f2f"/><rect y="30" width="60" height="30" fill="#009a44"/>
+          <polygon fill="#fcd116" points="30,17 33.5,26.5 43.5,26.5 35.5,32.5 38.5,42 30,36 21.5,42 24.5,32.5 16.5,26.5 26.5,26.5"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>Burkinabè de Houston</strong><span>Association · ABH</span></span>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('navlist').classList.toggle('open')">☰</button>
+      <ul id="navlist">
+        <li><a href="index.html#about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="index.html#programs" data-i18n="nav.programs">Activités</a></li>
+        <li><a href="index.html#events" data-i18n="nav.events">Événements</a></li>
+        <li><a href="blog.html" class="active" aria-current="page" data-i18n="nav.blog">Blog & Vlog</a></li>
+        <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        <li><a class="btn btn-red" style="padding:.5rem 1.1rem;color:#fff" href="index.html#join" data-i18n="nav.join">Adhérer</a></li>
+        <li class="lang" role="group" aria-label="Language">
+          <button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero" style="padding:0">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="bh.eyebrow">📹 Blog, vlogs & actualités</span>
+    <h1 data-i18n="bh.title">La vie de la communauté, et les nouvelles du Faso</h1>
+    <p data-i18n="bh.p">Nos vidéos et articles sur la vie burkinabè à Houston, et chaque jour une sélection des actualités du Burkina Faso.</p>
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="all" data-i18n="tab.all">Tout</button>
+      <button data-tab="video" data-i18n="tab.video">Vlogs</button>
+      <button data-tab="article" data-i18n="tab.article">Articles</button>
+      <button data-tab="news" data-i18n="tab.news">Actualités du Faso</button>
+    </div>
+  </div>
+</section>
+
+<section class="blog-sec" id="posts-sec">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:1.8rem">
+      <span class="kicker" data-i18n="ps.kicker">De la communauté</span>
+      <h2 data-i18n="ps.title">Nos vlogs & articles</h2>
+    </div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<section class="blog-sec" id="news-sec" style="background:var(--clay)">
+  <div class="wrap">
+    <div class="news-head">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="kicker" data-i18n="ns.kicker">Mise à jour quotidienne</span>
+        <h2 data-i18n="ns.title">Actualités du Burkina Faso</h2>
+      </div>
+      <span class="updated" id="updated"></span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="news-list" id="news"></div>
+    <p class="disclaimer" data-i18n="ns.disc">Titres sélectionnés automatiquement auprès de médias tiers, avec un lien vers l'article original. Leur contenu relève de la seule responsabilité de leurs éditeurs et ne reflète pas les positions de l'association.</p>
+  </div>
+</section>
+</main>
+
+<dialog class="reader" id="reader">
+  <button class="x" aria-label="Fermer" onclick="this.closest('dialog').close()">×</button>
+  <div class="reader-in" id="readerIn"></div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="copy">
+      <span>© <span id="yr"></span> Association des Burkinabè de Houston</span>
+      <span>🇧🇫 ❤️ 🇺🇸</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.I18N_EN = {
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.contact":"Contact","nav.join":"Join",
+  "bh.eyebrow":"📹 Blog, vlogs & news","bh.title":"Community life, and news from Faso",
+  "bh.p":"Our videos and articles about Burkinabè life in Houston, plus a daily selection of news from Burkina Faso.",
+  "tab.all":"All","tab.video":"Vlogs","tab.article":"Articles","tab.news":"Faso news",
+  "ps.kicker":"From the community","ps.title":"Our vlogs & articles",
+  "ns.kicker":"Updated daily","ns.title":"Burkina Faso news","ns.all":"All sources",
+  "ns.disc":"Headlines automatically selected from third-party media, with a link to the original article. Their content is the sole responsibility of their publishers and does not reflect the association's positions.",
+  "ns.empty":"Headlines will appear here after the first daily update.",
+  "ns.offline":"News could not be loaded. Please try again later.",
+  "p.read":"Read more →","p.soon":"Video coming soon","p.play":"Play video","p.video":"Vlog","p.article":"Article","p.none":"No posts yet."
+};
+</script>
+<script src="js/site.js"></script>
+<script src="js/news.js"></script>
+<script>
+const T = (fr, key) => currentLang() === 'en' ? (EN[key] ?? fr) : fr;
+const pick = (p, field) => (currentLang() === 'en' && p[field + '_en']) || p[field] || '';
+let posts = [], news = null, tab = 'all', source = 'all';
+
+/* ---------- Community posts (data/posts.json) ---------- */
+function postMedia(p){
+  if (p.type !== 'video') return el('div', {className:'media article', textContent:'📝'});
+  const id = (p.youtube || '').trim();
+  if (!/^[\w-]{11}$/.test(id)) return el('div', {className:'media soon'}, el('b', {textContent: T('Vidéo bientôt disponible','p.soon')}));
+  const box = el('div', {className:'media'},
+    el('img', {src:`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt:'', loading:'lazy'}));
+  const btn = el('button', {className:'play', ariaLabel: T('Lire la vidéo','p.play')});
+  btn.innerHTML = '<span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>';
+  btn.onclick = () => box.replaceChildren(el('iframe', {
+    src:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, title: pick(p,'title'),
+    allow:'accelerometer; autoplay; encrypted-media; picture-in-picture', allowFullscreen:true}));
+  box.append(btn);
+  return box;
+}
+
+function openArticle(p){
+  const body = pick(p,'body').split(/\n\s*\n|\n(?=\d+\.)/).map(t => el('p', {textContent:t.trim()}));
+  document.getElementById('readerIn').replaceChildren(
+    el('div', {className:'post-meta'}, el('span', {className:'pill article', textContent:T('Article','p.article')}),
+      el('span', {textContent: fmtDate(p.date) + (p.author ? ' · ' + p.author : '')})),
+    el('h2', {textContent: pick(p,'title')}), ...body);
+  document.getElementById('reader').showModal();
+  history.replaceState(null, '', '#' + p.id);
+}
+document.getElementById('reader').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+
+function renderPosts(){
+  const wrap = document.getElementById('posts');
+  if (!posts.length){ wrap.replaceChildren(el('div', {className:'empty', textContent:T('Aucune publication pour le moment.','p.none')})); return; }
+  wrap.replaceChildren(...posts.map(p => {
+    const card = el('article', {className:'post', id:'post-' + p.id},
+      postMedia(p),
+      el('div', {className:'post-body'},
+        el('div', {className:'post-meta'},
+          el('span', {className:'pill ' + p.type, textContent: p.type === 'video' ? T('Vlog','p.video') : T('Article','p.article')}),
+          el('span', {textContent: fmtDate(p.date)})),
+        el('h3', {textContent: pick(p,'title')}),
+        el('p', {textContent: pick(p,'summary')}),
+        p.type === 'article' && p.body ? el('button', {className:'more', textContent:T('Lire la suite →','p.read'), onclick:() => openArticle(p)}) : null));
+    card.dataset.type = p.type;
+    return card;
+  }));
+  applyTab();
+}
+
+/* ---------- Daily news (data/news.json) ---------- */
+function renderNews(){
+  const list = document.getElementById('news'), chips = document.getElementById('chips'), upd = document.getElementById('updated');
+  if (news === 'error'){ list.replaceChildren(el('div', {className:'empty', textContent:T("Les actualités n'ont pas pu être chargées. Réessayez plus tard.",'ns.offline')})); return; }
+  if (!news) return;
+  upd.textContent = news.updated ? (currentLang()==='en' ? 'Last updated: ' : 'Dernière mise à jour : ') +
+    fmtDate(news.updated, {day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'}) : '';
+  if (!news.items.length){ chips.replaceChildren(); list.replaceChildren(el('div', {className:'empty', textContent:T('Les actualités apparaîtront ici après la première mise à jour quotidienne.','ns.empty')})); return; }
+  const sources = [...new Set(news.items.map(i => i.source))];
+  chips.replaceChildren(...['all', ...sources].map(s => el('button', {
+    className: s === source ? 'on' : '', textContent: s === 'all' ? T('Toutes les sources','ns.all') : s,
+    onclick: () => { source = s; renderNews(); }})));
+  list.replaceChildren(...news.items.filter(i => source === 'all' || i.source === source).map(newsCard));
+}
+
+/* ---------- Tabs ---------- */
+function applyTab(){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.getElementById('news-sec').hidden = !(tab === 'all' || tab === 'news');
+  document.getElementById('posts-sec').hidden = tab === 'news';
+  document.querySelectorAll('.post').forEach(c => c.hidden = !(tab === 'all' || tab === c.dataset.type));
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; applyTab(); });
+if (location.hash === '#actualites' || location.hash === '#news') tab = 'news';
+
+document.addEventListener('langchange', () => { renderPosts(); renderNews(); });
+
+fetch('data/posts.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
+  posts = (d.posts || []).sort((a, b) => b.date.localeCompare(a.date));
+  renderPosts();
+  const deep = posts.find(p => '#' + p.id === location.hash && p.type === 'article');
+  if (deep) openArticle(deep);
+}).catch(() => renderPosts());
+loadNews().then(d => { news = d; renderNews(); }).catch(() => { news = 'error'; renderNews(); });
+applyTab();
+</script>
+</body>
+</html>

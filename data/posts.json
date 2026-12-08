@@ -1,0 +1,39 @@
+{
+  "_help": "Add new posts at the top. type is \"video\" or \"article\". For a video, upload it to YouTube and paste the ID (the part after watch?v=) in youtube. Leave youtube empty to show a 'coming soon' card. Use the _en fields for the English version (optional).",
+  "posts": [
+    {
+      "id": "fete-nationale-2026",
+      "type": "video",
+      "date": "2026-12-11",
+      "youtube": "",
+      "title": "Vlog : notre Fête nationale 2026 à Houston",
+      "title_en": "Vlog: our 2026 National Day in Houston",
+      "summary": "Défilé en Faso Dan Fani, repas partagé et danses : revivez la célébration du 11 décembre avec la communauté.",
+      "summary_en": "Faso Dan Fani parade, shared meal and dancing: relive the December 11 celebration with the community.",
+      "author": "Équipe communication"
+    },
+    {
+      "id": "bienvenue-houston",
+      "type": "article",
+      "date": "2026-11-20",
+      "title": "Nouveau à Houston ? Notre guide des premiers pas",
+      "title_en": "New to Houston? Our first-steps guide",
+      "summary": "Logement, transport, permis de conduire, écoles : les conseils pratiques de nos membres pour bien s'installer.",
+      "summary_en": "Housing, transportation, driver's license, schools: practical advice from our members to help you settle in.",
+      "body": "Bienvenue ! S'installer dans une ville aussi grande que Houston peut sembler intimidant. Voici quelques conseils de nos membres.\n\n1. Logement : les quartiers de Southwest Houston, Alief, Katy et Sugar Land accueillent de nombreuses familles africaines.\n2. Transport : une voiture est presque indispensable. Renseignez-vous auprès du Texas DPS pour le permis de conduire.\n3. Écoles : l'inscription se fait auprès du district scolaire de votre adresse (HISD, Alief ISD, Fort Bend ISD, Katy ISD…).\n4. Communauté : contactez le bureau de l'association. Nous sommes là pour vous orienter !",
+      "body_en": "Welcome! Settling in a city as big as Houston can feel overwhelming. Here are a few tips from our members.\n\n1. Housing: Southwest Houston, Alief, Katy and Sugar Land are home to many African families.\n2. Transportation: a car is almost essential. Check with Texas DPS about getting a driver's license.\n3. Schools: enroll through the school district for your address (HISD, Alief ISD, Fort Bend ISD, Katy ISD…).\n4. Community: contact the association's board. We're here to help you find your way!",
+      "author": "Bureau de l'ABH"
+    },
+    {
+      "id": "recette-riz-gras",
+      "type": "video",
+      "date": "2026-11-02",
+      "youtube": "",
+      "title": "En cuisine : le riz gras de Tantie Awa",
+      "title_en": "In the kitchen: Auntie Awa's riz gras",
+      "summary": "Une recette familiale pas à pas, avec les ingrédients qu'on trouve dans les marchés africains de Houston.",
+      "summary_en": "A family recipe step by step, using ingredients you can find in Houston's African markets.",
+      "author": "Équipe communication"
+    }
+  ]
+}
