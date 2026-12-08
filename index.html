@@ -31,8 +31,13 @@
         <li><a href="#programs" data-i18n="nav.programs">Activités</a></li>
         <li><a href="#events" data-i18n="nav.events">Événements</a></li>
         <li><a href="blog.html" data-i18n="nav.blog">Blog & Vlog</a></li>
-        <li><a href="organigramme.html" data-i18n="nav.org">Organigramme</a></li>
-        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li class="dropdown">
+          <a href="#contact" data-i18n="nav.contact">Contact</a><button class="dd-toggle" aria-label="Contact menu" aria-expanded="false">▾</button>
+          <ul class="submenu">
+            <li><a href="#contact" data-i18n="nav.contactus">Nous contacter</a></li>
+            <li><a href="organigramme.html" data-i18n="nav.org">Organigramme</a></li>
+          </ul>
+        </li>
         <li><a class="btn btn-red" style="padding:.5rem 1.1rem;color:#fff" href="#join" data-i18n="nav.join">Adhérer</a></li>
         <li class="lang" role="group" aria-label="Language">
           <button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button>
@@ -257,6 +262,8 @@
       <div class="contact-card reveal"><h3>📞 <span data-i18n="ct.phone">Téléphone</span></h3><a href="tel:+17130000000">(713) 000-0000</a></div>
       <div class="contact-card reveal"><h3>📍 <span data-i18n="ct.addr">Adresse postale</span></h3><p>P.O. Box 0000<br>Houston, TX 77000</p></div>
     </div>
+    <p class="org-link reveal"><span data-i18n="ct.org">Qui fait vivre l'association ? Découvrez les membres du bureau et les responsables des commissions.</span>
+      <a href="organigramme.html" class="btn btn-red" data-i18n="ct.orgcta">Voir l'organigramme</a></p>
   </div>
 </section>
 </main>
@@ -296,7 +303,7 @@
 
 <script>
 window.I18N_EN = {
-  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.culture":"Culture","nav.contact":"Contact","nav.join":"Join","nav.blog":"Blog & Vlog","nav.org":"Organization",
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.culture":"Culture","nav.contact":"Contact","nav.join":"Join","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us",
   "nt.kicker":"News from home","nt.title":"Burkina Faso news","nt.cta":"All news & vlogs","nt.empty":"The latest headlines from Burkina Faso will appear here every day.",
   "hero.eyebrow":"🇧🇫 Houston, Texas · By the community, for the community",
   "hero.title":"The heart of Faso in Houston",
@@ -336,7 +343,7 @@ window.I18N_EN = {
   "f.msg":"How would you like to contribute?","f.news":"I'd like to receive news and invitations from the association.","f.submit":"Send my application",
   "d.title":"Support the solidarity fund","d.p":"Every gift helps a family in our community through a hard time. “One hand alone cannot gather flour.”","d.cta":"Donate",
   "ct.kicker":"Contact","ct.title":"Let's stay in touch","ct.p":"A question, an idea, a need? The board will get back to you.",
-  "ct.email":"Email","ct.phone":"Phone","ct.addr":"Mailing address",
+  "ct.email":"Email","ct.phone":"Phone","ct.addr":"Mailing address","ct.org":"Who keeps the association going? Meet the board members and committee leads.","ct.orgcta":"See the organization chart",
   "ft.p":"A nonprofit community organization serving the Burkinabè diaspora in Greater Houston, Texas.","ft.links":"Links","ft.follow":"Follow us"
 };
 </script>

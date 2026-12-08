@@ -31,8 +31,13 @@
         <li><a href="index.html#programs" data-i18n="nav.programs">Activités</a></li>
         <li><a href="index.html#events" data-i18n="nav.events">Événements</a></li>
         <li><a href="blog.html" data-i18n="nav.blog">Blog & Vlog</a></li>
-        <li><a href="organigramme.html" class="active" aria-current="page" data-i18n="nav.org">Organigramme</a></li>
-        <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        <li class="dropdown">
+          <a href="index.html#contact" class="active" data-i18n="nav.contact">Contact</a><button class="dd-toggle" aria-label="Contact menu" aria-expanded="false">▾</button>
+          <ul class="submenu">
+            <li><a href="index.html#contact" data-i18n="nav.contactus">Nous contacter</a></li>
+            <li><a href="organigramme.html" aria-current="page" data-i18n="nav.org">Organigramme</a></li>
+          </ul>
+        </li>
         <li><a class="btn btn-red" style="padding:.5rem 1.1rem;color:#fff" href="index.html#join" data-i18n="nav.join">Adhérer</a></li>
         <li class="lang" role="group" aria-label="Language">
           <button data-lang="fr" class="on">FR</button><button data-lang="en">EN</button>
@@ -74,7 +79,7 @@
 
 <script>
 window.I18N_EN = {
-  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization","nav.contact":"Contact","nav.join":"Join",
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","nav.contact":"Contact","nav.join":"Join",
   "oh.eyebrow":"🏛️ Our organization","oh.title":"Organization chart",
   "oh.p":"The women and men who keep the association going, serving the whole Burkinabè community of Houston.",
   "oc.p":"Would you like to join a committee or contact a board member?","oc.cta":"Contact the board"

@@ -42,3 +42,13 @@ const co = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
 
+
+// Contact drop-down: the ▾ button opens it on touch screens and keyboards.
+document.querySelectorAll('.dd-toggle').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  const dd = btn.closest('.dropdown');
+  btn.setAttribute('aria-expanded', dd.classList.toggle('open'));
+}));
+document.addEventListener('click', () => document.querySelectorAll('.dropdown.open').forEach(d => {
+  d.classList.remove('open'); d.querySelector('.dd-toggle').setAttribute('aria-expanded', 'false');
+}));
