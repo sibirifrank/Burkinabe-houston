@@ -15,7 +15,7 @@ Static website (no server or database needed) in French and English.
 ## Put the site online (free, with GitHub Pages)
 
 1. Create a GitHub account and a new repository (e.g. `burkinabe-houston`), then upload all these files, **including the `.github` folder**.
-2. In the repository: **Settings → Pages → Source: Deploy from a branch → `main` / root**. The site appears at `https://<your-account>.github.io/burkinabe-houston/`.
+2. In the repository: **Settings → Pages → Source: Deploy from a branch → `main` / root**. The site is served at **https://burkinabehouston.org** (see *Custom domain* below).
 3. In **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions** (so the daily job can save the news).
 4. Go to **Actions → Daily Burkina Faso news → Run workflow** once to load the first headlines right away. After that it runs by itself every day at about 5:17 AM Houston time.
 
@@ -46,3 +46,17 @@ For a written article use `"type": "article"` and add `"body"` (and optionally `
 ## News sources
 
 Headlines come from the RSS feeds listed at the top of `scripts/fetch-news.mjs`: Lefaso.net, Burkina24, Sidwaya, RFI Afrique (Burkina stories only) and Google News ("Burkina Faso"). Only the headline, a short excerpt and a link to the original article are shown. The page keeps the last 7 days (at most 60 headlines, 15 per source). If a source is down, the others still update and the previous headlines are kept. To add or remove a source, edit the `FEEDS` list.
+
+## Custom domain: burkinabehouston.org
+
+The `CNAME` file tells GitHub Pages to serve the site at `burkinabehouston.org`. At the domain registrar, the DNS records are:
+
+| Type | Host / Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `sibirifrank.github.io` |
+
+Then in **Settings → Pages**, the custom domain should read `burkinabehouston.org`; tick **Enforce HTTPS** once GitHub offers it (it can take up to a day after DNS is set).
