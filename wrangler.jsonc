@@ -1,0 +1,14 @@
+// Cloudflare Worker settings for the membership relay (worker/abh-join-worker.js).
+// Used only when Cloudflare deploys from this GitHub repo; the website itself ignores it.
+// The GitHub key is NOT here: it is the GITHUB_TOKEN secret in the Cloudflare dashboard.
+{
+  "name": "abh-adhesions",
+  "main": "worker/abh-join-worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "vars": {
+    "GITHUB_REPO": "sibirifrank/abh-membres",
+    "ALLOWED_ORIGINS": "https://burkinabehouston.org,https://www.burkinabehouston.org"
+  }
+}
