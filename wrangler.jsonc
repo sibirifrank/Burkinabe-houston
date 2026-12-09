@@ -11,6 +11,7 @@
   "observability": { "enabled": true },
   "vars": {
     "GITHUB_REPO": "sibirifrank/abh-membres",
-    "ALLOWED_ORIGINS": "https://burkinabehouston.org,https://www.burkinabehouston.org"
+    "ALLOWED_ORIGINS": "https://burkinabehouston.org,https://www.burkinabehouston.org",
+    "MAIL_FROM": "Association des Burkinabè de Houston <bienvenue@burkinabehouston.org>"
   }
 }

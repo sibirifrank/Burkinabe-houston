@@ -10,13 +10,18 @@
 //   ALLOWED_ORIGINS (Text)   e.g. https://burkinabehouston.org,https://www.burkinabehouston.org
 //   CSV_PATH        (Text, optional) default: members.csv
 //   GITHUB_BRANCH   (Text, optional) default: the repository's default branch
+//
+// Welcome email (optional; skipped while RESEND_API_KEY is not set):
+//   RESEND_API_KEY  (Secret) API key from resend.com, with burkinabehouston.org verified there
+//   MAIL_FROM       (Text)   e.g. ABH <bienvenue@burkinabehouston.org>
+//   MAIL_REPLY_TO   (Text, optional) the board's mailbox, where members' replies should go
 
 const COLUMNS = ['date', 'prenom', 'nom', 'courriel', 'telephone', 'formule', 'ville', 'message', 'nouvelles', 'langue', 'statut'];
 const TIERS = { student: 'Étudiant', individual: 'Individuel', family: 'Famille' };
 const LIMITS = { first: 80, last: 80, email: 120, phone: 40, city: 120, msg: 1000 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
     const okOrigin = allowed.includes(origin);
@@ -33,6 +38,7 @@ export default {
     // Opening the relay's address in a browser shows a status check (no secrets, only what is missing).
     if (request.method === 'GET') {
       const missing = ['GITHUB_TOKEN', 'GITHUB_REPO', 'ALLOWED_ORIGINS'].filter((k) => !env[k]);
+      const welcome_email = env.RESEND_API_KEY && env.MAIL_FROM ? 'on' : 'off (add RESEND_API_KEY and MAIL_FROM to turn it on)';
       // ?check=1 also reads members.csv, to confirm where applications are being saved.
       let file;
       if (!missing.length && new URL(request.url).searchParams.has('check')) {
@@ -55,6 +61,7 @@ export default {
         ready: missing.length === 0,
         missing,
         repo: env.GITHUB_REPO || null,
+        welcome_email,
         note: missing.length ? 'Add the missing settings under Settings > Variables and secrets, then Deploy.' : 'OK. The website form can send applications here.',
       }, null, 2), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
     }
@@ -93,8 +100,13 @@ export default {
     }
 
     try {
-      await appendRow(env, row);
+      const isNew = await appendRow(env, row);
       console.log('Saved application from', row.prenom);
+      // One welcome email per address: a repeat application is saved but not emailed again.
+      if (isNew && env.RESEND_API_KEY && env.MAIL_FROM) {
+        const job = sendWelcome(env, row).catch((e) => console.error('Welcome email failed:', e.message));
+        ctx?.waitUntil ? ctx.waitUntil(job) : await job;
+      }
       return reply(200, { ok: true });
     } catch (err) {
       console.error('GitHub write failed:', err.message);
@@ -136,11 +148,13 @@ async function appendRow(env, row) {
     const cur = await fetch(api + ref, { headers });
     let content = '\uFEFF' + COLUMNS.join(',') + '\n'; // BOM so Excel shows accents correctly
     let sha;
+    let isNew = true;
     if (cur.ok) {
       const j = await cur.json();
       sha = j.sha;
       content = b64decode(j.content);
       if (content && !content.endsWith('\n')) content += '\n';
+      isNew = !content.toLowerCase().includes(cell(row.courriel).toLowerCase());
     } else if (cur.status !== 404) {
       throw new Error(`read ${cur.status}`);
     }
@@ -154,9 +168,65 @@ async function appendRow(env, row) {
         ...(env.GITHUB_BRANCH ? { branch: env.GITHUB_BRANCH } : {}),
       }),
     });
-    if (put.ok) return;
+    if (put.ok) return isNew;
     if (put.status === 409 || put.status === 422) { await new Promise((r) => setTimeout(r, 300 * attempt)); continue; }
     throw new Error(`write ${put.status}`);
   }
   throw new Error('conflict');
+}
+
+// ---------- Welcome email (sent through resend.com) ----------
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TIERS_EN = { 'Étudiant': 'Student', 'Individuel': 'Individual', 'Famille': 'Family' };
+
+function welcomeMessage(row) {
+  const en = row.langue === 'en';
+  const name = row.prenom;
+  const tier = en ? TIERS_EN[row.formule] || row.formule : row.formule;
+  const subject = en ? `Welcome to the ABH, ${name}!` : `Bienvenue à l'ABH, ${name} !`;
+  const paras = en ? [
+    `Hello ${name},`,
+    `Thank you for applying to join the Association des Burkinabè de Houston! We have received your membership application (${tier} membership).`,
+    `A member of the board will contact you soon to confirm your membership and explain how to pay your dues.`,
+    `In the meantime, find our events, vlogs and daily news from Burkina Faso at burkinabehouston.org.`,
+    `Barka, and welcome to the family!`,
+    `The ABH board`,
+  ] : [
+    `Bonjour ${name},`,
+    `Merci d'avoir demandé à rejoindre l'Association des Burkinabè de Houston ! Nous avons bien reçu votre demande d'adhésion (formule ${tier}).`,
+    `Un membre du bureau vous contactera très bientôt pour confirmer votre adhésion et vous expliquer comment régler votre cotisation.`,
+    `En attendant, retrouvez nos événements, nos vlogs et l'actualité quotidienne du Burkina Faso sur burkinabehouston.org.`,
+    `Barka, et bienvenue dans la famille !`,
+    `Le bureau de l'ABH`,
+  ];
+  const foot = en
+    ? 'You received this email because this address was used on the membership form at burkinabehouston.org. Not you? Simply reply to let us know.'
+    : "Vous recevez ce courriel car cette adresse a été saisie dans le formulaire d'adhésion de burkinabehouston.org. Ce n'était pas vous ? Répondez simplement pour nous le signaler.";
+  const html = `<!DOCTYPE html><html><body style="margin:0;background:#f6f1e9;font-family:Arial,Helvetica,sans-serif;color:#1f1a14">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:12px;overflow:hidden">
+<tr><td style="height:6px;background:#d32f2f"></td></tr><tr><td style="height:6px;background:#009a44"></td></tr>
+<tr><td style="padding:28px 28px 8px;font-size:22px;font-weight:bold;color:#009a44">★ ${esc(subject)}</td></tr>
+<tr><td style="padding:0 28px 24px;font-size:16px;line-height:1.55">
+${paras.map((p, i) => `<p style="margin:0 0 14px${i === paras.length - 1 ? ';font-weight:bold' : ''}">${esc(p).replace('burkinabehouston.org', '<a href="https://burkinabehouston.org" style="color:#d32f2f">burkinabehouston.org</a>')}</p>`).join('\n')}
+</td></tr>
+<tr><td style="padding:14px 28px;background:#fcd116;font-size:14px;font-weight:bold;text-align:center">« La Patrie ou la Mort, nous vaincrons »</td></tr>
+<tr><td style="padding:16px 28px;font-size:12px;color:#6b6257">${esc(foot)}</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = paras.join('\n\n') + '\n\nhttps://burkinabehouston.org\n\n--\n' + foot;
+  return { subject, html, text };
+}
+
+async function sendWelcome(env, row) {
+  const { subject, html, text } = welcomeMessage(row);
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.MAIL_FROM, to: [row.courriel], subject, html, text,
+      ...(env.MAIL_REPLY_TO ? { reply_to: env.MAIL_REPLY_TO } : {}),
+    }),
+  });
+  if (!res.ok) throw new Error(`resend ${res.status} ${(await res.text()).slice(0, 200)}`);
+  console.log('Welcome email sent to', row.prenom);
 }

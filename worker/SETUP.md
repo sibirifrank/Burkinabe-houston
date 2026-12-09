@@ -63,3 +63,26 @@ In `index.html`, find `data-endpoint=""` on the membership form and put the Work
 - The token can only touch `abh-membres` (nothing else in your account). If it leaks, delete it on GitHub and create a new one (step 2), then update the secret (step 3.4).
 - The relay only accepts applications sent from burkinabehouston.org, ignores bots (hidden trap field, too-fast submissions), limits field sizes, and neutralises spreadsheet formulas.
 - Phone numbers that start with `+` are saved with a leading `'` so Excel shows them as text, not as a formula.
+
+## Welcome email for new members (optional)
+
+When `RESEND_API_KEY` is set, the relay emails each new member a thank-you message
+in French or English (the language they used on the site). One email per address:
+a repeat application is saved but not emailed again. The message is in
+`welcomeMessage()` in `abh-join-worker.js`.
+
+1. Create a free account at **resend.com** (3,000 emails a month, 100 a day).
+2. **Domains → Add domain** → `burkinabehouston.org`. Resend shows 3 or 4 DNS records.
+3. In **Namecheap → Domain List → burkinabehouston.org → Manage → Advanced DNS → Add new record**,
+   add each record exactly as Resend shows it (type, host, value). Namecheap adds
+   `.burkinabehouston.org` to the host itself, so for `resend._domainkey.burkinabehouston.org`
+   type only `resend._domainkey`, and for `send.burkinabehouston.org` type only `send`.
+   These records only allow sending mail; they don't change the website.
+4. Back in Resend, click **Verify DNS records** (it can take from a few minutes to a few hours).
+5. **API Keys → Create API key**: permission **Sending access**, domain `burkinabehouston.org`. Copy it (`re_…`).
+6. In Cloudflare: **abh-adhesions → Settings → Variables and secrets → Add** →
+   type **Secret**, name `RESEND_API_KEY`, value the `re_…` key → **Deploy**.
+7. Optional: add `MAIL_REPLY_TO` (Text) with the board's mailbox, so members' replies reach someone.
+
+Check: open the relay address. `"welcome_email": "on"` means it's active.
+The sender is `bienvenue@burkinabehouston.org` (set in `wrangler.jsonc`, `MAIL_FROM`).
