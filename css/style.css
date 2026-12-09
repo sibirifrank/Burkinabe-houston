@@ -532,6 +532,9 @@ form button[disabled]{opacity:.7;cursor:wait}
 
 /* ---------- Membership dues payment (payer.html) ---------- */
 .btn-green{background:var(--green);color:#fff}
+.btn-dark{background:#151413;color:#fff}
+.btn-dark:hover{background:#000}
+.news-ctas{display:flex;gap:.6rem;flex-wrap:wrap}
 .btn-green:hover{background:var(--green-dk)}
 .pay-sec{padding:3rem 0 4rem}
 .pay-wrap{max-width:980px}
