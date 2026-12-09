@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d32f2f">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ABH">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Cotisation · Association des Burkinabè de Houston</title>
+<meta name="description" content="Pay your membership dues to the Association des Burkinabè de Houston by card, Cash App or Zelle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="flagbar"></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Association des Burkinabè de Houston – Accueil">
+      <span class="brand-mark">
+        <svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true">
+          <rect width="60" height="30" fill="#d32f2f"/><rect y="30" width="60" height="30" fill="#009a44"/>
+          <polygon fill="#fcd116" points="30,17 33.5,26.5 43.5,26.5 35.5,32.5 38.5,42 30,36 21.5,42 24.5,32.5 16.5,26.5 26.5,26.5"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>Burkinabè de Houston</strong><span>Association · ABH</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-controls="navlist" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav id="navlist" class="navpanel" aria-label="Menu principal">
+      <ul class="tabs-nav">
+        <li><a href="index.html#about" data-spy="about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="index.html#programs" data-spy="programs" data-i18n="nav.programs">Activités</a></li>
+        <li><a href="index.html#events" data-spy="events" data-i18n="nav.events">Événements</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog & Vlog</a></li>
+        <li class="dropdown">
+          <a href="index.html#contact" class="dd-link" data-spy="contact" data-i18n="nav.contact">Contact</a>
+          <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="submenu-contact" aria-label="Contact – menu"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu" id="submenu-contact">
+            <li><a href="index.html#contact"><span class="sm-ico" aria-hidden="true">✉️</span><span><b data-i18n="nav.contactus">Nous contacter</b><small data-i18n="nav.contactus.d">Courriel, téléphone, adresse</small></span></a></li>
+            <li><a href="organigramme.html"><span class="sm-ico" aria-hidden="true">🏛️</span><span><b data-i18n="nav.org">Organigramme</b><small data-i18n="nav.org.d">Bureau et commissions</small></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-red btn-join" href="index.html#join" data-i18n="nav.join">Adhérer</a>
+        <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" class="on">FR</button><button type="button" data-lang="en">EN</button></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-hero" style="padding:0">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="ph.eyebrow">💳 Cotisation annuelle</span>
+    <h1 data-i18n="ph.title">Régler ma cotisation</h1>
+    <p data-i18n="ph.p">Choisissez votre formule et votre moyen de paiement : carte bancaire, Cash App ou Zelle.</p>
+  </div>
+</section>
+
+<section class="pay-sec">
+  <div class="wrap pay-wrap">
+    <div class="pay-who">
+      <label><span data-i18n="pw.tier">Formule</span>
+        <select id="payTier">
+          <option value="student" data-i18n="t1.t">Étudiant</option>
+          <option value="individual" data-i18n="t2.t">Individuel</option>
+          <option value="family" data-i18n="t3.t">Famille</option>
+        </select>
+      </label>
+      <label><span data-i18n="pw.name">Nom du membre</span><input id="payName" autocomplete="name" placeholder="Prénom Nom"></label>
+      <div class="pay-amount"><span data-i18n="pw.amount">Montant</span><b id="payAmount">—</b></div>
+    </div>
+    <p class="pay-memo-line"><span data-i18n="pw.memo">Note à indiquer avec votre paiement :</span> <code id="payMemo"></code>
+      <button type="button" class="copy" data-copy="payMemo" data-i18n="pw.copy">Copier</button></p>
+
+    <div class="pay-methods" id="payMethods">
+      <article class="pay-card" id="m-card" hidden>
+        <h2><span aria-hidden="true">💳</span> <span data-i18n="mc.t">Carte bancaire</span></h2>
+        <p data-i18n="mc.p">Visa, Mastercard, American Express, Apple Pay ou Google Pay, sur la page de paiement sécurisée de Stripe. Un reçu vous est envoyé par courriel.</p>
+        <a class="btn btn-red" id="cardBtn" href="#" target="_blank" rel="noopener"><span data-i18n="mc.b">Payer par carte</span> <span class="amt"></span></a>
+      </article>
+
+      <article class="pay-card" id="m-cashapp" hidden>
+        <h2><span aria-hidden="true">💵</span> Cash App</h2>
+        <p data-i18n="ma.p">Ouvre Cash App avec le montant déjà rempli. Ajoutez la note ci-dessus avant d'envoyer.</p>
+        <p class="pay-id"><span data-i18n="ma.to">Envoyer à</span> <b id="cashtag"></b> <button type="button" class="copy" data-copy="cashtag" data-i18n="pw.copy">Copier</button></p>
+        <a class="btn btn-green" id="cashBtn" href="#" target="_blank" rel="noopener"><span data-i18n="ma.b">Payer avec Cash App</span> <span class="amt"></span></a>
+      </article>
+
+      <article class="pay-card" id="m-zelle" hidden>
+        <h2><span aria-hidden="true">🏦</span> Zelle</h2>
+        <ol class="pay-steps">
+          <li data-i18n="mz.1">Ouvrez l'application de votre banque et choisissez « Zelle ».</li>
+          <li><span data-i18n="mz.2">Envoyez à :</span> <b id="zelleTo"></b> <button type="button" class="copy" data-copy="zelleTo" data-i18n="pw.copy">Copier</button><br><small><span data-i18n="mz.n">Nom affiché :</span> <span id="zelleName"></span></small></li>
+          <li><span data-i18n="mz.3">Montant :</span> <b class="amt"></b></li>
+          <li data-i18n="mz.4">Dans la note, collez le texte ci-dessus.</li>
+        </ol>
+        <p class="pay-small" data-i18n="mz.w">Zelle ne permet pas d'annuler un paiement : vérifiez bien le nom affiché avant d'envoyer.</p>
+      </article>
+
+      <div class="pay-none" id="payNone" hidden>
+        <p data-i18n="pn.p">Le paiement en ligne sera disponible très bientôt. En attendant, le bureau vous indiquera comment régler votre cotisation.</p>
+        <a class="btn btn-red" href="index.html#contact" data-i18n="oc.cta">Contacter le bureau</a>
+      </div>
+    </div>
+
+    <p class="pay-small" data-i18n="pw.after">Une fois votre paiement reçu, le bureau confirme votre adhésion par courriel. Le site ne voit ni n'enregistre jamais vos coordonnées bancaires.</p>
+    <p class="pay-small"><span data-i18n="pw.notyet">Pas encore inscrit ?</span> <a href="index.html#join" data-i18n="pw.join">Remplir le formulaire d'adhésion</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="credits"><span data-i18n="ft.credits">Musiques et vidéos © leurs artistes, lues avec le lecteur officiel de YouTube depuis leurs chaînes. Actualités : titres et liens vers les sites des éditeurs, qui en détiennent les droits. Un contenu vous concerne et vous souhaitez qu'il soit retiré ? </span><a href="index.html#contact" data-i18n="ft.takedown">Écrivez-nous</a>.</p>
+    <div class="copy">
+      <span>© <span id="yr"></span> Association des Burkinabè de Houston</span>
+      <span>🇧🇫 ❤️ 🇺🇸</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.I18N_EN = {
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","ft.credits":"Music and videos © their artists, played with YouTube's official player from their own channels. News: headlines and links to the publishers' websites, who own the rights. A piece of content concerns you and you'd like it removed? ","ft.takedown":"Write to us","nav.contactus.d":"Email, phone, address","nav.org.d":"Board and committees","nav.contact":"Contact","nav.join":"Join",
+  "ph.eyebrow":"💳 Annual dues","ph.title":"Pay my membership dues",
+  "ph.p":"Choose your membership type and how to pay: debit/credit card, Cash App or Zelle.",
+  "pw.tier":"Membership","pw.name":"Member's name","pw.amount":"Amount","pw.memo":"Note to add with your payment:","pw.copy":"Copy",
+  "t1.t":"Student","t2.t":"Individual","t3.t":"Family",
+  "mc.t":"Debit / credit card","mc.p":"Visa, Mastercard, American Express, Apple Pay or Google Pay, on Stripe's secure payment page. A receipt is emailed to you.","mc.b":"Pay by card",
+  "ma.p":"Opens Cash App with the amount filled in. Add the note above before sending.","ma.to":"Send to","ma.b":"Pay with Cash App",
+  "mz.1":"Open your bank's app and choose “Zelle”.","mz.2":"Send to:","mz.n":"Name shown:","mz.3":"Amount:","mz.4":"In the memo, paste the note above.",
+  "mz.w":"Zelle payments can't be cancelled: check the name shown before sending.",
+  "pn.p":"Online payment will be available very soon. Meanwhile, the board will tell you how to pay your dues.","oc.cta":"Contact the board",
+  "pw.after":"Once your payment is received, the board confirms your membership by email. The website never sees or stores your bank details.",
+  "pw.notyet":"Not registered yet?","pw.join":"Fill in the membership form"
+};
+</script>
+<script src="js/site.js"></script>
+<script>
+// Payment options come from data/payments.json; an option with no setting is hidden.
+const $ = (id) => document.getElementById(id);
+const isEn = () => document.documentElement.lang === 'en';
+const TIER_FR = { student: 'Étudiant', individual: 'Individuel', family: 'Famille' };
+const TIER_EN = { student: 'Student', individual: 'Individual', family: 'Family' };
+const params = new URLSearchParams(location.search);
+let cfg = null;
+let stored = {};
+try { stored = JSON.parse(sessionStorage.getItem('abh-member') || '{}'); } catch {}
+
+if (TIER_FR[params.get('tier') || stored.tier]) $('payTier').value = params.get('tier') || stored.tier;
+if (stored.name) $('payName').value = stored.name;
+
+const money = (n) => '$' + Number(n).toFixed(Number(n) % 1 ? 2 : 0);
+const httpsUrl = (u) => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u.trim()) ? u.trim() : '';
+const cashtagOf = (t) => { const m = String(t || '').trim().match(/^\$?([A-Za-z][A-Za-z0-9_]{0,19})$/); return m ? m[1] : ''; };
+
+function render(){
+  if (!cfg) return;
+  const tier = $('payTier').value;
+  const amount = Number(cfg.amounts?.[tier]) || 0;
+  const name = $('payName').value.trim().replace(/\s+/g, ' ').slice(0, 60);
+  const memo = `ABH ${isEn() ? 'dues' : 'cotisation'} ${new Date().getFullYear()} – ${(isEn() ? TIER_EN : TIER_FR)[tier]}${name ? ' – ' + name : ''}`;
+  $('payAmount').textContent = amount ? money(amount) : '—';
+  $('payMemo').textContent = memo;
+  document.querySelectorAll('.amt').forEach((n) => n.textContent = amount ? money(amount) : '');
+
+  // Card: Stripe Payment Link for this membership type (email prefilled when known).
+  const card = httpsUrl(cfg.card?.[tier]);
+  $('m-card').hidden = !card;
+  if (card) {
+    const u = new URL(card);
+    if (stored.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(stored.email)) u.searchParams.set('prefilled_email', stored.email);
+    $('cardBtn').href = u.toString();
+  }
+  // Cash App: cash.app/$tag/amount opens the app with the amount filled in.
+  const tag = cashtagOf(cfg.cashapp?.cashtag);
+  $('m-cashapp').hidden = !tag;
+  if (tag) { $('cashtag').textContent = '$' + tag; $('cashBtn').href = `https://cash.app/$${tag}${amount ? '/' + amount : ''}`; }
+  // Zelle: no web link exists, so show who to pay and the steps.
+  const z = String(cfg.zelle?.recipient || '').trim();
+  $('m-zelle').hidden = !z;
+  if (z) { $('zelleTo').textContent = z; $('zelleName').textContent = cfg.zelle.name || ''; }
+
+  $('payNone').hidden = !!(card || tag || z);
+}
+
+document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+  const text = $(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const r = document.createRange(); r.selectNodeContents($(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+  const old = b.textContent; b.textContent = isEn() ? 'Copied ✓' : 'Copié ✓'; setTimeout(() => b.textContent = old, 1500);
+}));
+$('payTier').addEventListener('change', render);
+$('payName').addEventListener('input', render);
+document.addEventListener('langchange', render);
+
+fetch('data/payments.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => { cfg = d; render(); })
+  .catch(() => { cfg = { amounts: {} }; render(); });
+</script>
+</body>
+</html>

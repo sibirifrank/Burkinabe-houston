@@ -1,0 +1,19 @@
+{
+  "_help": "Membership dues payment settings. Leave a value empty to hide that option on payer.html. See README, section 'Paiement des cotisations'.",
+  "amounts": { "student": 25, "individual": 60, "family": 100 },
+  "card": {
+    "_help": "Stripe Payment Links (https://buy.stripe.com/...), one per membership type.",
+    "student": "",
+    "individual": "",
+    "family": ""
+  },
+  "cashapp": {
+    "_help": "The association's $Cashtag, e.g. $ABHouston",
+    "cashtag": ""
+  },
+  "zelle": {
+    "_help": "Email or US phone number registered with Zelle, and the name members will see in their bank app.",
+    "recipient": "",
+    "name": "Association des Burkinabè de Houston"
+  }
+}

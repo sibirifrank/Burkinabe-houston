@@ -266,6 +266,7 @@
       <button class="btn btn-red" type="submit" data-i18n="f.submit">Envoyer ma demande</button>
       <p class="privacy" data-i18n="f.privacy">Vos informations servent uniquement au bureau de l'ABH pour gérer votre adhésion. Elles ne sont ni publiées ni partagées. Pour les consulter, les corriger ou les supprimer, contactez-nous.</p>
       <div class="form-msg" id="formMsg" role="status"></div>
+      <p class="pay-small"><span data-i18n="j.already">Déjà inscrit ?</span> <a href="payer.html" data-i18n="j.paylink">Régler ma cotisation en ligne</a> <span data-i18n="j.payhow">(carte, Cash App ou Zelle)</span></p>
     </form>
   </div>
 </section>
@@ -336,7 +337,7 @@
 
 <script>
 window.I18N_EN = {
-  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.culture":"Culture","nav.contact":"Contact","nav.join":"Join","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","ft.credits":"Music and videos © their artists, played with YouTube's official player from their own channels. News: headlines and links to the publishers' websites, who own the rights. A piece of content concerns you and you'd like it removed? ","ft.takedown":"Write to us","nav.contactus.d":"Email, phone, address","nav.org.d":"Board and committees",
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.culture":"Culture","nav.contact":"Contact","nav.join":"Join","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","ft.credits":"Music and videos © their artists, played with YouTube's official player from their own channels. News: headlines and links to the publishers' websites, who own the rights. A piece of content concerns you and you'd like it removed? ","ft.takedown":"Write to us","nav.contactus.d":"Email, phone, address","nav.org.d":"Board and committees","j.already":"Already registered?","j.paylink":"Pay your dues online","j.payhow":"(card, Cash App or Zelle)",
   "nt.kicker":"News from home","nt.title":"Burkina Faso news","nt.cta":"All news & vlogs","nt.empty":"The latest headlines from Burkina Faso will appear here every day.",
   "hero.eyebrow":"🇧🇫 Houston, Texas · By the community, for the community",
   "hero.title":"The heart of Faso in Houston",
@@ -441,8 +442,14 @@ joinForm.addEventListener('submit', async e => {
         city: f.city.value, msg: f.msg.value, news: f.news.checked, lang, website: f.website.value, t: Date.now() - formOpened })
     });
     if (!res.ok) throw new Error(res.status);
-    say('ok', `Merci, ${first} ! Votre demande d'adhésion est bien enregistrée. Un membre du bureau vous contactera bientôt. Barka !`,
-              `Thank you, ${first}! Your membership application has been recorded. A board member will contact you soon. Barka!`);
+    const tier = f.tier.value;
+    try { sessionStorage.setItem('abh-member', JSON.stringify({ name: `${first} ${f.last.value.trim()}`, email: f.email.value.trim(), tier })); } catch {}
+    say('ok', `Merci, ${first} ! Votre demande d'adhésion est bien enregistrée. Vous pouvez dès maintenant régler votre cotisation. Barka !`,
+              `Thank you, ${first}! Your membership application has been recorded. You can pay your dues right now. Barka!`);
+    const pay = document.createElement('a');
+    pay.className = 'btn btn-green join-pay'; pay.href = 'payer.html?tier=' + encodeURIComponent(tier);
+    pay.textContent = lang === 'en' ? 'Pay my dues →' : 'Régler ma cotisation →';
+    document.getElementById('formMsg').append(document.createElement('br'), pay);
     f.reset();
   } catch (err) {
     say('error', "Désolé, l'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou contactez le bureau.", "Sorry, your application could not be sent. Check your connection and try again, or contact the board.");

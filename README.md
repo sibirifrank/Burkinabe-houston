@@ -100,3 +100,28 @@ How the site avoids copyright problems:
 - **Texts** on the site were written for the association. Do not paste articles, lyrics or photos from other sites into `data/posts.json`: link to them instead, or ask the author's permission and credit them.
 - **Your own vlogs**: only use music you have the rights to (YouTube may mute or block videos with copyrighted songs).
 - **Takedown requests**: every page footer invites rights holders to write to the association through the Contact section. If a request arrives, remove the artist from `data/music-artists.json` or the outlet from `FEEDS` in `scripts/fetch-news.mjs`.
+
+## Paiement des cotisations (carte, Cash App, Zelle)
+
+`payer.html` lets members pay their dues. It opens after the membership form
+("Régler ma cotisation →"), from the link under the form, and from the welcome email.
+All settings are in **`data/payments.json`**; an option left empty is hidden.
+
+| Option | What to put in `data/payments.json` | How it works |
+|---|---|---|
+| Debit/credit card | `card.student`, `card.individual`, `card.family`: one **Stripe Payment Link** each (`https://buy.stripe.com/...`) | Opens Stripe's secure page (cards, Apple Pay, Google Pay). Stripe emails the receipt and pays out to the association's bank account. |
+| Cash App | `cashapp.cashtag`, e.g. `$ABHouston` | Opens Cash App with the amount filled in. |
+| Zelle | `zelle.recipient` (email or US phone registered with Zelle) and `zelle.name` | Zelle has no web link: the page shows who to pay, the amount and the memo to paste. |
+
+The amounts are in `amounts` (also shown on the homepage tiers: change both together).
+Every payment carries the memo `ABH cotisation <year> – <formule> – <name>`, so the
+treasurer can match it to the row in `members.csv` and set `statut` to `payé`.
+The website never sees card or bank details.
+
+**Stripe Payment Links:** stripe.com → create an account for the association
+(nonprofits can ask Stripe for reduced fees) → **Product catalog → Add product**
+"Cotisation ABH – Famille", one-time price $100 → **Create payment link**. Repeat for
+Individuel and Étudiant. Copy each `https://buy.stripe.com/...` link into the file.
+
+**Cash App:** use a Cash App for Business account for the association
+(a personal account is not meant for collecting dues).

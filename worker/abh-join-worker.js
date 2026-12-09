@@ -178,23 +178,27 @@ async function appendRow(env, row) {
 // ---------- Welcome email (sent through resend.com) ----------
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TIERS_EN = { 'Étudiant': 'Student', 'Individuel': 'Individual', 'Famille': 'Family' };
+const TIER_KEY = { 'Étudiant': 'student', 'Individuel': 'individual', 'Famille': 'family' };
 
 function welcomeMessage(row) {
   const en = row.langue === 'en';
   const name = row.prenom;
   const tier = en ? TIERS_EN[row.formule] || row.formule : row.formule;
+  const payUrl = `https://burkinabehouston.org/payer.html?tier=${TIER_KEY[row.formule] || ''}`;
   const subject = en ? `Welcome to the ABH, ${name}!` : `Bienvenue à l'ABH, ${name} !`;
   const paras = en ? [
     `Hello ${name},`,
     `Thank you for applying to join the Association des Burkinabè de Houston! We have received your membership application (${tier} membership).`,
-    `A member of the board will contact you soon to confirm your membership and explain how to pay your dues.`,
+    `You can pay your dues online now, by debit/credit card, Cash App or Zelle: PAYLINK`,
+    `A member of the board will contact you soon to confirm your membership.`,
     `In the meantime, find our events, vlogs and daily news from Burkina Faso at burkinabehouston.org.`,
     `Barka, and welcome to the family!`,
     `The ABH board`,
   ] : [
     `Bonjour ${name},`,
     `Merci d'avoir demandé à rejoindre l'Association des Burkinabè de Houston ! Nous avons bien reçu votre demande d'adhésion (formule ${tier}).`,
-    `Un membre du bureau vous contactera très bientôt pour confirmer votre adhésion et vous expliquer comment régler votre cotisation.`,
+    `Vous pouvez dès maintenant régler votre cotisation en ligne, par carte bancaire, Cash App ou Zelle : PAYLINK`,
+    `Un membre du bureau vous contactera très bientôt pour confirmer votre adhésion.`,
     `En attendant, retrouvez nos événements, nos vlogs et l'actualité quotidienne du Burkina Faso sur burkinabehouston.org.`,
     `Barka, et bienvenue dans la famille !`,
     `Le bureau de l'ABH`,
@@ -208,12 +212,12 @@ function welcomeMessage(row) {
 <tr><td style="height:6px;background:#d32f2f"></td></tr><tr><td style="height:6px;background:#009a44"></td></tr>
 <tr><td style="padding:28px 28px 8px;font-size:22px;font-weight:bold;color:#009a44">★ ${esc(subject)}</td></tr>
 <tr><td style="padding:0 28px 24px;font-size:16px;line-height:1.55">
-${paras.map((p, i) => `<p style="margin:0 0 14px${i === paras.length - 1 ? ';font-weight:bold' : ''}">${esc(p).replace('burkinabehouston.org', '<a href="https://burkinabehouston.org" style="color:#d32f2f">burkinabehouston.org</a>')}</p>`).join('\n')}
+${paras.map((p, i) => `<p style="margin:0 0 14px${i === paras.length - 1 ? ';font-weight:bold' : ''}">${esc(p).replace('PAYLINK', `<br><a href="${payUrl}" style="display:inline-block;margin-top:10px;background:#009a44;color:#fff;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:999px">${en ? 'Pay my dues' : 'Régler ma cotisation'} →</a>`).replace(/burkinabehouston\.org(?![\/"])/, '<a href="https://burkinabehouston.org" style="color:#d32f2f">burkinabehouston.org</a>')}</p>`).join('\n')}
 </td></tr>
 <tr><td style="padding:14px 28px;background:#fcd116;font-size:14px;font-weight:bold;text-align:center">« La Patrie ou la Mort, nous vaincrons »</td></tr>
 <tr><td style="padding:16px 28px;font-size:12px;color:#6b6257">${esc(foot)}</td></tr>
 </table></td></tr></table></body></html>`;
-  const text = paras.join('\n\n') + '\n\nhttps://burkinabehouston.org\n\n--\n' + foot;
+  const text = paras.join('\n\n').replace('PAYLINK', payUrl) + '\n\nhttps://burkinabehouston.org\n\n--\n' + foot;
   return { subject, html, text };
 }
 

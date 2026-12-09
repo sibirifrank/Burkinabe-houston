@@ -529,3 +529,36 @@ section[id],[id="top"]{scroll-margin-top:72px}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 form .privacy{font-size:.8rem;color:var(--muted);line-height:1.45}
 form button[disabled]{opacity:.7;cursor:wait}
+
+/* ---------- Membership dues payment (payer.html) ---------- */
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-dk)}
+.pay-sec{padding:3rem 0 4rem}
+.pay-wrap{max-width:980px}
+.pay-who{display:grid;grid-template-columns:1fr 1.4fr auto;gap:1rem;align-items:end;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.4rem}
+.pay-who label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem}
+.pay-who select,.pay-who input{font:inherit;font-size:16px;padding:.7rem .8rem;border:1.5px solid #d9cfbf;border-radius:10px;background:#fff;color:var(--ink)}
+.pay-amount{display:flex;flex-direction:column;align-items:flex-end;font-weight:600;font-size:.9rem}
+.pay-amount b{font-family:Fraunces,serif;font-size:2.2rem;line-height:1;color:var(--red)}
+.pay-memo-line{margin:1rem 0 1.6rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.95rem}
+.pay-memo-line code{background:var(--clay);padding:.35rem .6rem;border-radius:8px;font-family:inherit;font-weight:600}
+.copy{font:inherit;font-size:.8rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green-dk);cursor:pointer}
+.copy:hover{background:#e9f6ee}
+.pay-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.pay-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;display:flex;flex-direction:column;gap:.7rem;border-top:5px solid var(--gold)}
+.pay-card[hidden],.pay-none[hidden]{display:none}
+.pay-card h2{font-size:1.25rem;margin:0}
+.pay-card p{margin:0;color:var(--muted);font-size:.95rem}
+.pay-card .btn{margin-top:auto;text-align:center}
+.pay-id{color:var(--ink)!important;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.pay-steps{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.45rem;font-size:.95rem}
+.pay-steps b{overflow-wrap:anywhere}
+.pay-steps small{display:block;line-height:1.4;margin-top:.35rem;color:var(--muted)}
+.pay-none{grid-column:1/-1;background:#fff;border-radius:var(--radius);padding:1.6rem;text-align:center;box-shadow:var(--shadow)}
+.pay-none p{margin:0 0 1rem}
+.pay-small{font-size:.85rem;color:var(--muted);margin:1.2rem 0 0}
+.join-pay{margin-top:.8rem}
+@media (max-width:700px){
+  .pay-who{grid-template-columns:1fr}
+  .pay-amount{flex-direction:row;justify-content:space-between;align-items:center}
+}
