@@ -598,3 +598,5 @@ form button[disabled]{opacity:.7;cursor:wait}
 .fb-slides .cap-txt{margin:.3rem 0 0;font-size:.9rem;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fb-slides .cap-txt:empty{display:none}
 @media (prefers-reduced-motion:reduce){.fb-slides .slide{transition:none}}
+.fb-slides .cap-credit{display:block;margin-top:.25rem;font-size:.75rem;color:var(--muted)}
+.fb-slides .cap-credit:empty{display:none}

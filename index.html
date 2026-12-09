@@ -435,7 +435,11 @@ document.getElementById('joinForm').addEventListener('reset', () => setTimeout((
     const p = photos[i];
     box.querySelector('.cap-date').textContent = fmt(p.date);
     box.querySelector('.cap-txt').textContent = p.caption || '';
-    box.querySelector('.cap-link').href = p.link || FB_PAGE;
+    const link = box.querySelector('.cap-link');
+    link.href = p.link || FB_PAGE;
+    link.querySelector('svg').style.display = p.credit ? 'none' : '';
+    link.lastChild.textContent = ' ' + (p.credit ? (lang === 'en' ? 'Read the article' : "Lire l'article") : (lang === 'en' ? 'See on Facebook' : 'Voir sur Facebook'));
+    box.querySelector('.cap-credit').textContent = p.credit || '';
     // Load this picture and the next one ahead of time.
     const imgs = box.querySelectorAll('.slide img');
     [imgs[i], imgs[(i + 1) % imgs.length]].forEach(im => { if (im && !im.getAttribute('src')) im.src = im.dataset.src; });
@@ -446,11 +450,11 @@ document.getElementById('joinForm').addEventListener('reset', () => setTimeout((
     box.className = 'fb-slides';
     box.removeAttribute('role'); box.removeAttribute('aria-label');
     box.setAttribute('aria-roledescription', 'carousel');
-    box.setAttribute('aria-label', lang === 'en' ? 'Photos from our Facebook page' : 'Photos de notre page Facebook');
+    box.setAttribute('aria-label', photos[0]?.credit ? (lang === 'en' ? 'News photos from the Presidency of Burkina Faso' : 'Photos de l\'actualité de la Présidence du Faso') : (lang === 'en' ? 'Photos from our Facebook page' : 'Photos de notre page Facebook'));
     const track = mk('div', 'track');
     photos.forEach((p, k) => {
       const s = mk('div', 'slide');
-      const img = mk('img'); img.alt = p.caption || (lang === 'en' ? 'Photo from the ABH Facebook page' : "Photo de la page Facebook de l'ABH");
+      const img = mk('img'); img.alt = p.caption || (lang === 'en' ? 'Photo' : 'Photo');
       img.dataset.src = p.src; if (k < 2) img.src = p.src; img.decoding = 'async';
       img.onerror = () => { s.remove(); };
       s.append(img); track.append(s);
@@ -470,7 +474,7 @@ document.getElementById('joinForm').addEventListener('reset', () => setTimeout((
     fb.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07"/></svg>';
     fb.append(' ' + (lang === 'en' ? 'See on Facebook' : 'Voir sur Facebook'));
     top.append(mk('span', 'cap-date'), fb);
-    cap.append(top, mk('p', 'cap-txt'));
+    cap.append(top, mk('p', 'cap-txt'), mk('small', 'cap-credit'));
     box.replaceChildren(track, prev, next, dots, cap);
     if (photos.length < 2) { prev.hidden = next.hidden = true; dots.hidden = true; }
     if (box.dataset.wired) { show(Math.min(i, photos.length - 1)); play(); return; }
@@ -487,11 +491,14 @@ document.getElementById('joinForm').addEventListener('reset', () => setTimeout((
     show(0); play();
   }
 
-  fetch('data/facebook.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
-    photos = (d.photos || []).filter(p => p && typeof p.src === 'string' && /^(images\/facebook\/[\w-]+\.(jpe?g|png|webp)|https:\/\/)/i.test(p.src))
-      .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+  // The association's Facebook photos when connected; otherwise the Presidency of Burkina Faso's news photos.
+  const valid = (list) => (list || []).filter(p => p && typeof p.src === 'string' && /^images\/(facebook|presidence)\/[\w.-]+\.(jpe?g|png|webp)$/i.test(p.src))
+    .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+  const load = (url) => fetch(url, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).then(d => valid(d.photos)).catch(() => []);
+  load('data/facebook.json').then(fb => fb.length ? fb : load('data/presidence.json')).then(list => {
+    photos = list;
     if (photos.length) build();
-  }).catch(() => {});
+  });
   document.addEventListener('langchange', () => { if (photos.length) build(); });
 })();
 

@@ -151,3 +151,13 @@ It needs a page admin to create a token once (about 15 minutes):
 
 If the page password changes or an admin is removed, the token can stop working: redo steps 2–4.
 Only photos already public on the page are copied.
+
+### Photos de la Présidence du Faso (used while Facebook isn't connected)
+
+`scripts/fetch-presidence.mjs` runs daily: it reads the news feed of presidencedufaso.bf,
+takes the main photo of each recent article (up to 20, newest first) into `images/presidence/`
+and lists them in `data/presidence.json`. Each slide shows the date, the article title,
+"© Présidence du Faso" and a link to the original article. When Facebook photos exist
+(`data/facebook.json`), the slideshow shows those instead.
+To stop using the Presidency's photos, delete the "Fetch Presidency news photos" step
+in the workflow and empty `data/presidence.json` (`{ "photos": [] }`).
