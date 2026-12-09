@@ -109,7 +109,9 @@
         </div>
       </div>
     </div>
-    <div class="pattern reveal" role="img" aria-label="Motif inspiré du Faso Dan Fani">
+    <!-- Photos from the association's Facebook page (data/facebook.json, refreshed daily), newest first.
+         Until there are photos, the Faso Dan Fani pattern is shown instead. -->
+    <div class="pattern reveal" id="fbSlides" role="img" aria-label="Motif inspiré du Faso Dan Fani">
       <div class="pattern-label">
         <b>Faso Dan Fani</b>
         <p data-i18n="about.fdf">Le pagne tissé du Faso, symbole de fierté et de savoir-faire, inspire l'identité de notre association.</p>
@@ -417,6 +419,81 @@ tierRadios.forEach(r => r.addEventListener('change', () => {
 }));
 tierSelect.addEventListener('change', () => showTier(tierSelect.value));
 document.getElementById('joinForm').addEventListener('reset', () => setTimeout(() => showTier(tierSelect.value)));
+
+// ---------- Facebook photo slideshow (About section), newest to oldest ----------
+(function(){
+  const box = document.getElementById('fbSlides');
+  const FB_PAGE = document.querySelector('.fb-banner')?.href || 'https://www.facebook.com/';
+  let photos = [], i = 0, timer = null, paused = false;
+  const fmt = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(lang === 'en' ? 'en-US' : 'fr-FR', {day:'numeric', month:'long', year:'numeric'}); };
+  const mk = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+
+  function show(n){
+    i = (n + photos.length) % photos.length;
+    box.querySelectorAll('.slide').forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); });
+    box.querySelectorAll('.dots button').forEach((d, k) => d.setAttribute('aria-current', k === i));
+    const p = photos[i];
+    box.querySelector('.cap-date').textContent = fmt(p.date);
+    box.querySelector('.cap-txt').textContent = p.caption || '';
+    box.querySelector('.cap-link').href = p.link || FB_PAGE;
+    // Load this picture and the next one ahead of time.
+    const imgs = box.querySelectorAll('.slide img');
+    [imgs[i], imgs[(i + 1) % imgs.length]].forEach(im => { if (im && !im.getAttribute('src')) im.src = im.dataset.src; });
+  }
+  function play(){ clearInterval(timer); if (!paused && photos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), 5000); }
+
+  function build(){
+    box.className = 'fb-slides';
+    box.removeAttribute('role'); box.removeAttribute('aria-label');
+    box.setAttribute('aria-roledescription', 'carousel');
+    box.setAttribute('aria-label', lang === 'en' ? 'Photos from our Facebook page' : 'Photos de notre page Facebook');
+    const track = mk('div', 'track');
+    photos.forEach((p, k) => {
+      const s = mk('div', 'slide');
+      const img = mk('img'); img.alt = p.caption || (lang === 'en' ? 'Photo from the ABH Facebook page' : "Photo de la page Facebook de l'ABH");
+      img.dataset.src = p.src; if (k < 2) img.src = p.src; img.decoding = 'async';
+      img.onerror = () => { s.remove(); };
+      s.append(img); track.append(s);
+    });
+    const prev = mk('button', 'sl-nav prev'), next = mk('button', 'sl-nav next');
+    const chev = (d) => `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    prev.innerHTML = chev('M12.5 4 6.5 10l6 6'); next.innerHTML = chev('M7.5 4l6 6-6 6');
+    prev.type = next.type = 'button';
+    prev.ariaLabel = lang === 'en' ? 'Previous photo' : 'Photo précédente';
+    next.ariaLabel = lang === 'en' ? 'Next photo' : 'Photo suivante';
+    prev.onclick = () => { show(i - 1); play(); }; next.onclick = () => { show(i + 1); play(); };
+    const dots = mk('div', 'dots');
+    if (photos.length <= 12) photos.forEach((_, k) => { const d = mk('button'); d.type = 'button'; d.ariaLabel = `${k + 1} / ${photos.length}`; d.onclick = () => { show(k); play(); }; dots.append(d); });
+    const cap = mk('div', 'cap');
+    const top = mk('div', 'cap-top');
+    const fb = mk('a', 'cap-link'); fb.target = '_blank'; fb.rel = 'noopener';
+    fb.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07"/></svg>';
+    fb.append(' ' + (lang === 'en' ? 'See on Facebook' : 'Voir sur Facebook'));
+    top.append(mk('span', 'cap-date'), fb);
+    cap.append(top, mk('p', 'cap-txt'));
+    box.replaceChildren(track, prev, next, dots, cap);
+    if (photos.length < 2) { prev.hidden = next.hidden = true; dots.hidden = true; }
+    if (box.dataset.wired) { show(Math.min(i, photos.length - 1)); play(); return; }
+    box.dataset.wired = '1';
+    // Swipe on phones.
+    let x0 = null;
+    box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+    box.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+    box.addEventListener('mouseenter', () => { paused = true; play(); });
+    box.addEventListener('mouseleave', () => { paused = false; play(); });
+    box.addEventListener('focusin', () => { paused = true; play(); });
+    box.addEventListener('focusout', () => { paused = false; play(); });
+    document.addEventListener('visibilitychange', () => { paused = document.hidden; play(); });
+    show(0); play();
+  }
+
+  fetch('data/facebook.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+    photos = (d.photos || []).filter(p => p && typeof p.src === 'string' && /^(images\/facebook\/[\w-]+\.(jpe?g|png|webp)|https:\/\/)/i.test(p.src))
+      .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+    if (photos.length) build();
+  }).catch(() => {});
+  document.addEventListener('langchange', () => { if (photos.length) build(); });
+})();
 
 // Membership form → Cloudflare relay → members.csv in the private GitHub repository.
 const joinForm = document.getElementById('joinForm');

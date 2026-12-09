@@ -125,3 +125,29 @@ Individuel and Étudiant. Copy each `https://buy.stripe.com/...` link into the f
 
 **Cash App:** use a Cash App for Business account for the association
 (a personal account is not meant for collecting dues).
+
+## Photos Facebook (diaporama de l'accueil)
+
+The "Qui sommes-nous" section shows the newest photos from the association's Facebook
+page, newest to oldest. Every day the workflow runs `scripts/fetch-facebook.mjs`, which
+copies the photos of the 40 latest posts (up to 30 photos) into `images/facebook/`
+and lists them in `data/facebook.json`. Until there are photos, the Faso Dan Fani
+pattern is shown instead.
+
+It needs a page admin to create a token once (about 15 minutes):
+
+1. Sign in to **developers.facebook.com** with an account that is **admin of the ABH page**.
+   **My Apps → Create app** → use case **Other** → type **Business** → name it `ABH site`.
+2. **Tools → Graph API Explorer**: choose the app `ABH site`, click **Get Token → Get User Access Token**,
+   tick `pages_show_list` and `pages_read_engagement`, **Generate Access Token**, and allow the ABH page.
+3. Make it permanent: open **Tools → Access Token Debugger**, paste the token, click
+   **Extend Access Token** and copy the new one. Back in the Graph API Explorer, paste it in
+   "Access Token" and run `me/accounts`. In the answer, find the ABH page: copy its **`id`**
+   and its **`access_token`** (this page token does not expire).
+4. In GitHub: **Burkinabe-houston → Settings → Secrets and variables → Actions → New repository secret**:
+   `FB_PAGE_ID` = the id, `FB_PAGE_TOKEN` = the page access_token.
+5. **Actions → Daily Burkina Faso news, music & Facebook photos → Run workflow**. The photos
+   appear on the site a minute after it finishes.
+
+If the page password changes or an admin is removed, the token can stop working: redo steps 2–4.
+Only photos already public on the page are copied.
