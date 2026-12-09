@@ -600,3 +600,30 @@ form button[disabled]{opacity:.7;cursor:wait}
 @media (prefers-reduced-motion:reduce){.fb-slides .slide{transition:none}}
 .fb-slides .cap-credit{display:block;margin-top:.25rem;font-size:.75rem;color:var(--muted)}
 .fb-slides .cap-credit:empty{display:none}
+
+/* ---------- RTB TV news (blog.html#journal) ---------- */
+.jt-sec{background:#141311;color:#f3eee6}
+.jt-sec .kicker{color:var(--gold)}
+.jt-sec h2{color:#fff}
+.jt-sec .sec-head p,.jt-sec .disclaimer{color:#bdb4a6}
+.jt-sec .disclaimer a{color:var(--gold)}
+.jt-sec.empty-jt{display:none}
+.jt-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.4rem;align-items:start}
+.jt-player{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.jt-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.jt-poster{position:absolute;inset:0;padding:0;border:0;cursor:pointer;background:#000;display:block;width:100%}
+.jt-poster img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;transition:opacity .2s}
+.jt-poster:hover img{opacity:1}
+.jt-poster .big-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.jt-now{display:flex;align-items:center;gap:.7rem;margin-top:.9rem;flex-wrap:wrap}
+.jt-now b{font-size:1.05rem;color:#fff;text-transform:capitalize}
+.jt-badge{background:var(--red);color:#fff;font-weight:700;font-size:.8rem;padding:.25rem .65rem;border-radius:999px;letter-spacing:.03em}
+.jt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;max-height:460px;overflow:auto;padding-right:.3rem}
+.jt-item{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;padding:.4rem;border-radius:10px;border:1px solid transparent;background:#1f1d1a;color:inherit;cursor:pointer;font:inherit}
+.jt-item:hover{background:#2a2723}
+.jt-item.on{border-color:var(--gold);background:#2a2723}
+.jt-item img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none}
+.jt-item span{display:flex;flex-direction:column;line-height:1.3}
+.jt-item b{font-size:.9rem;color:#fff}
+.jt-item small{font-size:.8rem;color:#bdb4a6;text-transform:capitalize}
+@media (max-width:900px){.jt-grid{grid-template-columns:1fr}.jt-list{max-height:none;flex-direction:row;overflow-x:auto;padding-bottom:.4rem}.jt-list li{flex:0 0 210px}}

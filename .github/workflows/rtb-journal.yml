@@ -1,0 +1,39 @@
+name: RTB TV news (hourly)
+
+on:
+  schedule:
+    - cron: "41 * * * *"    # every hour: RTB posts many videos a day and its feed lists only the latest 15
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rtb-journal
+  cancel-in-progress: false
+
+jobs:
+  update-rtb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch RTB bulletins
+        run: node scripts/fetch-rtb.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rtb.json
+          if git diff --cached --quiet; then
+            echo "No new bulletin."
+          else
+            git commit -m "RTB journal update $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && exit 0
+              sleep $((i * 5))
+            done
+            exit 1
+          fi

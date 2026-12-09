@@ -162,6 +162,15 @@ and lists them in `data/presidence.json`. Each slide shows the date, the article
 To stop using the Presidency's photos, delete the "Fetch Presidency news photos" step
 in the workflow and empty `data/presidence.json` (`{ "photos": [] }`).
 
+### Journal télévisé de la RTB (blog → « Journal RTB »)
+
+`scripts/fetch-rtb.mjs` runs every hour (`.github/workflows/rtb-journal.yml`). It reads the
+public YouTube feed of the RTB channel (@rtburkina), keeps the JT 13H and JT 20H bulletins
+that can be embedded, and lists the last 14 in `data/rtb.json`. The blog page plays them in
+YouTube's official player (privacy mode) with the credit "Vidéos © RTB" and a link to the
+channel; no video is copied to this site. Direct link: `blog.html#journal`.
+To stop it, disable the workflow in the Actions tab.
+
 ## Security
 
 | Threat | Protection |

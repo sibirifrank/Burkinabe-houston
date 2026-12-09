@@ -70,11 +70,30 @@
     <p data-i18n="bh.p">Nos vidéos et articles sur la vie burkinabè à Houston, et chaque jour une sélection des actualités du Burkina Faso.</p>
     <div class="tabs" role="tablist">
       <button class="on" data-tab="all" data-i18n="tab.all">Tout</button>
+      <button data-tab="jt" data-i18n="tab.jt">Journal RTB</button>
       <button data-tab="video" data-i18n="tab.video">Vlogs</button>
       <button data-tab="music" data-i18n="tab.music">Musique</button>
       <button data-tab="article" data-i18n="tab.article">Articles</button>
       <button data-tab="news" data-i18n="tab.news">Actualités du Faso</button>
     </div>
+  </div>
+</section>
+
+<section class="blog-sec jt-sec" id="jt-sec">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:1.4rem">
+      <span class="kicker" data-i18n="jt.kicker">📺 Chaque jour · Radiodiffusion Télévision du Burkina</span>
+      <h2 data-i18n="jt.title">Le journal télévisé de la RTB</h2>
+      <p data-i18n="jt.p">Les JT de 13H et de 20H de la télévision nationale, à regarder ici dès leur mise en ligne.</p>
+    </div>
+    <div class="jt-grid">
+      <div>
+        <div class="jt-player" id="jtPlayer"></div>
+        <div class="jt-now"><span class="jt-badge" id="jtBadge"></span><b id="jtTitle"></b></div>
+      </div>
+      <ol class="jt-list" id="jtList" aria-label="Éditions précédentes"></ol>
+    </div>
+    <p class="disclaimer"><span data-i18n="jt.credit">Vidéos © RTB, lues avec le lecteur officiel de YouTube depuis la chaîne de la RTB.</span> <a href="https://www.youtube.com/@rtburkina" target="_blank" rel="noopener" data-i18n="jt.channel">Voir la chaîne RTB →</a></p>
   </div>
 </section>
 
@@ -150,7 +169,7 @@ window.I18N_EN = {
   "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","ft.credits":"Music and videos © their artists, played with YouTube's official player from their own channels. News: headlines and links to the publishers' websites, who own the rights. A piece of content concerns you and you'd like it removed? ","ft.takedown":"Write to us","nav.contactus.d":"Email, phone, address","nav.org.d":"Executive board","nav.contact":"Contact","nav.join":"Join",
   "bh.eyebrow":"📹 Blog, vlogs & news","bh.title":"Community life, and news from Faso",
   "bh.p":"Our videos and articles about Burkinabè life in Houston, plus a daily selection of news from Burkina Faso.",
-  "tab.all":"All","tab.video":"Vlogs","tab.music":"Music",
+  "tab.all":"All","tab.jt":"RTB News","jt.kicker":"📺 Every day · Burkina Faso national TV","jt.title":"RTB television news","jt.p":"The 1 PM and 8 PM bulletins of Burkina Faso's national television, to watch here as soon as they are online (in French).","jt.credit":"Videos © RTB, played with YouTube's official player from RTB's channel.","jt.channel":"See the RTB channel →","tab.video":"Vlogs","tab.music":"Music",
   "ms.kicker":"New releases · updated daily","ms.title":"Music from Faso","ms.p":"The latest videos from Burkinabè artists, to play right here. Songs play one after another automatically.","ms.ready":"Ready to play","ms.note":"Videos are played from the artists' official YouTube channels with YouTube's player: views and revenue go to the artists, who keep all their rights. Subscribe to their channels to support them!","tab.article":"Articles","tab.news":"Faso news",
   "ps.kicker":"From the community","ps.title":"Our vlogs & articles",
   "ns.kicker":"Updated daily","ns.title":"Burkina Faso news","ns.all":"All sources",
@@ -229,10 +248,49 @@ function renderNews(){
   list.replaceChildren(...news.items.filter(i => source === 'all' || i.source === source).map(newsCard));
 }
 
+
+/* ---------- RTB TV news (data/rtb.json, refreshed every hour) ---------- */
+const jt = { items: [], i: 0 };
+function jtWhen(it){
+  const d = new Date(it.aired || it.date);
+  return isNaN(d) ? '' : d.toLocaleDateString(currentLang() === 'en' ? 'en-US' : 'fr-FR', {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'});
+}
+function jtLabel(it){ return (currentLang() === 'en' ? 'News ' : 'JT ') + it.edition; }
+function jtPoster(it){
+  const box = document.getElementById('jtPlayer');
+  const b = el('button', {className:'jt-poster', type:'button', ariaLabel:(currentLang() === 'en' ? 'Play ' : 'Lire ') + it.title});
+  b.append(el('img', {src:`https://i.ytimg.com/vi/${it.id}/hqdefault.jpg`, alt:'', loading:'lazy'}));
+  b.insertAdjacentHTML('beforeend', '<span class="big-play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>');
+  b.onclick = () => box.replaceChildren(el('iframe', {
+    src:`https://www.youtube-nocookie.com/embed/${it.id}?autoplay=1&rel=0`, title: it.title,
+    allow:'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen:true}));
+  box.replaceChildren(b);
+}
+function renderJt(){
+  const list = document.getElementById('jtList');
+  if (!jt.items.length){ document.getElementById('jt-sec').classList.add('empty-jt'); return; }
+  const it = jt.items[jt.i];
+  jtPoster(it);
+  document.getElementById('jtBadge').textContent = jtLabel(it);
+  document.getElementById('jtTitle').textContent = jtWhen(it);
+  list.replaceChildren(...jt.items.map((x, k) => {
+    const b = el('button', {type:'button', className:'jt-item' + (k === jt.i ? ' on' : ''), onclick:() => { jt.i = k; renderJt(); document.getElementById('jtPlayer').scrollIntoView({behavior:'smooth', block:'nearest'}); }},
+      el('img', {src:`https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`, alt:'', loading:'lazy'}),
+      el('span', {}, el('b', {textContent: jtLabel(x)}), el('small', {textContent: jtWhen(x)})));
+    if (k === jt.i) b.setAttribute('aria-current', 'true');
+    return el('li', {}, b);
+  }));
+}
+fetch('data/rtb.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
+  jt.items = (d.items || []).filter(x => /^[\w-]{11}$/.test(x.id) && /^(13|19|20)H$/.test(x.edition));
+  renderJt();
+}).catch(() => renderJt());
+
 /* ---------- Tabs ---------- */
 function applyTab(){
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.getElementById('news-sec').hidden = !(tab === 'all' || tab === 'news');
+  document.getElementById('jt-sec').hidden = !(tab === 'all' || tab === 'jt');
   document.getElementById('posts-sec').hidden = !(tab === 'all' || tab === 'video' || tab === 'article');
   document.getElementById('music-sec').hidden = !(tab === 'all' || tab === 'music');
   document.querySelectorAll('.post').forEach(c => c.hidden = !(tab === 'all' || tab === c.dataset.type));
@@ -240,8 +298,9 @@ function applyTab(){
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; applyTab(); });
 if (location.hash === '#actualites' || location.hash === '#news') tab = 'news';
 if (location.hash === '#musique' || location.hash === '#music') tab = 'music';
+if (location.hash === '#journal' || location.hash === '#rtb') tab = 'jt';
 
-document.addEventListener('langchange', () => { renderPosts(); renderNews(); });
+document.addEventListener('langchange', () => { if (jt.items.length && !document.querySelector('#jtPlayer iframe')) renderJt(); else if (jt.items.length) { document.getElementById('jtBadge').textContent = jtLabel(jt.items[jt.i]); document.getElementById('jtTitle').textContent = jtWhen(jt.items[jt.i]); } renderPosts(); renderNews(); });
 
 fetch('data/posts.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   posts = (d.posts || []).sort((a, b) => b.date.localeCompare(a.date));
