@@ -1,37 +1,25 @@
 {
-  "_help": "Fill in \"name\" for each position (leave it empty to show 'À confirmer'). \"photo\" is optional: put the image in an images/ folder and write e.g. \"images/president.jpg\" (square photos look best). Add or remove items in \"commissions\" as needed. \"term\" is the board's term of office, e.g. \"Mandat 2025 – 2027\".",
-  "term": "",
-  "term_en": "",
+  "_help": "Executive board shown on organigramme.html. \"photo\" is a square image in images/bureau/. Under a member, \"deputy\" can be one person or a list. \"auditors\" and \"commissions\" (lists) can be added back if the association has them.",
+  "term": "Bureau exécutif",
+  "term_en": "Executive board",
   "assembly": {
     "role": "Assemblée générale",
     "role_en": "General Assembly",
     "note": "L'ensemble des membres · organe suprême",
     "note_en": "All members · highest decision-making body"
   },
-  "auditors": [
-    { "role": "Commissaire aux comptes", "role_en": "Auditor", "name": "", "photo": "" },
-    { "role": "Commissaire aux comptes", "role_en": "Auditor", "name": "", "photo": "" }
-  ],
-  "president": { "role": "Président(e)", "role_en": "President", "name": "", "photo": "" },
+  "president": { "role": "Président", "role_en": "President", "name": "Bonaventure Compaoré", "photo": "images/bureau/president.jpg" },
   "executive": [
     {
-      "role": "Vice-président(e)", "role_en": "Vice President", "name": "", "photo": ""
+      "role": "Secrétaire général", "role_en": "Secretary General", "name": "Naké Pierre Azania Bassolé", "photo": "images/bureau/secretaire-general.jpg",
+      "deputy": [
+        { "role": "Secrétaire à l'information et aux TIC", "role_en": "Secretary for Information & ICT", "name": "Oumarou Kombelemsigri", "photo": "images/bureau/secretaire-information.jpg" },
+        { "role": "Secrétaire aux activités socioculturelles et sportives", "role_en": "Secretary for Sociocultural & Sports Activities", "name": "Roland W. Ouédraogo", "photo": "images/bureau/secretaire-activites.jpg" }
+      ]
     },
     {
-      "role": "Secrétaire général(e)", "role_en": "Secretary General", "name": "", "photo": "",
-      "deputy": { "role": "Secrétaire général(e) adjoint(e)", "role_en": "Deputy Secretary General", "name": "", "photo": "" }
-    },
-    {
-      "role": "Trésorier(ère) général(e)", "role_en": "Treasurer", "name": "", "photo": "",
-      "deputy": { "role": "Trésorier(ère) adjoint(e)", "role_en": "Deputy Treasurer", "name": "", "photo": "" }
+      "role": "Trésorier", "role_en": "Treasurer", "name": "Hado Bernard Silga", "photo": "images/bureau/tresorier.jpg",
+      "deputy": { "role": "Trésorier adjoint", "role_en": "Deputy Treasurer", "name": "Harouna Kafando", "photo": "images/bureau/tresorier-adjoint.jpg" }
     }
-  ],
-  "commissions": [
-    { "icon": "🎉", "role": "Organisation & événements", "role_en": "Organization & Events", "name": "", "photo": "" },
-    { "icon": "🤝", "role": "Affaires sociales & solidarité", "role_en": "Social Affairs & Solidarity", "name": "", "photo": "" },
-    { "icon": "📣", "role": "Communication & information", "role_en": "Communication & Information", "name": "", "photo": "" },
-    { "icon": "🥁", "role": "Culture & sports", "role_en": "Culture & Sports", "name": "", "photo": "" },
-    { "icon": "🎓", "role": "Jeunesse & étudiants", "role_en": "Youth & Students", "name": "", "photo": "" },
-    { "icon": "👩🏾", "role": "Promotion féminine", "role_en": "Women's Affairs", "name": "", "photo": "" }
   ]
 }

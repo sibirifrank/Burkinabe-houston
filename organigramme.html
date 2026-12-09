@@ -152,7 +152,12 @@ function render(){
   (team.executive || []).forEach(p => {
     const col = h('div', 'col');
     col.append(card(p));
-    if (p.deputy) col.append(h('div', 'vline short'), card(p.deputy, 'deputy'));
+    const subs = [].concat(p.deputy || []);
+    if (subs.length){
+      const row = h('div', 'subrow');
+      subs.forEach(d => row.append(card(d, 'deputy')));
+      col.append(h('div', 'vline short'), row);
+    }
     branch.append(col);
   });
 
