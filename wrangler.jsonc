@@ -9,6 +9,11 @@
   "preview_urls": false,
   "keep_vars": true,
   "observability": { "enabled": true },
+  // Per-IP limits (Cloudflare rate-limiting binding): 3 applications/minute, 20 status checks/minute.
+  "ratelimits": [
+    { "name": "JOIN_LIMITER", "namespace_id": "4801", "simple": { "limit": 3, "period": 60 } },
+    { "name": "READ_LIMITER", "namespace_id": "4802", "simple": { "limit": 20, "period": 60 } }
+  ],
   "vars": {
     "GITHUB_REPO": "sibirifrank/abh-membres",
     "ALLOWED_ORIGINS": "https://burkinabehouston.org,https://www.burkinabehouston.org",

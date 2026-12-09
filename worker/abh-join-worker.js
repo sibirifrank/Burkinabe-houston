@@ -20,8 +20,46 @@ const COLUMNS = ['date', 'prenom', 'nom', 'courriel', 'telephone', 'formule', 'v
 const TIERS = { student: 'Étudiant', individual: 'Individuel', family: 'Famille' };
 const LIMITS = { first: 80, last: 80, email: 120, phone: 40, city: 120, msg: 1000 };
 
+// ---------- Protection layer: rate limits and security headers on every response ----------
+// JOIN_LIMITER / READ_LIMITER are Cloudflare rate-limit bindings declared in wrangler.jsonc
+// (per visitor IP address). Cloudflare itself absorbs network-level DDoS before the Worker runs.
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  'Referrer-Policy': 'no-referrer',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Cache-Control': 'no-store',
+  'Cross-Origin-Resource-Policy': 'cross-origin',
+};
+function harden(res) {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const limiter = request.method === 'POST' ? env.JOIN_LIMITER : env.READ_LIMITER;
+    if (limiter) {
+      const { success } = await limiter.limit({ key: ip });
+      if (!success) {
+        console.log('Rate limited:', request.method);
+        const origin = request.headers.get('Origin') || '';
+        const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim());
+        return harden(new Response(JSON.stringify({ ok: false, error: 'rate' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '60', ...(allowed.includes(origin) ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' } : {}) },
+        }));
+      }
+    }
+    return harden(await handle(request, env, ctx));
+  },
+};
+
+async function handle(request, env, ctx) {
+  {
     const origin = request.headers.get('Origin') || '';
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
     const okOrigin = allowed.includes(origin);
@@ -66,7 +104,10 @@ export default {
       }, null, 2), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
     }
     if (request.method !== 'POST') return reply(405, { ok: false, error: 'method' });
+    if (new URL(request.url).pathname !== '/') return reply(404, { ok: false, error: 'path' });
     if (!okOrigin) return reply(403, { ok: false, error: 'origin' });
+    // Only JSON from our own form: blocks cross-site "simple" form posts.
+    if (!(request.headers.get('Content-Type') || '').toLowerCase().startsWith('application/json')) return reply(415, { ok: false, error: 'type' });
     if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return reply(500, { ok: false, error: 'config' });
 
     let data;
@@ -112,8 +153,8 @@ export default {
       console.error('GitHub write failed:', err.message);
       return reply(502, { ok: false, error: 'storage' });
     }
-  },
-};
+  }
+}
 
 // CSV cell: quote it, and neutralise spreadsheet formulas (=, +, -, @) so opening
 // the file in Excel can never run something a visitor typed.

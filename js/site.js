@@ -1,3 +1,9 @@
+// Security: refuse to be shown inside another site's frame (clickjacking / look-alike pages).
+if (window.top !== window.self) {
+  document.documentElement.style.display = 'none';
+  try { window.top.location.replace(window.location.href); } catch (e) { /* blocked: page stays hidden */ }
+}
+
 // Shared site behavior: language switch, mobile menu, scroll reveal, counters.
 // Each page defines window.I18N_EN (English strings) before loading this file.
 const EN = window.I18N_EN || {};

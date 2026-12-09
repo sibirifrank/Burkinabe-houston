@@ -161,3 +161,22 @@ and lists them in `data/presidence.json`. Each slide shows the date, the article
 (`data/facebook.json`), the slideshow shows those instead.
 To stop using the Presidency's photos, delete the "Fetch Presidency news photos" step
 in the workflow and empty `data/presidence.json` (`{ "photos": [] }`).
+
+## Security
+
+| Threat | Protection |
+|---|---|
+| DDoS on the website | Static site served by GitHub Pages' global CDN (Fastly); nothing to overload. |
+| DDoS / spam on the membership relay | Cloudflare network DDoS protection; per-IP rate limits (3 applications and 20 status checks per minute, `wrangler.jsonc`); honeypot field and minimum fill time; 8 KB body limit; one welcome email per address. |
+| SQL injection | There is no database or SQL anywhere. Applications are stored as quoted CSV cells; cells starting with `= + - @` are neutralised so Excel can't run them. Text from news feeds, Facebook or the Presidency is always inserted as text, never as HTML. |
+| Cross-site requests (CSRF) | The relay only accepts JSON from `ALLOWED_ORIGINS`, on `/`, by POST. |
+| Script injection / data theft (XSS) | `Content-Security-Policy` on every page: scripts, frames and connections only to this site, YouTube, Google Fonts and the relay; no plugins; forms post only to this site. |
+| Clickjacking / site shown inside a look-alike page | Pages refuse to run inside another site's frame (`js/site.js`); relay sends `X-Frame-Options: DENY`. |
+| URL / domain hijacking | HTTPS enforced; DNSSEC on the domain; see the checklist below. |
+| Reverse tabnabbing | Every external link opens with `rel="noopener"`. |
+
+**Domain checklist (owner's accounts):**
+1. **Namecheap:** Domain List → burkinabehouston.org → **Registrar lock ON**, DNSSEC ON, auto-renew ON; Account → Security → **two-factor authentication ON**.
+2. **GitHub:** profile → Settings → **Pages → Add a verified domain** → `burkinabehouston.org` (add the TXT record it shows in Namecheap). This stops anyone else's GitHub Pages from claiming the domain or a subdomain. Then repo → Settings → Pages → **Enforce HTTPS** ticked. Account → **two-factor authentication ON**.
+3. **Cloudflare and Resend:** two-factor authentication ON.
+4. In Namecheap DNS, keep only the records in use (GitHub Pages A/AAAA, `www` CNAME, Resend mail records). Delete any old record pointing to a service you no longer use.
