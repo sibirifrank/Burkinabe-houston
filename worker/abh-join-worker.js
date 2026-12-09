@@ -33,8 +33,25 @@ export default {
     // Opening the relay's address in a browser shows a status check (no secrets, only what is missing).
     if (request.method === 'GET') {
       const missing = ['GITHUB_TOKEN', 'GITHUB_REPO', 'ALLOWED_ORIGINS'].filter((k) => !env[k]);
+      // ?check=1 also reads members.csv, to confirm where applications are being saved.
+      let file;
+      if (!missing.length && new URL(request.url).searchParams.has('check')) {
+        try {
+          const path = env.CSV_PATH || 'members.csv';
+          const ref = env.GITHUB_BRANCH ? `?ref=${encodeURIComponent(env.GITHUB_BRANCH)}` : '';
+          const r = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/contents/${encodeURIComponent(path)}${ref}`, {
+            headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'abh-membership-worker' },
+          });
+          if (r.ok) {
+            const j = await r.json();
+            const rows = b64decode(j.content).split('\n').filter((l) => l.trim()).length - 1;
+            file = { found: true, open_it_here: j.html_url, applications: rows };
+          } else file = { found: false, github_status: r.status };
+        } catch (e) { file = { found: false, error: e.message }; }
+      }
       return new Response(JSON.stringify({
         service: 'ABH adhesions relay',
+        ...(file ? { members_csv: file } : {}),
         ready: missing.length === 0,
         missing,
         repo: env.GITHUB_REPO || null,
