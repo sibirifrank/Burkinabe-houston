@@ -50,7 +50,7 @@
           <button class="dd-toggle" type="button" aria-expanded="false" aria-controls="submenu-contact" aria-label="Contact – menu"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <ul class="submenu" id="submenu-contact">
             <li><a href="index.html#contact"><span class="sm-ico" aria-hidden="true">✉️</span><span><b data-i18n="nav.contactus">Nous contacter</b><small data-i18n="nav.contactus.d">Courriel, téléphone, adresse</small></span></a></li>
-            <li><a href="organigramme.html"><span class="sm-ico" aria-hidden="true">🏛️</span><span><b data-i18n="nav.org">Organigramme</b><small data-i18n="nav.org.d">Bureau et commissions</small></span></a></li>
+            <li><a href="organigramme.html"><span class="sm-ico" aria-hidden="true">🏛️</span><span><b data-i18n="nav.org">Organigramme</b><small data-i18n="nav.org.d">Bureau exécutif</small></span></a></li>
           </ul>
         </li>
       </ul>
@@ -85,7 +85,7 @@
       <div class="pay-amount"><span data-i18n="pw.amount">Montant</span><b id="payAmount">—</b></div>
     </div>
     <p class="pay-memo-line"><span data-i18n="pw.memo">Note à indiquer avec votre paiement :</span> <code id="payMemo"></code>
-      <button type="button" class="copy" data-copy="payMemo" data-i18n="pw.copy">Copier</button></p>
+      <button type="button" class="copy-btn" data-copy="payMemo" data-i18n="pw.copy">Copier</button></p>
 
     <div class="pay-methods" id="payMethods">
       <article class="pay-card" id="m-card" hidden>
@@ -97,7 +97,7 @@
       <article class="pay-card" id="m-cashapp" hidden>
         <h2><span aria-hidden="true">💵</span> Cash App</h2>
         <p data-i18n="ma.p">Ouvre Cash App avec le montant déjà rempli. Ajoutez la note ci-dessus avant d'envoyer.</p>
-        <p class="pay-id"><span data-i18n="ma.to">Envoyer à</span> <b id="cashtag"></b> <button type="button" class="copy" data-copy="cashtag" data-i18n="pw.copy">Copier</button></p>
+        <p class="pay-id"><span data-i18n="ma.to">Envoyer à</span> <b id="cashtag"></b> <button type="button" class="copy-btn" data-copy="cashtag" data-i18n="pw.copy">Copier</button></p>
         <a class="btn btn-green" id="cashBtn" href="#" target="_blank" rel="noopener"><span data-i18n="ma.b">Payer avec Cash App</span> <span class="amt"></span></a>
       </article>
 
@@ -105,7 +105,7 @@
         <h2><span aria-hidden="true">🏦</span> Zelle</h2>
         <ol class="pay-steps">
           <li data-i18n="mz.1">Ouvrez l'application de votre banque et choisissez « Zelle ».</li>
-          <li><span data-i18n="mz.2">Envoyez à :</span> <b id="zelleTo"></b> <button type="button" class="copy" data-copy="zelleTo" data-i18n="pw.copy">Copier</button><br><small><span data-i18n="mz.n">Nom affiché :</span> <span id="zelleName"></span></small></li>
+          <li><span data-i18n="mz.2">Envoyez à :</span> <b id="zelleTo"></b> <button type="button" class="copy-btn" data-copy="zelleTo" data-i18n="pw.copy">Copier</button><br><small><span data-i18n="mz.n">Nom affiché :</span> <span id="zelleName"></span></small></li>
           <li><span data-i18n="mz.3">Montant :</span> <b class="amt"></b></li>
           <li data-i18n="mz.4">Dans la note, collez le texte ci-dessus.</li>
         </ol>
@@ -136,7 +136,7 @@
 
 <script>
 window.I18N_EN = {
-  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","ft.credits":"Music and videos © their artists, played with YouTube's official player from their own channels. News: headlines and links to the publishers' websites, who own the rights. A piece of content concerns you and you'd like it removed? ","ft.takedown":"Write to us","nav.contactus.d":"Email, phone, address","nav.org.d":"Board and committees","nav.contact":"Contact","nav.join":"Join",
+  "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","ft.credits":"Music and videos © their artists, played with YouTube's official player from their own channels. News: headlines and links to the publishers' websites, who own the rights. A piece of content concerns you and you'd like it removed? ","ft.takedown":"Write to us","nav.contactus.d":"Email, phone, address","nav.org.d":"Executive board","nav.contact":"Contact","nav.join":"Join",
   "ph.eyebrow":"💳 Annual dues","ph.title":"Pay my membership dues",
   "ph.p":"Choose your membership type and how to pay: debit/credit card, Cash App or Zelle.",
   "pw.tier":"Membership","pw.name":"Member's name","pw.amount":"Amount","pw.memo":"Note to add with your payment:","pw.copy":"Copy",
@@ -199,7 +199,7 @@ function render(){
   $('payNone').hidden = !!(card || tag || z);
 }
 
-document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+document.querySelectorAll(".copy-btn").forEach((b) => b.addEventListener('click', async () => {
   const text = $(b.dataset.copy).textContent;
   try { await navigator.clipboard.writeText(text); }
   catch { const r = document.createRange(); r.selectNodeContents($(b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }

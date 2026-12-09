@@ -542,8 +542,8 @@ form button[disabled]{opacity:.7;cursor:wait}
 .pay-amount b{font-family:Fraunces,serif;font-size:2.2rem;line-height:1;color:var(--red)}
 .pay-memo-line{margin:1rem 0 1.6rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.95rem}
 .pay-memo-line code{background:var(--clay);padding:.35rem .6rem;border-radius:8px;font-family:inherit;font-weight:600}
-.copy{font:inherit;font-size:.8rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green-dk);cursor:pointer}
-.copy:hover{background:#e9f6ee}
+.copy-btn{font:inherit;font-size:.8rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green-dk);cursor:pointer}
+.copy-btn:hover{background:#e9f6ee}
 .pay-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
 .pay-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;display:flex;flex-direction:column;gap:.7rem;border-top:5px solid var(--gold)}
 .pay-card[hidden],.pay-none[hidden]{display:none}
