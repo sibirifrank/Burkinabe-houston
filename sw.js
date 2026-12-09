@@ -1,8 +1,9 @@
 // Service worker: lets the installed app open quickly and keep working offline.
-// - Pages, styles, scripts and icons: served from the cache, refreshed in the background.
+// - Pages (HTML): fetched fresh when online, cached copy when offline, so changes show at once.
+// - Styles, scripts and icons: served from the cache, refreshed in the background.
 // - data/*.json (news, posts, team): fetched fresh when online, cached copy when offline.
 // Bump VERSION whenever you want every phone to drop its old cache.
-const VERSION = 'abh-v8';
+const VERSION = 'abh-v9';
 const SHELL = [
   './', 'index.html', 'blog.html', 'organigramme.html',
   'css/style.css', 'js/site.js', 'js/news.js',
@@ -11,7 +12,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -27,13 +28,14 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return; // YouTube, fonts, news images: straight to network
 
-  if (url.pathname.includes('/data/')) {
-    // Network first so news is always current; fall back to the last saved copy offline.
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
+  if (isPage || url.pathname.includes('/data/')) {
+    // Network first so pages and news are always current; fall back to the last saved copy offline.
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, { cache: 'no-cache' }).then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
         return res;
-      }).catch(() => caches.match(req, { ignoreSearch: true }))
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then((c) => c || (isPage ? caches.match('index.html') : undefined)))
     );
     return;
   }

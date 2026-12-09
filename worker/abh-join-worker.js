@@ -53,8 +53,8 @@ export default {
     } catch { return reply(400, { ok: false, error: 'json' }); }
 
     // Spam traps: a hidden field humans never fill, and forms sent too fast to be typed.
-    if (data.website) return reply(200, { ok: true });
-    if (typeof data.t === 'number' && data.t < 3000) return reply(200, { ok: true });
+    if (data.website) { console.log('Ignored as spam: hidden field filled'); return reply(200, { ok: true }); }
+    if (typeof data.t === 'number' && data.t < 3000) { console.log('Ignored as spam: sent in', data.t, 'ms'); return reply(200, { ok: true }); }
 
     const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
     const row = {
@@ -71,11 +71,13 @@ export default {
       statut: 'nouveau',
     };
     if (!row.prenom || !row.nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.courriel) || !row.formule) {
+      console.log('Refused: missing or invalid fields');
       return reply(422, { ok: false, error: 'fields' });
     }
 
     try {
       await appendRow(env, row);
+      console.log('Saved application from', row.prenom);
       return reply(200, { ok: true });
     } catch (err) {
       console.error('GitHub write failed:', err.message);
