@@ -6,6 +6,7 @@
   "main": "worker/abh-join-worker.js",
   "compatibility_date": "2025-09-01",
   "workers_dev": true,
+  "preview_urls": false,
   "keep_vars": true,
   "vars": {
     "GITHUB_REPO": "sibirifrank/abh-membres",
