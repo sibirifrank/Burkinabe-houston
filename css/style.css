@@ -562,3 +562,13 @@ form button[disabled]{opacity:.7;cursor:wait}
   .pay-who{grid-template-columns:1fr}
   .pay-amount{flex-direction:row;justify-content:space-between;align-items:center}
 }
+
+/* ---------- Facebook page banner (Contact section) ---------- */
+.fb-banner{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;padding:1.1rem 1.4rem;border-radius:var(--radius);background:#1877f2;color:#fff;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,background .15s}
+.fb-banner:hover{background:#0f63d6;transform:translateY(-2px)}
+.fb-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);flex:none}
+.fb-txt{display:flex;flex-direction:column;line-height:1.3}
+.fb-txt b{font-size:1.1rem}
+.fb-txt small{opacity:.9}
+.fb-go{margin-left:auto;font-weight:600;white-space:nowrap;background:#fff;color:#1877f2;padding:.5rem 1rem;border-radius:999px}
+@media (max-width:600px){.fb-banner{flex-wrap:wrap}.fb-go{margin-left:0;width:100%;text-align:center}}
