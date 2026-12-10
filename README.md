@@ -171,6 +171,12 @@ YouTube's official player (privacy mode) with the credit "Vidéos © RTB" and a 
 channel; no video is copied to this site. Direct link: `blog.html#journal`.
 To stop it, disable the workflow in the Actions tab.
 
+### Application Android (Google Play)
+
+The `android/` folder holds the ABH Android app, which shows this website full screen. It is
+built by the "Android app (Google Play)" workflow. See `android/README.md` for publishing steps
+and `android/store/` for the store texts and images. Privacy policy: `confidentialite.html`.
+
 ## Security
 
 | Threat | Protection |
