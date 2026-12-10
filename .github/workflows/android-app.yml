@@ -1,0 +1,86 @@
+name: Android app (Google Play)
+
+# Builds the ABH Android app: an .aab to upload to Google Play and an .apk to install directly.
+# Run it from the Actions tab ("Run workflow"), or it runs by itself when android/ changes.
+# The app shows burkinabehouston.org, so ordinary website changes do NOT need a new build.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android-app.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-app
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PW" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/abh.jks"
+            echo "ABH_KEYSTORE_PASSWORD=$KEYSTORE_PW" >> "$GITHUB_ENV"
+            echo "KIND=release" >> "$GITHUB_ENV"
+          else
+            # No key saved yet: build a TEST app with a throwaway key (not for Google Play).
+            PW=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$RUNNER_TEMP/abh.jks" -storetype PKCS12 -alias abh \
+              -keyalg RSA -keysize 2048 -validity 365 -storepass "$PW" -keypass "$PW" -dname "CN=ABH test"
+            echo "ABH_KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
+            echo "KIND=test" >> "$GITHUB_ENV"
+            echo "::warning::ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD secrets are missing: this is a TEST build, do not upload it to Google Play."
+          fi
+          echo "ABH_KEYSTORE=$RUNNER_TEMP/abh.jks" >> "$GITHUB_ENV"
+
+      - name: Build
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle --no-daemon assembleRelease bundleRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Show build error
+        if: failure()
+        run: |
+          [ -f "$RUNNER_TEMP/build.log" ] || exit 0
+          msg=$(grep -E "error|Error|FAILED|What went wrong|>" "$RUNNER_TEMP/build.log" | tail -40 | sed -e 's/%/%25/g' | sed -e ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=Gradle build failed::$msg"
+
+      - name: Publish to the "android" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="1.0.${GITHUB_RUN_NUMBER}"
+          mkdir out
+          cp android/app/build/outputs/bundle/release/app-release.aab "out/ABH-${V}-${KIND}.aab"
+          cp android/app/build/outputs/apk/release/app-release.apk "out/ABH-${V}-${KIND}.apk"
+          if [ "$KIND" = release ]; then
+            NOTE="Version ${V}. Upload the .aab file to Google Play. The .apk can be installed directly on an Android phone."
+          else
+            NOTE="TEST version ${V} (temporary key): do NOT upload to Google Play. Add the two ANDROID_KEYSTORE secrets, then run the workflow again."
+          fi
+          gh release view android >/dev/null 2>&1 || gh release create android --title "Application Android ABH" --notes "Builds of the ABH Android app." --latest=false
+          # Keep only the newest build in the release.
+          for a in $(gh release view android --json assets -q '.assets[].name'); do gh release delete-asset android "$a" -y; done
+          gh release upload android out/* --clobber
+          gh release edit android --notes "$NOTE"
+          ls -l out

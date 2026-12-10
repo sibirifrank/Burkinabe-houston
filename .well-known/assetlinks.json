@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.burkinabehouston.app",
+      "sha256_cert_fingerprints": [
+        "36:E8:27:36:27:63:B0:10:61:F1:89:66:84:C6:03:AB:1C:70:27:F9:A1:75:DE:CF:43:87:10:B5:12:D0:08:0A"
+      ]
+    }
+  }
+]

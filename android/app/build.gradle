@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The app opens https://burkinabehouston.org full screen (Trusted Web Activity).
+// Everything shown comes from the website, so updating the site updates the app.
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'org.burkinabehouston.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'org.burkinabehouston.app'
+        minSdk 23
+        targetSdk 36
+        versionCode 100 + runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        release {
+            // Provided by the GitHub workflow from the repository secrets.
+            storeFile file(System.getenv('ABH_KEYSTORE') ?: 'missing.jks')
+            storePassword System.getenv('ABH_KEYSTORE_PASSWORD') ?: ''
+            keyAlias System.getenv('ABH_KEY_ALIAS') ?: 'abh'
+            keyPassword System.getenv('ABH_KEYSTORE_PASSWORD') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
