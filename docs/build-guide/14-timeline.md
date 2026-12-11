@@ -1,0 +1,24 @@
+# Step 14: Timeline of the project
+
+| Date | What was done |
+|---|---|
+| Dec 8, 2026 | Website created (French/English, homepage, blog & vlog, daily Burkina news) and published on GitHub Pages |
+| Dec 8 | Domain burkinabehouston.org connected; organigramme page; Contact menu; installable app (Android/iPhone); new header |
+| Dec 8 | National motto « La Patrie ou la Mort, nous vaincrons »; selectable membership tiers; Musique du Faso player |
+| Dec 8 | Copyright review (headlines only, official YouTube players, credits and takedown contact) |
+| Dec 8 | Membership database: private repo `abh-membres`, Cloudflare relay, `wrangler.jsonc` |
+| Dec 9 | Form connected to the relay; always-fresh pages; relay logs and `?check=1` |
+| Dec 9 | Welcome email through Resend (French/English) with a preview |
+| Dec 9 | Dues payment page: card (Stripe), Cash App, Zelle |
+| Dec 9 | Facebook link; executive board with names and photos |
+| Dec 9 | Homepage slideshow: Facebook photos, then Presidency of Burkina Faso photos (credited) |
+| Dec 9 | Security hardening: Content Security Policy, anti-framing, relay rate limits, stricter requests |
+| Dec 9 | Full audit on computer and phones; small fixes |
+| Dec 9 | RTB TV news (JT) on the blog, refreshed every hour; homepage button to watch it |
+| Dec 10 | Android app for Google Play, privacy policy page, store texts and images |
+| Dec 11 | Search bars for the RTB news (date, edition) and the music (title, artist); a month of RTB kept |
+| Dec 11 | Google: flag icon in Google's sizes, share image, structured data, robots.txt, sitemap |
+| Dec 11 | Google Search Console: domain verified, sitemap submitted (5 pages), indexing requested |
+| Dec 11 | This build guide (`docs/build-guide/`) |
+
+The full list of changes is in the repository's history: GitHub → **Commits**.

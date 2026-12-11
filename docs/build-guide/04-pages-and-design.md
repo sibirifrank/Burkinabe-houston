@@ -1,0 +1,37 @@
+# Step 4: Pages, design, French/English, installable app
+
+## Design
+- Colors of the Burkina Faso flag: red `#d32f2f`, green `#009a44`, gold star `#fcd116`, on a warm
+  cream background. Fonts: Fraunces (titles) and Inter (text), from Google Fonts (free license).
+- The logo, flag, Faso Dan Fani pattern and icons were drawn for the site in code (SVG), so there
+  are no copyright problems.
+- The motto **« La Patrie ou la Mort, nous vaincrons »** appears on the homepage.
+- Header: logo, menu (À propos, Activités, Événements, Blog & Vlog, Contact ▾ with Organigramme),
+  **Adhérer** button and **FR / EN** switch. On phones the menu folds into ☰.
+
+## French and English
+Every translatable text has a `data-i18n="key"` attribute; the French text is in the page and the
+English text is in `window.I18N_EN` at the bottom of each page. `js/site.js` swaps them when the
+visitor presses FR / EN and remembers the choice. Search boxes use `data-i18n-ph` for their hint text.
+
+## Homepage sections
+Hero with slideshow · À propos · Activités · Événements · Actualités du Burkina (latest headlines and
+a **"▶ Regarder le JT de la RTB"** button) · Culture · Adhésion (choose Étudiant $25, Individuel $60
+or Famille $100 per year) · Contact (with the Facebook link) · footer with credits, takedown
+contact and privacy link.
+
+## Blog & Vlog page (`blog.html`)
+Tabs: Tout · **Journal RTB** · Vlogs · Articles · **Musique** · Actualités.
+Direct links: `blog.html#journal`, `#musique`, `#actualites`.
+- **Vlogs and articles** come from `data/posts.json` (see the main README, "Publish a vlog").
+- **Journal RTB** and **Musique** each have a **search bar** (date or edition for the news; title or
+  artist for music) and filter buttons.
+
+## Installable app (PWA) and offline mode
+- `manifest.webmanifest` gives the name, colors, icons and shortcuts (Journal RTB, Actualités,
+  Adhérer, Cotisation).
+- `sw.js` (the "service worker") keeps a copy of the site for offline use. Pages and data are
+  always fetched fresh first. **After a big change, raise `VERSION` in `sw.js`** (e.g. `abh-v22` →
+  `abh-v23`) so installed copies refresh at once.
+- Android visitors see an **Installer** banner; iPhone visitors see how to use Share → Add to Home
+  Screen.

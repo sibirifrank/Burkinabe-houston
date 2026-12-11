@@ -2,6 +2,8 @@
 
 Static website (no server or database needed) in French and English.
 
+**Step-by-step guide of how the whole site was built and is run: [`docs/build-guide/`](docs/build-guide/README.md).**
+
 | File | What it is |
 |---|---|
 | `index.html` | Homepage (about, programs, events, culture, membership, contact) |
