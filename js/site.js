@@ -14,6 +14,10 @@ function translate(root = document){
     if(n.dataset.fr === undefined) n.dataset.fr = n.textContent;
     n.textContent = lang === 'en' ? (EN[n.dataset.i18n] ?? n.dataset.fr) : n.dataset.fr;
   });
+  root.querySelectorAll('[data-i18n-ph]').forEach(n => {
+    if(n.dataset.phFr === undefined) n.dataset.phFr = n.placeholder;
+    n.placeholder = lang === 'en' ? (EN[n.dataset.i18nPh] ?? n.dataset.phFr) : n.dataset.phFr;
+  });
 }
 function setLang(l){
   lang = l;

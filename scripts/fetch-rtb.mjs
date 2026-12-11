@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'data/rtb.json');
 const CHANNEL = 'UCZl9utbYlPMssMhgrGUqXZA'; // youtube.com/@rtburkina
-const KEEP = 14;                              // editions listed on the site
+const KEEP = 90;                              // editions kept (about a month), searchable on the site
 const JT = /\bJT\s*(?:de\s*)?(13|19|20)\s*h/i;
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; community-news-bot/1.0)' };
 const MONTHS = { janvier: 0, fevrier: 1, mars: 2, avril: 3, mai: 4, juin: 5, juillet: 6, aout: 7, septembre: 8, octobre: 9, novembre: 10, decembre: 11 };

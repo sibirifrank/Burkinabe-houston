@@ -84,7 +84,13 @@
     <div class="sec-head" style="margin-bottom:1.4rem">
       <span class="kicker" data-i18n="jt.kicker">📺 Chaque jour · Radiodiffusion Télévision du Burkina</span>
       <h2 data-i18n="jt.title">Le journal télévisé de la RTB</h2>
-      <p data-i18n="jt.p">Les JT de 13H et de 20H de la télévision nationale, à regarder ici dès leur mise en ligne.</p>
+      <p data-i18n="jt.p">Les JT de 13H, 19H et 20H de la télévision nationale, à regarder ici dès leur mise en ligne.</p>
+    </div>
+    <div class="find-bar">
+      <label class="find"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr" data-i18n="jt.searchlbl">Rechercher un journal</span>
+        <input type="search" id="jtSearch" maxlength="40" autocomplete="off" data-i18n-ph="jt.search" placeholder="Rechercher une date : 9 décembre, lundi, 20H…"></label>
+      <div class="chips" id="jtEd" role="group" aria-label="Édition"></div>
+      <span class="find-count" id="jtCount" aria-live="polite"></span>
     </div>
     <div class="jt-grid">
       <div>
@@ -113,6 +119,11 @@
       <span class="kicker" data-i18n="ms.kicker">Nouveautés · mise à jour chaque jour</span>
       <h2 data-i18n="ms.title">Musique du Faso</h2>
       <p data-i18n="ms.p">Les derniers clips des artistes burkinabè, à écouter directement ici. Les morceaux s'enchaînent automatiquement.</p>
+    </div>
+    <div class="find-bar">
+      <label class="find"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr" data-i18n="ms.searchlbl">Rechercher une chanson</span>
+        <input type="search" id="musicSearch" maxlength="40" autocomplete="off" data-i18n-ph="ms.search" placeholder="Rechercher un titre ou un artiste…"></label>
+      <span class="find-count" id="musicCount" aria-live="polite"></span>
     </div>
     <div class="chips" id="artistChips"></div>
     <div class="music-grid">
@@ -169,7 +180,7 @@ window.I18N_EN = {
   "nav.about":"About","nav.programs":"Programs","nav.events":"Events","nav.blog":"Blog & Vlog","nav.org":"Organization chart","nav.contactus":"Contact us","ft.credits":"Music and videos © their artists, played with YouTube's official player from their own channels. News: headlines and links to the publishers' websites, who own the rights. A piece of content concerns you and you'd like it removed? ","ft.takedown":"Write to us","nav.contactus.d":"Email, phone, address","nav.org.d":"Executive board","nav.contact":"Contact","nav.join":"Join",
   "bh.eyebrow":"📹 Blog, vlogs & news","bh.title":"Community life, and news from Faso",
   "bh.p":"Our videos and articles about Burkinabè life in Houston, plus a daily selection of news from Burkina Faso.",
-  "tab.all":"All","tab.jt":"RTB News","jt.kicker":"📺 Every day · Burkina Faso national TV","jt.title":"RTB television news","jt.p":"The 1 PM and 8 PM bulletins of Burkina Faso's national television, to watch here as soon as they are online (in French).","jt.credit":"Videos © RTB, played with YouTube's official player from RTB's channel.","jt.channel":"See the RTB channel →","tab.video":"Vlogs","tab.music":"Music",
+  "tab.all":"All","tab.jt":"RTB News","jt.search":"Search a date: December 9, Monday, 8 PM…","jt.searchlbl":"Search a news bulletin","ms.search":"Search a song or an artist…","ms.searchlbl":"Search a song","jt.kicker":"📺 Every day · Burkina Faso national TV","jt.title":"RTB television news","jt.p":"The 1 PM, 7 PM and 8 PM bulletins of Burkina Faso's national television, to watch here as soon as they are online (in French).","jt.credit":"Videos © RTB, played with YouTube's official player from RTB's channel.","jt.channel":"See the RTB channel →","tab.video":"Vlogs","tab.music":"Music",
   "ms.kicker":"New releases · updated daily","ms.title":"Music from Faso","ms.p":"The latest videos from Burkinabè artists, to play right here. Songs play one after another automatically.","ms.ready":"Ready to play","ms.note":"Videos are played from the artists' official YouTube channels with YouTube's player: views and revenue go to the artists, who keep all their rights. Subscribe to their channels to support them!","tab.article":"Articles","tab.news":"Faso news",
   "ps.kicker":"From the community","ps.title":"Our vlogs & articles",
   "ns.kicker":"Updated daily","ns.title":"Burkina Faso news","ns.all":"All sources",
@@ -266,14 +277,36 @@ function jtPoster(it){
     allow:'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen:true}));
   box.replaceChildren(b);
 }
-function renderJt(){
-  const list = document.getElementById('jtList');
-  if (!jt.items.length){ document.getElementById('jt-sec').classList.add('empty-jt'); return; }
-  const it = jt.items[jt.i];
-  jtPoster(it);
-  document.getElementById('jtBadge').textContent = jtLabel(it);
-  document.getElementById('jtTitle').textContent = jtWhen(it);
-  list.replaceChildren(...jt.items.map((x, k) => {
+const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const words = (q) => fold(q).split(/[\s,]+/).filter(Boolean);
+jt.q = ''; jt.ed = 'all';
+function jtHay(it){
+  if (it._hay) return it._hay;
+  const d = new Date(it.aired || it.date), o = {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'};
+  const p = (n) => String(n).padStart(2, '0');
+  const num = isNaN(d) ? '' : `${p(d.getUTCDate())}/${p(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} ${d.getUTCDate()}/${d.getUTCMonth() + 1}`;
+  const h = parseInt(it.edition, 10), pm = h > 12 ? `${h - 12} pm ${h - 12}pm` : `${h} pm ${h}pm`;
+  return it._hay = fold([it.title, 'JT ' + it.edition, it.edition, 'News', pm, isNaN(d) ? '' : d.toLocaleDateString('fr-FR', o), isNaN(d) ? '' : d.toLocaleDateString('en-US', o), num].join(' ')).split(/[^a-z0-9/]+/).filter(Boolean);
+}
+function jtVisible(){
+  const w = words(jt.q);
+  return jt.items.map((x, k) => [x, k]).filter(([x]) => (jt.ed === 'all' || x.edition === jt.ed) && w.every(t => jtHay(x).some(tok => tok.startsWith(t))));   // each word must start a word of the date, so "9" does not match "19H"
+}
+function renderJtFilters(){
+  const eds = [...new Set(jt.items.map(x => x.edition))].sort();
+  document.getElementById('jtEd').replaceChildren(...['all', ...eds].map(e => el('button', {type:'button', className: e === jt.ed ? 'on' : '',
+    textContent: e === 'all' ? (currentLang() === 'en' ? 'All' : 'Toutes') : e, ariaPressed: String(e === jt.ed),
+    onclick: () => { jt.ed = e; renderJtFilters(); renderJtList(); }})));
+}
+function renderJtList(){
+  const list = document.getElementById('jtList'), vis = jtVisible(), en = currentLang() === 'en';
+  document.getElementById('jtCount').textContent = (jt.q || jt.ed !== 'all') ? (en ? `${vis.length} bulletin${vis.length > 1 ? 's' : ''}` : `${vis.length} journa${vis.length > 1 ? 'ux' : 'l'}`) : '';
+  if (!vis.length){
+    list.replaceChildren(el('li', {className:'find-empty'}, el('span', {textContent: en ? 'No bulletin found. Try another date, e.g. “December 8” or “Monday”.' : 'Aucun journal trouvé. Essayez une autre date, par ex. « 8 décembre » ou « lundi ».'}),
+      el('button', {type:'button', className:'find-reset', textContent: en ? 'Show all' : 'Tout afficher', onclick: () => { jt.q = ''; jt.ed = 'all'; document.getElementById('jtSearch').value = ''; renderJtFilters(); renderJtList(); }})));
+    return;
+  }
+  list.replaceChildren(...vis.map(([x, k]) => {
     const b = el('button', {type:'button', className:'jt-item' + (k === jt.i ? ' on' : ''), onclick:() => { jt.i = k; renderJt(); document.getElementById('jtPlayer').scrollIntoView({behavior:'smooth', block:'nearest'}); }},
       el('img', {src:`https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`, alt:'', loading:'lazy'}),
       el('span', {}, el('b', {textContent: jtLabel(x)}), el('small', {textContent: jtWhen(x)})));
@@ -281,6 +314,17 @@ function renderJt(){
     return el('li', {}, b);
   }));
 }
+function renderJt(){
+  if (!jt.items.length){ document.getElementById('jt-sec').classList.add('empty-jt'); return; }
+  const it = jt.items[jt.i];
+  jtPoster(it);
+  document.getElementById('jtBadge').textContent = jtLabel(it);
+  document.getElementById('jtTitle').textContent = jtWhen(it);
+  renderJtFilters(); renderJtList();
+}
+let jtT;
+document.getElementById('jtSearch').addEventListener('input', (e) => { clearTimeout(jtT); jtT = setTimeout(() => { jt.q = e.target.value.trim(); renderJtList(); }, 150); });
+document.getElementById('jtSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); const v = jtVisible(); if (v.length){ jt.i = v[0][1]; renderJt(); } } });
 fetch('data/rtb.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   jt.items = (d.items || []).filter(x => /^[\w-]{11}$/.test(x.id) && /^(13|19|20)H$/.test(x.edition));
   renderJt();
@@ -300,7 +344,7 @@ if (location.hash === '#actualites' || location.hash === '#news') tab = 'news';
 if (location.hash === '#musique' || location.hash === '#music') tab = 'music';
 if (location.hash === '#journal' || location.hash === '#rtb') tab = 'jt';
 
-document.addEventListener('langchange', () => { if (jt.items.length && !document.querySelector('#jtPlayer iframe')) renderJt(); else if (jt.items.length) { document.getElementById('jtBadge').textContent = jtLabel(jt.items[jt.i]); document.getElementById('jtTitle').textContent = jtWhen(jt.items[jt.i]); } renderPosts(); renderNews(); });
+document.addEventListener('langchange', () => { if (jt.items.length && !document.querySelector('#jtPlayer iframe')) renderJt(); else if (jt.items.length) { document.getElementById('jtBadge').textContent = jtLabel(jt.items[jt.i]); document.getElementById('jtTitle').textContent = jtWhen(jt.items[jt.i]); renderJtFilters(); renderJtList(); } renderPosts(); renderNews(); });
 
 fetch('data/posts.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
   posts = (d.posts || []).sort((a, b) => b.date.localeCompare(a.date));
@@ -389,7 +433,23 @@ if ('mediaSession' in navigator){
     navigator.mediaSession.setActionHandler('nexttrack', () => play(music.i + 1));
   } catch (e) {}
 }
+music.q = '';
+function musicFilter(){
+  const playingId = music.current?.id;
+  const w = words(music.q);
+  music.list = music.all.filter(t => (music.artist === 'all' || t.artist === music.artist) && w.every(x => fold(t.title + ' ' + t.artist).includes(x)));
+  music.i = music.list.findIndex(t => t.id === playingId); // keep the current song highlighted if it is still listed
+  const en = currentLang() === 'en', n = music.list.length;
+  $('musicCount').textContent = music.q ? (en ? `${n} song${n > 1 ? 's' : ''}` : `${n} titre${n > 1 ? 's' : ''}`) : '';
+  renderTracks(); showNow(); setPP(music.playing); if (!music.player && music.list.length) poster();
+}
 function renderTracks(){
+  if (!music.list.length){
+    const en = currentLang() === 'en';
+    $('tracklist').replaceChildren(el('li', {className:'find-empty'}, el('span', {textContent: en ? 'No song matches your search.' : 'Aucune chanson ne correspond à votre recherche.'}),
+      el('button', {type:'button', className:'find-reset', textContent: en ? 'Show all songs' : 'Voir toutes les chansons', onclick: () => { music.q = ''; music.artist = 'all'; $('musicSearch').value = ''; renderArtists(); musicFilter(); }})));
+    return;
+  }
   $('tracklist').replaceChildren(...music.list.map((t, k) => {
     const b = el('button', {className: 'track' + (k === music.i ? ' current' : '') + (music.playing ? '' : ' paused'), type: 'button', onclick: () => play(k)});
     const th = el('span', {className: 'thumb'}, el('img', {src: thumb(t.id), alt: '', loading: 'lazy'}));
@@ -398,16 +458,16 @@ function renderTracks(){
     return el('li', {}, b);
   }));
 }
+let msT;
+$('musicSearch').addEventListener('input', (e) => { clearTimeout(msT); msT = setTimeout(() => { music.q = e.target.value.trim(); musicFilter(); }, 150); });
+$('musicSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); if (music.list.length) play(0); } });
 function renderArtists(){
   const artists = [...new Set(music.all.map(t => t.artist))].sort((a, b) => a.localeCompare(b, 'fr'));
   $('artistChips').replaceChildren(...['all', ...artists].map(a => el('button', {
     type: 'button', className: a === music.artist ? 'on' : '', textContent: a === 'all' ? (currentLang()==='en' ? 'All artists' : 'Tous les artistes') : a,
     onclick: () => {
-      const playingId = music.list[music.i]?.id;
       music.artist = a;
-      music.list = a === 'all' ? music.all : music.all.filter(t => t.artist === a);
-      music.i = music.list.findIndex(t => t.id === playingId); // keep the current song highlighted if it is still listed
-      renderArtists(); renderTracks(); showNow(); setPP(music.playing); if (!music.player) poster();
+      renderArtists(); musicFilter();
     }})));
 }
 function renderMusic(){
@@ -415,7 +475,7 @@ function renderMusic(){
     $('music-sec').querySelector('.music-grid').replaceChildren(el('div', {className:'empty', textContent: currentLang()==='en' ? 'New songs will appear here after the next daily update.' : 'Les nouveautés apparaîtront ici après la prochaine mise à jour quotidienne.'}));
     return;
   }
-  renderArtists(); renderTracks(); showNow(); setPP(music.playing); if (!music.player) poster();
+  renderArtists(); musicFilter();
 }
 document.addEventListener('langchange', () => { if (music.all.length) renderMusic(); });
 fetch('data/music.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {

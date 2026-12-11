@@ -637,3 +637,19 @@ form button[disabled]{opacity:.7;cursor:wait}
 .legal p{line-height:1.7;color:#3a3530}
 .legal .updated{margin-top:2.5rem;font-size:.9rem;color:#7a7168}
 footer .copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* Search bars: RTB news and music */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.find-bar{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap;margin-bottom:1rem}
+.find-bar .chips{margin:0}
+.find{display:flex;align-items:center;gap:.55rem;flex:1 1 320px;max-width:480px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:999px;padding:0 1rem;color:#bdb4a6;transition:border-color .15s,background .15s}
+.find:focus-within{border-color:var(--gold);background:rgba(255,255,255,.12);color:#fff}
+.find input{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:500 .95rem Inter,sans-serif;padding:.7rem 0;outline:none}
+.find input::placeholder{color:#a79e90}
+.find input::-webkit-search-cancel-button{filter:invert(1);cursor:pointer}
+.find-count{color:#bdb4a6;font-size:.88rem}
+.jt-sec .chips button{background:transparent;color:#e9e3d8;border-color:rgba(255,255,255,.22)}
+.jt-sec .chips button.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.find-empty{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1rem;color:#d9d1c4;font-size:.92rem;line-height:1.45;flex:1 0 100%}
+.find-reset{border:1.5px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:.4rem .9rem;font:600 .85rem Inter,sans-serif;cursor:pointer}
+.find-reset:hover{background:var(--gold);color:var(--ink)}
+@media (max-width:600px){.find{max-width:none;flex-basis:100%}}
