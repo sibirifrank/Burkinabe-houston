@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-11T00:41:58.657Z",
+  "updated": "2026-12-11T17:09:38.335Z",
   "channel": "https://www.youtube.com/channel/UCZl9utbYlPMssMhgrGUqXZA",
   "items": [
+    {
+      "id": "WcK7z0sAzus",
+      "title": "RTB - JT de 13H du 11 décembre 2026",
+      "edition": "13H",
+      "aired": "2026-12-11T13:00:00.000Z",
+      "date": "2026-12-11T15:45:11.000Z"
+    },
     {
       "id": "djIxxx3x7cM",
       "title": "RTB -JT de 20H du 10 décembre 2026",
@@ -92,13 +99,6 @@
       "edition": "20H",
       "aired": "2026-12-04T20:00:00.000Z",
       "date": "2026-12-04T20:00:00.000Z"
-    },
-    {
-      "id": "rvgKuZHAQ-E",
-      "title": "RTB - JT de 20h du 03 décembre 2026",
-      "edition": "20H",
-      "aired": "2026-12-03T20:00:00.000Z",
-      "date": "2026-12-03T20:00:00.000Z"
     }
   ]
 }
