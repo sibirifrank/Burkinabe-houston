@@ -26,5 +26,6 @@
 | Dec 12 | Daily website check: pages, HTTPS, content freshness, membership relay, automatic jobs and every page in a browser; an issue is opened if something breaks |
 | Dec 12 | Culture section: 3 YouTube Shorts under each topic (Faso Dan Fani, FESPACO, Cuisine, Masques & musique) with a vertical player; list in `data/shorts.json` |
 | Dec 12 | The FESPACO title in the culture section links to the festival's official site (fespaco.bf) |
+| Dec 12 | Culture titles link out: Faso Dan Fani → monfasodanfani.com, Cuisine → Wikipédia « Cuisine burkinabè », Masques & musique → kumakonda.com; the Shorts now scroll slowly in a loop (pause on hover) |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.

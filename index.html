@@ -265,10 +265,10 @@
       <p data-i18n="cu.p">Burkina Faso signifie « la patrie des hommes intègres ». Voici quelques trésors que nous partageons avec Houston.</p>
     </div>
     <div class="culture-grid">
-      <div class="cult reveal"><span class="em">🧵</span><h3>Faso Dan Fani</h3><p data-i18n="cu1">Le pagne tissé à la main, porté avec fierté lors de nos fêtes.</p><div class="shorts" data-shorts="fdf"></div></div>
+      <div class="cult reveal"><span class="em">🧵</span><h3><a href="https://monfasodanfani.com/fr-us" target="_blank" rel="noopener" title="monfasodanfani.com">Faso Dan Fani <span aria-hidden="true">↗</span></a></h3><p data-i18n="cu1">Le pagne tissé à la main, porté avec fierté lors de nos fêtes.</p><div class="shorts" data-shorts="fdf"></div></div>
       <div class="cult reveal"><span class="em">🎬</span><h3><a href="https://fespaco.bf/en/welcome-to-fespaco/" target="_blank" rel="noopener" title="fespaco.bf">FESPACO <span aria-hidden="true">↗</span></a></h3><p data-i18n="cu2">Ouagadougou accueille le plus grand festival de cinéma africain.</p><div class="shorts" data-shorts="fespaco"></div></div>
-      <div class="cult reveal"><span class="em">🍲</span><h3 data-i18n="cu3.t">Cuisine</h3><p data-i18n="cu3">Tô et sauce gombo, riz gras, poulet bicyclette, babenda, bissap et zoom-koom.</p><div class="shorts" data-shorts="cuisine"></div></div>
-      <div class="cult reveal"><span class="em">🎭</span><h3 data-i18n="cu4.t">Masques & musique</h3><p data-i18n="cu4">Djembé, balafon, kora et masques traditionnels rythment nos célébrations.</p><div class="shorts" data-shorts="masques"></div></div>
+      <div class="cult reveal"><span class="em">🍲</span><h3><a href="https://fr.wikipedia.org/wiki/Cuisine_burkinab%C3%A8" target="_blank" rel="noopener" title="Wikipédia"><span data-i18n="cu3.t">Cuisine</span> <span aria-hidden="true">↗</span></a></h3><p data-i18n="cu3">Tô et sauce gombo, riz gras, poulet bicyclette, babenda, bissap et zoom-koom.</p><div class="shorts" data-shorts="cuisine"></div></div>
+      <div class="cult reveal"><span class="em">🎭</span><h3><a href="https://kumakonda.com/mask-ceremonies-and-festivals-in-burkina-faso/" target="_blank" rel="noopener" title="kumakonda.com"><span data-i18n="cu4.t">Masques & musique</span> <span aria-hidden="true">↗</span></a></h3><p data-i18n="cu4">Djembé, balafon, kora et masques traditionnels rythment nos célébrations.</p><div class="shorts" data-shorts="masques"></div></div>
     </div>
     <p class="shorts-note" data-i18n="cu.shorts">Courtes vidéos © leurs auteurs, lues avec le lecteur officiel de YouTube depuis leurs chaînes.</p>
     <div class="greet reveal">
@@ -677,14 +677,20 @@ joinForm.addEventListener('submit', async e => {
     document.querySelectorAll('.shorts[data-shorts]').forEach(box => {
       const topic = box.dataset.shorts, items = data[topic] || [];
       box.hidden = !items.length;
-      box.replaceChildren(...items.map((v, i) => {
+      // A scrolling strip: the thumbnails, then a hidden copy of them so the loop is seamless.
+      const thumb = (v, i, copy) => {
         const b = mk('button', 'short'); b.type = 'button';
-        b.setAttribute('aria-label', `${en() ? 'Watch' : 'Regarder'} : ${v.title} (${v.channel})`);
+        if (copy){ b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
+        else b.setAttribute('aria-label', `${en() ? 'Watch' : 'Regarder'} : ${v.title} (${v.channel})`);
         const img = mk('img'); img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; img.alt = ''; img.loading = 'lazy';
         b.append(img, mk('span', 'short-play'));
         b.onclick = () => open(topic, i);
         return b;
-      }));
+      };
+      const track = mk('div', 'shorts-track');
+      track.append(...items.map((v, i) => thumb(v, i, false)), ...items.map((v, i) => thumb(v, i, true)));
+      track.style.animationDuration = `${items.length * 6}s`;
+      box.replaceChildren(track);
     });
   }
   fetch('data/shorts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
