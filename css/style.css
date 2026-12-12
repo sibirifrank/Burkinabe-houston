@@ -653,3 +653,4 @@ footer .copy a{color:inherit;text-decoration:underline;text-underline-offset:2px
 .find-reset{border:1.5px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:.4rem .9rem;font:600 .85rem Inter,sans-serif;cursor:pointer}
 .find-reset:hover{background:var(--gold);color:var(--ink)}
 @media (max-width:600px){.find{max-width:none;flex-basis:100%}}
+footer .copy .builder{flex-basis:100%;font-size:.85rem;opacity:.85}

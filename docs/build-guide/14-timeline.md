@@ -21,5 +21,6 @@
 | Dec 11 | Google Search Console: domain verified, sitemap submitted (5 pages), indexing requested |
 | Dec 11 | This build guide (`docs/build-guide/`) |
 | Dec 12 | The guide is rebuilt automatically as a PDF and zip at fixed download addresses, and copied to the webmaster's Desktop every day |
+| Dec 12 | Footer on every page: « © Association des Burkinabè de Houston. Tous droits réservés. » and « Site conçu et réalisé par Sibiri Frank Sanou, webmaster » (French/English); author tag in each page |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.
