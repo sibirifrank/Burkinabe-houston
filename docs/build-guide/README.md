@@ -29,6 +29,7 @@ With it, someone new can understand, maintain or rebuild the whole site.
 | 12 | Google search: flag icon, sitemap, Search Console | [12-google-search.md](12-google-search.md) |
 | 13 | Everyday maintenance and troubleshooting | [13-maintenance.md](13-maintenance.md) |
 | 14 | Timeline of the project | [14-timeline.md](14-timeline.md) |
+| 15 | Daily website check | [15-daily-check.md](15-daily-check.md) |
 
 ## How it all fits together
 

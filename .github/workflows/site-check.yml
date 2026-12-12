@@ -1,0 +1,60 @@
+name: Daily website check
+
+# Checks https://burkinabehouston.org every day (scripts/site-check.mjs): pages, files, HTTPS,
+# daily content, membership relay, automatic jobs, and every page in a real browser.
+# The report is shown in the run's Summary. If a problem is found, the run fails (GitHub emails
+# the repository owner) and an issue "Website check: problem found" is opened with the details;
+# it is closed automatically once everything works again.
+
+on:
+  schedule:
+    - cron: "23 12 * * *"   # every day at 12:23 UTC (about 6:23 AM in Houston), after the daily news
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/site-check.mjs', '.github/workflows/site-check.yml']
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: site-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Check the website
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/site-check.mjs report.md
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          [ -f report.md ] || echo "## ❌ The check could not run. Open the run's log for details." > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          TITLE="Website check: problem found"
+          OPEN=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number')
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "$OUTCOME" != "success" ]; then
+            printf '%s\n\nFull run: %s\n' "$(cat report.md)" "$RUN_URL" > body.md
+            if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --body-file body.md
+            else gh issue create --title "$TITLE" --body-file body.md; fi
+          elif [ -n "$OPEN" ]; then
+            gh issue close "$OPEN" --comment "✅ Fixed: everything works again ($RUN_URL)."
+          fi

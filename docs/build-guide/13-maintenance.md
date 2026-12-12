@@ -28,6 +28,8 @@ After a large change, raise `VERSION` in `sw.js`.
   ```
 
 ## Troubleshooting
+Start with the latest **Daily website check** report (Actions tab, see [15-daily-check.md](15-daily-check.md)): it usually names the problem.
+
 | Problem | What to check |
 |---|---|
 | A change doesn't show | Wait 1–2 minutes; reload; on an installed app, raise `VERSION` in `sw.js` |
