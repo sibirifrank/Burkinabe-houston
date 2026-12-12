@@ -22,5 +22,6 @@
 | Dec 11 | This build guide (`docs/build-guide/`) |
 | Dec 12 | The guide is rebuilt automatically as a PDF and zip at fixed download addresses, and copied to the webmaster's Desktop every day |
 | Dec 12 | Footer on every page: « © Association des Burkinabè de Houston. Tous droits réservés. » and « Site conçu et réalisé par Sibiri Frank Sanou, webmaster » (French/English); author tag in each page |
+| Dec 12 | Footer credit shortened to « Réalisation : S. F. Sanou » |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.
