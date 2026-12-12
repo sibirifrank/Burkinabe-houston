@@ -1,0 +1,42 @@
+name: Build guide (PDF and zip)
+
+# Rebuilds the step-by-step guide whenever docs/build-guide changes and publishes it at fixed addresses:
+#   https://github.com/sibirifrank/Burkinabe-houston/releases/download/guide/ABH-build-guide.pdf
+#   https://github.com/sibirifrank/Burkinabe-houston/releases/download/guide/ABH-build-guide.zip
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/build-guide/**', 'scripts/build-guide.mjs', '.github/workflows/build-guide.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-guide
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install tools
+        run: |
+          npm install --no-save --no-audit --no-fund marked@14 playwright@1
+          npx playwright install --with-deps chromium
+      - name: Build the PDF
+        run: node scripts/build-guide.mjs dist
+      - name: Build the zip
+        run: (cd docs && zip -qr ../dist/ABH-build-guide.zip build-guide)
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view guide >/dev/null 2>&1 || gh release create guide --title "ABH website build guide" --notes "Step-by-step guide of how burkinabehouston.org was built. Rebuilt automatically." --latest=false
+          gh release upload guide dist/ABH-build-guide.pdf dist/ABH-build-guide.zip --clobber
+          gh release edit guide --notes "Step-by-step guide of how burkinabehouston.org was built. Webmaster: Sibiri Frank Sanou. Last rebuilt $(date -u '+%Y-%m-%d %H:%M UTC') from commit ${GITHUB_SHA::7}."

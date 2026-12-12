@@ -1,5 +1,9 @@
 # How the ABH website was built: step by step
 
+**Webmaster: Sibiri Frank Sanou**
+
+**Download the latest version:** [PDF](https://github.com/sibirifrank/Burkinabe-houston/releases/download/guide/ABH-build-guide.pdf) · [zip](https://github.com/sibirifrank/Burkinabe-houston/releases/download/guide/ABH-build-guide.zip) (rebuilt automatically every time this guide changes).
+
 This folder records **every step** used to build and run **https://burkinabehouston.org**,
 the website of the Association des Burkinabè de Houston (ABH), in the order they were done.
 With it, someone new can understand, maintain or rebuild the whole site.

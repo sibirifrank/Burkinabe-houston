@@ -15,6 +15,18 @@
 Edit on github.com with the pencil icon → **Commit changes**; the site updates in about a minute.
 After a large change, raise `VERSION` in `sw.js`.
 
+## Keeping this guide up to date
+- Every change to the website adds a line to [14-timeline.md](14-timeline.md) and updates the matching step
+  (rule written in `CLAUDE.md` at the root of the repository).
+- When `docs/build-guide/` changes, the workflow **Build guide (PDF and zip)** rebuilds the files at:
+  `https://github.com/sibirifrank/Burkinabe-houston/releases/download/guide/ABH-build-guide.pdf`
+  and `…/ABH-build-guide.zip`.
+- The webmaster's Linux computer downloads them to the Desktop every day with this scheduled task
+  (`crontab -e`):
+  ```
+  30 8 * * * cd "$HOME/Desktop" && curl -fsSL -o ABH-build-guide.pdf https://github.com/sibirifrank/Burkinabe-houston/releases/download/guide/ABH-build-guide.pdf && curl -fsSL -o ABH-build-guide.zip https://github.com/sibirifrank/Burkinabe-houston/releases/download/guide/ABH-build-guide.zip
+  ```
+
 ## Troubleshooting
 | Problem | What to check |
 |---|---|

@@ -20,5 +20,6 @@
 | Dec 11 | Google: flag icon in Google's sizes, share image, structured data, robots.txt, sitemap |
 | Dec 11 | Google Search Console: domain verified, sitemap submitted (5 pages), indexing requested |
 | Dec 11 | This build guide (`docs/build-guide/`) |
+| Dec 12 | The guide is rebuilt automatically as a PDF and zip at fixed download addresses, and copied to the webmaster's Desktop every day |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.
