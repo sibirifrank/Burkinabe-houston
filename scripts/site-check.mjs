@@ -85,7 +85,7 @@ try {
 
 // 5b. Culture Shorts (each must still exist and allow embedding)
 try {
-  const topics = await (await get(SITE + '/data/shorts.json', { redirect: 'follow' })).json();
+  const { topics } = await (await get(SITE + '/data/shorts.json', { redirect: 'follow' })).json();
   for (const [topic, list] of Object.entries(topics)) {
     const bad = [];
     for (const v of list) {
