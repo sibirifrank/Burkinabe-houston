@@ -21,6 +21,7 @@ or Famille $100 per year) · Contact (with the Facebook link) · footer with cre
 contact, privacy link, the copyright notice « © <year> Association des Burkinabè de Houston. Tous droits réservés. » and the credit « Réalisation : S. F. Sanou » (English: « Website by S. F. Sanou »).
 
 ### Culture Shorts
+The FESPACO title links to the festival's official site, https://fespaco.bf/en/welcome-to-fespaco/ (opens in a new tab).
 Each culture card (Faso Dan Fani, FESPACO, Cuisine, Masques & musique) shows 3 YouTube Shorts.
 The list is in `data/shorts.json` (topic → `id`, `title`, `channel`). A click opens a vertical player
 (`youtube-nocookie.com`, official YouTube player) with ‹ › to move between the topic's Shorts, Esc to

@@ -676,3 +676,6 @@ footer .copy .builder{flex-basis:100%;font-size:.85rem;opacity:.85}
 .sv-prev{left:-56px}.sv-next{right:-56px}
 body.sv-open{overflow:hidden}
 @media (max-width:560px){.sv-prev{left:.4rem}.sv-next{right:.4rem}.sv-prev,.sv-next{top:auto;bottom:4.6rem;width:40px;height:40px}.sv-close{transform:none;top:.4rem;right:.4rem}}
+.cult h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cult h3 a:hover{opacity:.8}
+.cult h3 a span{font-size:.75em}

@@ -25,5 +25,6 @@
 | Dec 12 | Footer credit shortened to « Réalisation : S. F. Sanou » |
 | Dec 12 | Daily website check: pages, HTTPS, content freshness, membership relay, automatic jobs and every page in a browser; an issue is opened if something breaks |
 | Dec 12 | Culture section: 3 YouTube Shorts under each topic (Faso Dan Fani, FESPACO, Cuisine, Masques & musique) with a vertical player; list in `data/shorts.json` |
+| Dec 12 | The FESPACO title in the culture section links to the festival's official site (fespaco.bf) |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.
