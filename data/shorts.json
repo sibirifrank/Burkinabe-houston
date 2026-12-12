@@ -1,0 +1,25 @@
+{
+  "note": "Short videos (YouTube Shorts) shown under each culture topic on the homepage. Each one is played with YouTube's official player from its owner's channel. To change one: put the video ID (youtube.com/shorts/ID), its title and the channel name.",
+  "topics": {
+    "fdf": [
+      { "id": "sXqEkE9On5U", "title": "On vous dit tout sur le Faso Danfani", "channel": "DW Afrique" },
+      { "id": "sF_f6U8pmgI", "title": "Le Faso Dan Fani, l'élégance aux couleurs de l'Afrique", "channel": "Esae Tv" },
+      { "id": "mMwiFiAE1n4", "title": "Faso Danfani, textile tissé à la main", "channel": "CMC@AFRICA BF" }
+    ],
+    "fespaco": [
+      { "id": "11HtWZ12Xco", "title": "Que signifie FESPACO ? Micro-trottoir à Ouagadougou", "channel": "Laure Zongo" },
+      { "id": "Ro7qHQC5ZbY", "title": "FESPACO : l'Étalon d'Or célèbre le cinéma africain", "channel": "Joel Karekezi" },
+      { "id": "lBQKaHXdiwU", "title": "FESPACO 2025 : la gentillesse des Burkinabè", "channel": "QueenMafa TV" }
+    ],
+    "cuisine": [
+      { "id": "1rT9zzgSXYA", "title": "Le riz gras du Burkina Faso", "channel": "NGOB Moments" },
+      { "id": "oPZHG07vwMo", "title": "Tô avec sauce gombo sec", "channel": "Aïssa and Rosalie" },
+      { "id": "Nh5SeGEfYVo", "title": "Zoom-koom, l'eau de bienvenue", "channel": "CMC@AFRICA BF" }
+    ],
+    "masques": [
+      { "id": "G8JsiS2e27o", "title": "Les masques du Namentenga au festival Rogmik-Keta de Koupéla", "channel": "L'univers d'Evane" },
+      { "id": "DzL3V4I0o1E", "title": "Les masques de feuilles des Bwa", "channel": "Kumakonda African Expeditions" },
+      { "id": "jP4_zUDjF2c", "title": "Yélélé ! Burkina Faso, on danse !", "channel": "Petit Djembé TV" }
+    ]
+  }
+}

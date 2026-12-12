@@ -9,6 +9,7 @@ Every day at about 6:23 AM Houston time, the workflow **Daily website check**
 | Domain and HTTPS | `http://` and `www.` redirect to `https://burkinabehouston.org`; the HTTPS certificate is valid (GitHub renews it) |
 | Daily content | News (updated within 36 h), RTB TV news (48 h), slideshow photos (3 days), music (10 days) |
 | Membership | The Cloudflare relay is ready and the welcome email is on |
+| Culture Shorts | Each YouTube Short in `data/shorts.json` still exists and allows embedding (⚠️ warning naming the one to replace) |
 | Automatic jobs | The last runs of the daily news, RTB and guide jobs succeeded and are not late |
 | Pages in a browser | Each page opens on a phone-size screen with no script error, no blocked content, no broken image and nothing wider than the screen; FR/EN switch works |
 | Links | Every internal link on the pages works |

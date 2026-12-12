@@ -20,6 +20,14 @@ a **"▶ Regarder le JT de la RTB"** button) · Culture · Adhésion (choose Ét
 or Famille $100 per year) · Contact (with the Facebook link) · footer with credits, takedown
 contact, privacy link, the copyright notice « © <year> Association des Burkinabè de Houston. Tous droits réservés. » and the credit « Réalisation : S. F. Sanou » (English: « Website by S. F. Sanou »).
 
+### Culture Shorts
+Each culture card (Faso Dan Fani, FESPACO, Cuisine, Masques & musique) shows 3 YouTube Shorts.
+The list is in `data/shorts.json` (topic → `id`, `title`, `channel`). A click opens a vertical player
+(`youtube-nocookie.com`, official YouTube player) with ‹ › to move between the topic's Shorts, Esc to
+close, and a « © channel · Voir sur YouTube » credit. To change a Short, copy the 11-character id from
+`youtube.com/shorts/ID`, check that the video allows embedding, and edit the JSON. The daily website
+check tests that every Short can still be embedded.
+
 ## Blog & Vlog page (`blog.html`)
 Tabs: Tout · **Journal RTB** · Vlogs · Articles · **Musique** · Actualités.
 Direct links: `blog.html#journal`, `#musique`, `#actualites`.

@@ -24,5 +24,6 @@
 | Dec 12 | Footer on every page: « © Association des Burkinabè de Houston. Tous droits réservés. » and « Site conçu et réalisé par Sibiri Frank Sanou, webmaster » (French/English); author tag in each page |
 | Dec 12 | Footer credit shortened to « Réalisation : S. F. Sanou » |
 | Dec 12 | Daily website check: pages, HTTPS, content freshness, membership relay, automatic jobs and every page in a browser; an issue is opened if something breaks |
+| Dec 12 | Culture section: 3 YouTube Shorts under each topic (Faso Dan Fani, FESPACO, Cuisine, Masques & musique) with a vertical player; list in `data/shorts.json` |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.

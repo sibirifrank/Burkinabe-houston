@@ -3,12 +3,12 @@
 // - Styles, scripts and icons: served from the cache, refreshed in the background.
 // - data/*.json (news, posts, team): fetched fresh when online, cached copy when offline.
 // Bump VERSION whenever you want every phone to drop its old cache.
-const VERSION = 'abh-v24';
+const VERSION = 'abh-v25';
 const SHELL = [
   './', 'index.html', 'blog.html', 'organigramme.html', 'payer.html', 'confidentialite.html',
   'css/style.css', 'js/site.js', 'js/news.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg',
-  'data/news.json', 'data/posts.json', 'data/team.json', 'data/music.json', 'data/payments.json', 'data/facebook.json', 'data/presidence.json', 'data/rtb.json',
+  'data/news.json', 'data/posts.json', 'data/team.json', 'data/music.json', 'data/payments.json', 'data/facebook.json', 'data/presidence.json', 'data/rtb.json', 'data/shorts.json',
 ];
 
 self.addEventListener('install', (e) => {

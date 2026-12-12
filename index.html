@@ -265,11 +265,12 @@
       <p data-i18n="cu.p">Burkina Faso signifie « la patrie des hommes intègres ». Voici quelques trésors que nous partageons avec Houston.</p>
     </div>
     <div class="culture-grid">
-      <div class="cult reveal"><span class="em">🧵</span><h3>Faso Dan Fani</h3><p data-i18n="cu1">Le pagne tissé à la main, porté avec fierté lors de nos fêtes.</p></div>
-      <div class="cult reveal"><span class="em">🎬</span><h3>FESPACO</h3><p data-i18n="cu2">Ouagadougou accueille le plus grand festival de cinéma africain.</p></div>
-      <div class="cult reveal"><span class="em">🍲</span><h3 data-i18n="cu3.t">Cuisine</h3><p data-i18n="cu3">Tô et sauce gombo, riz gras, poulet bicyclette, babenda, bissap et zoom-koom.</p></div>
-      <div class="cult reveal"><span class="em">🎭</span><h3 data-i18n="cu4.t">Masques & musique</h3><p data-i18n="cu4">Djembé, balafon, kora et masques traditionnels rythment nos célébrations.</p></div>
+      <div class="cult reveal"><span class="em">🧵</span><h3>Faso Dan Fani</h3><p data-i18n="cu1">Le pagne tissé à la main, porté avec fierté lors de nos fêtes.</p><div class="shorts" data-shorts="fdf"></div></div>
+      <div class="cult reveal"><span class="em">🎬</span><h3>FESPACO</h3><p data-i18n="cu2">Ouagadougou accueille le plus grand festival de cinéma africain.</p><div class="shorts" data-shorts="fespaco"></div></div>
+      <div class="cult reveal"><span class="em">🍲</span><h3 data-i18n="cu3.t">Cuisine</h3><p data-i18n="cu3">Tô et sauce gombo, riz gras, poulet bicyclette, babenda, bissap et zoom-koom.</p><div class="shorts" data-shorts="cuisine"></div></div>
+      <div class="cult reveal"><span class="em">🎭</span><h3 data-i18n="cu4.t">Masques & musique</h3><p data-i18n="cu4">Djembé, balafon, kora et masques traditionnels rythment nos célébrations.</p><div class="shorts" data-shorts="masques"></div></div>
     </div>
+    <p class="shorts-note" data-i18n="cu.shorts">Courtes vidéos © leurs auteurs, lues avec le lecteur officiel de YouTube depuis leurs chaînes.</p>
     <div class="greet reveal">
       <span><em>Ne y windiga</em> · Mooré</span>
       <span><em>I ni sɔgɔma</em> · Dioula</span>
@@ -449,7 +450,7 @@ window.I18N_EN = {
   "cu.p":"Burkina Faso means “the land of upright people.” Here are a few treasures we share with Houston.",
   "cu1":"Handwoven cloth worn with pride at our celebrations.","cu2":"Ouagadougou hosts Africa's largest film festival.",
   "cu3.t":"Cuisine","cu3":"Tô with okra sauce, riz gras, poulet bicyclette, babenda, bissap and zoom-koom.",
-  "cu4.t":"Masks & music","cu4":"Djembe, balafon, kora and traditional masks set the rhythm of our celebrations.",
+  "cu4.t":"Masks & music","cu.shorts":"Short videos © their creators, played with YouTube's official player from their channels.","cu4":"Djembe, balafon, kora and traditional masks set the rhythm of our celebrations.",
   "j.kicker":"Membership","j.title":"Join the family",
   "j.p":"Membership is open to all Burkinabè in Greater Houston and to anyone who loves Burkina Faso. Dues fund the solidarity fund and our activities.",
   "j.pick":"Choose your membership:","t1.t":"Student","t1.p":"With a valid student ID","t2.t":"Individual","t2.p":"Access to all programs","t3.t":"Family","t3.p":"Couple and dependent children",
@@ -620,6 +621,79 @@ joinForm.addEventListener('submit', async e => {
     btn.disabled = false; btn.textContent = label;
   }
 });
+</script>
+<script>
+/* Culture shorts: small vertical thumbnails under each topic; a tap opens YouTube's player in a vertical window. */
+(() => {
+  const SHORT_ID = /^[\w-]{11}$/;
+  const en = () => document.documentElement.lang === 'en';
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  let data = {}, list = [], idx = 0, lastFocus = null;
+
+  const dlg = mk('div', 'sv'); dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+  dlg.innerHTML = '<div class="sv-box"><div class="sv-frame"></div><div class="sv-info"><b class="sv-title"></b><a class="sv-ch" target="_blank" rel="noopener"></a></div>'
+    + '<button type="button" class="sv-close" aria-label="Fermer">×</button>'
+    + '<button type="button" class="sv-prev" aria-label="Précédent">‹</button><button type="button" class="sv-next" aria-label="Suivant">›</button></div>';
+  document.body.append(dlg);
+  const $d = (s) => dlg.querySelector(s);
+
+  function show(i){
+    idx = (i + list.length) % list.length;
+    const v = list[idx];
+    const f = mk('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`;
+    f.title = v.title; f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    $d('.sv-frame').replaceChildren(f);
+    $d('.sv-title').textContent = v.title;
+    const ch = $d('.sv-ch'); ch.href = `https://www.youtube.com/shorts/${v.id}`;
+    ch.textContent = `© ${v.channel} · ${en() ? 'Watch on YouTube' : 'Voir sur YouTube'} ↗`;
+    $d('.sv-prev').hidden = $d('.sv-next').hidden = list.length < 2;
+    $d('.sv-close').setAttribute('aria-label', en() ? 'Close' : 'Fermer');
+    dlg.setAttribute('aria-label', v.title);
+  }
+  function open(topic, i){
+    list = data[topic] || []; if (!list.length) return;
+    lastFocus = document.activeElement; dlg.hidden = false; document.body.classList.add('sv-open');
+    show(i); $d('.sv-close').focus();
+  }
+  function close(){
+    dlg.hidden = true; $d('.sv-frame').replaceChildren(); document.body.classList.remove('sv-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  $d('.sv-close').onclick = close;
+  $d('.sv-prev').onclick = () => show(idx - 1);
+  $d('.sv-next').onclick = () => show(idx + 1);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (dlg.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft' && list.length > 1) show(idx - 1);
+    else if (e.key === 'ArrowRight' && list.length > 1) show(idx + 1);
+    else if (e.key === 'Tab'){ const f = [...dlg.querySelectorAll('button:not([hidden]), a, iframe')]; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); } }
+  });
+
+  function render(){
+    document.querySelectorAll('.shorts[data-shorts]').forEach(box => {
+      const topic = box.dataset.shorts, items = data[topic] || [];
+      box.hidden = !items.length;
+      box.replaceChildren(...items.map((v, i) => {
+        const b = mk('button', 'short'); b.type = 'button';
+        b.setAttribute('aria-label', `${en() ? 'Watch' : 'Regarder'} : ${v.title} (${v.channel})`);
+        const img = mk('img'); img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; img.alt = ''; img.loading = 'lazy';
+        b.append(img, mk('span', 'short-play'));
+        b.onclick = () => open(topic, i);
+        return b;
+      }));
+    });
+  }
+  fetch('data/shorts.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
+    for (const [k, arr] of Object.entries(d.topics || {}))
+      data[k] = (arr || []).filter(v => v && SHORT_ID.test(v.id) && typeof v.title === 'string' && typeof v.channel === 'string');
+    render();
+  }).catch(() => document.querySelectorAll('.shorts').forEach(b => b.hidden = true));
+  document.addEventListener('langchange', render);
+})();
 </script>
 </body>
 </html>

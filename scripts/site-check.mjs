@@ -12,7 +12,7 @@ const RELAY = 'https://abh-adhesions.fsanou43.workers.dev';
 const REPO = process.env.GITHUB_REPOSITORY || 'sibirifrank/Burkinabe-houston';
 const PAGES = ['/', '/blog.html', '/organigramme.html', '/payer.html', '/confidentialite.html'];
 const FILES = ['/css/style.css', '/js/site.js', '/js/news.js', '/sw.js', '/manifest.webmanifest', '/favicon.ico',
-  '/icons/favicon-96.png', '/icons/icon-512.png', '/images/og-abh.png', '/robots.txt', '/sitemap.xml', '/.well-known/assetlinks.json'];
+  '/icons/favicon-96.png', '/icons/icon-512.png', '/images/og-abh.png', '/robots.txt', '/sitemap.xml', '/.well-known/assetlinks.json', '/data/shorts.json'];
 
 const results = []; // {group, name, status: ok|warn|fail, detail}
 const add = (group, name, status, detail = '') => results.push({ group, name, status, detail });
@@ -82,6 +82,21 @@ try {
   add('Membership', 'Relay ready', d.ready ? 'ok' : 'fail', d.ready ? '' : `missing: ${(d.missing || []).join(', ')}`);
   add('Membership', 'Welcome email', d.welcome_email === 'on' ? 'ok' : 'warn', `welcome_email: ${d.welcome_email}`);
 } catch (e) { add('Membership', 'Relay ready', 'fail', e.message); }
+
+// 5b. Culture Shorts (each must still exist and allow embedding)
+try {
+  const topics = await (await get(SITE + '/data/shorts.json', { redirect: 'follow' })).json();
+  for (const [topic, list] of Object.entries(topics)) {
+    const bad = [];
+    for (const v of list) {
+      try {
+        const r = await get(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/shorts/' + v.id)}`, { redirect: 'follow' });
+        if (r.status !== 200) bad.push(`${v.id} (HTTP ${r.status})`);
+      } catch (e) { bad.push(`${v.id} (${e.message})`); }
+    }
+    add('Culture Shorts', topic, bad.length ? 'warn' : 'ok', bad.length ? `not playable: ${bad.join(', ')} — replace in data/shorts.json` : `${list.length} Shorts`);
+  }
+} catch (e) { add('Culture Shorts', 'data/shorts.json', 'fail', e.message); }
 
 // 6. Automatic jobs (last run of each workflow)
 for (const [file, label, maxH] of [['daily-news.yml', 'Daily news, music & photos', 30], ['rtb-journal.yml', 'RTB TV news (hourly)', 12], ['build-guide.yml', 'Build guide', Infinity]]) {
