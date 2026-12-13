@@ -1,7 +1,14 @@
 {
-  "updated": "2026-12-12T08:57:09.998Z",
+  "updated": "2026-12-13T01:35:36.151Z",
   "channel": "https://www.youtube.com/channel/UCZl9utbYlPMssMhgrGUqXZA",
   "items": [
+    {
+      "id": "451El14UjlU",
+      "title": "JT de 20H du 12 décembre 2026",
+      "edition": "20H",
+      "aired": "2026-12-12T20:00:00.000Z",
+      "date": "2026-12-12T21:19:07.000Z"
+    },
     {
       "id": "RyP9FVi5uLA",
       "title": "RTB - JT de 20H du 11 décembre 2026",
