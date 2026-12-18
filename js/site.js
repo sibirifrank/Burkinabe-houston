@@ -45,7 +45,7 @@ const co = new IntersectionObserver(es => es.forEach(e => {
   if(!e.isIntersecting) return;
   const el = e.target, end = +el.dataset.count; let t0;
   const step = ts => { t0 ??= ts; const p = Math.min((ts - t0)/1200, 1);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (p === 1 ? '+' : '');
+    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (p === 1 && !('exact' in el.dataset) ? '+' : '');
     if(p < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step); co.unobserve(el);
 }), {threshold:.5});
@@ -318,4 +318,21 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   // Page open before midnight: start the countdown 10 seconds before (only if that is within a day).
   const wait = MIDNIGHT - 10000 - now;
   if (wait > -10000 && wait < 864e5) setTimeout(() => open(true), Math.max(0, wait));
+})();
+
+/* ---------- Homepage: number of members, counted from the membership sign-ups ----------
+   The relay (worker/abh-join-worker.js, ?count) returns only the number of distinct members. */
+(function(){
+  const el = document.getElementById('memberCount');
+  const form = document.getElementById('joinForm');
+  if (!el || !form?.dataset.endpoint) return;
+  fetch(form.dataset.endpoint.replace(/\/$/, '') + '/?count', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      const n = Number(d.members);
+      if (!Number.isInteger(n) || n < 0) throw 0;
+      el.dataset.count = n; el.dataset.exact = '';
+      el.textContent = '0'; co.observe(el);
+    })
+    .catch(() => { el.textContent = '—'; });
 })();

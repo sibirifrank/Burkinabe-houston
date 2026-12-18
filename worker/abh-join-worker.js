@@ -73,6 +73,21 @@ async function handle(request, env, ctx) {
     const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: okOrigin ? 204 : 403, headers: cors });
+    // ?count: the number of members (households) for the homepage counter. Only a number, never names.
+    if (request.method === 'GET' && new URL(request.url).searchParams.has('count')) {
+      if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return reply(503, { ok: false });
+      try {
+        const members = await countMembers(env);
+        return new Response(JSON.stringify({ members }), {
+          status: 200,
+          headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
+        });
+      } catch (e) {
+        console.log('Count failed:', e.message);
+        return reply(502, { ok: false });
+      }
+    }
+
     // Opening the relay's address in a browser shows a status check (no secrets, only what is missing).
     if (request.method === 'GET') {
       const missing = ['GITHUB_TOKEN', 'GITHUB_REPO', 'ALLOWED_ORIGINS'].filter((k) => !env[k]);
@@ -172,6 +187,52 @@ const b64encode = (text) => {
 };
 const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
 
+// Members = distinct email addresses in members.csv. Kept in memory for 5 minutes to spare GitHub.
+let countCache = { at: 0, n: 0 };
+async function countMembers(env) {
+  if (Date.now() - countCache.at < 300000) return countCache.n;
+  const path = env.CSV_PATH || 'members.csv';
+  const ref = env.GITHUB_BRANCH ? `?ref=${encodeURIComponent(env.GITHUB_BRANCH)}` : '';
+  const r = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/contents/${encodeURIComponent(path)}${ref}`, {
+    headers: { Authorization: `Bearer ${env.GITHUB_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'abh-membership-worker' },
+  });
+  let n = 0;
+  if (r.ok) {
+    const rows = parseCsv(b64decode((await r.json()).content).replace(/^\uFEFF/, ''));
+    const col = rows.length ? rows[0].map((h) => h.trim().toLowerCase()).indexOf('courriel') : -1;
+    const seen = new Set();
+    for (const row of rows.slice(1)) {
+      const key = (col >= 0 ? row[col] : row.join(',')).trim().toLowerCase();
+      if (key) seen.add(key);
+    }
+    n = seen.size;
+  } else if (r.status !== 404) throw new Error(`read ${r.status}`);
+  countCache = { at: Date.now(), n };
+  return n;
+}
+
+// Small CSV reader (quoted cells, commas and line breaks inside quotes).
+function parseCsv(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+      else if (c === '"') q = false;
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); cur = '';
+      if (row.some((v) => v.trim())) rows.push(row);
+      row = [];
+    } else cur += c;
+  }
+  row.push(cur); if (row.some((v) => v.trim())) rows.push(row);
+  return rows;
+}
+
 async function appendRow(env, row) {
   const path = env.CSV_PATH || 'members.csv';
   const api = `https://api.github.com/repos/${env.GITHUB_REPO}/contents/${encodeURIComponent(path)}`;
@@ -209,7 +270,7 @@ async function appendRow(env, row) {
         ...(env.GITHUB_BRANCH ? { branch: env.GITHUB_BRANCH } : {}),
       }),
     });
-    if (put.ok) return isNew;
+    if (put.ok) { countCache.at = 0; return isNew; }
     if (put.status === 409 || put.status === 422) { await new Promise((r) => setTimeout(r, 300 * attempt)); continue; }
     throw new Error(`write ${put.status}`);
   }

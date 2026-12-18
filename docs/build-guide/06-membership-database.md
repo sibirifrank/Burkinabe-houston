@@ -38,3 +38,10 @@ statut. Change `statut` (nouveau → payé → actif) with the pencil icon. Deta
 - In Cloudflare → abh-adhesions → **Logs**, each application shows "Saved application from…",
   "Ignored as spam…" or "Refused…".
 - A visitor with an old installed copy of the site: raising `VERSION` in `sw.js` fixes it.
+
+## Members counter on the homepage
+The first figure of the homepage (« membres & familles ») is the real number of members: the relay answers
+`https://abh-adhesions.fsanou43.workers.dev/?count` with `{"members": N}`, where N is the number of different
+email addresses in `members.csv`. It gives only the number, never names or emails, and keeps it for
+5 minutes. Clicking the figure opens the membership form. If the relay can't be reached, a dash (—) is shown.
+To leave someone out of the count, delete their row in `members.csv`.
