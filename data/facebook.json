@@ -1,6 +1,6 @@
 {
   "updated": null,
   "photos": [],
-  "status": "error: Graph API 400: Invalid OAuth access token - Cannot parse access token",
-  "checked": "2026-12-18T06:29:02.914Z"
+  "status": "error: Graph API 400: Invalid OAuth access token - Cannot parse access token [id: text of 2 characters; token: 12 characters, does not start like a Facebook token (EAA…)]",
+  "checked": "2026-12-18T06:29:52.893Z"
 }
