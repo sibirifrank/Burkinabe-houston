@@ -42,13 +42,22 @@ function photosOf(post) {
   return out;
 }
 
+// The result of each run is saved in data/facebook.json ("status", "checked") so it can be read
+// without the job logs. It never contains the token.
+let previous = { photos: [] };
+async function saveStatus(status, extra = {}) {
+  const data = { updated: previous.updated || null, photos: previous.photos || [], ...extra, status, checked: new Date().toISOString() };
+  await writeFile(OUT, JSON.stringify(data, null, 2) + '\n');
+  console.log(`Facebook: ${status}`);
+}
+
 async function main() {
-  if (!PAGE || !TOKEN) { console.log('FB_PAGE_ID / FB_PAGE_TOKEN not set: skipping Facebook photos.'); return; }
-  let previous = { photos: [] };
   try { previous = JSON.parse(await readFile(OUT, 'utf-8')); } catch {}
+  if (!PAGE || !TOKEN) return saveStatus('not configured (FB_PAGE_ID / FB_PAGE_TOKEN secrets missing)');
+  if (!/^\d+$/.test(PAGE.trim())) return saveStatus('FB_PAGE_ID should be the numeric page id');
   const known = new Map((previous.photos || []).map((p) => [p.id, p]));
 
-  const posts = (await graph(`${PAGE}/posts`, {
+  const posts = (await graph(`${PAGE.trim()}/posts`, {
     fields: 'id,created_time,message,permalink_url,full_picture,attachments{type,media,subattachments.limit(20){type,media}}',
     limit: '40',
   })).data || [];
@@ -75,14 +84,17 @@ async function main() {
     }
     kept.push({ id: p.id, src: file, date: p.date, link: /^https:\/\/(www\.)?facebook\.com\//.test(p.link || '') ? p.link : '', caption: p.caption });
   }
-  if (!kept.length) { console.log('No photos found on the page; keeping the current slideshow.'); return; }
+  if (!kept.length) return saveStatus(`ok, but no photos found in the ${posts.length} latest posts`);
 
   // Remove downloaded photos that dropped out of the newest MAX_PHOTOS.
   const keep = new Set(kept.map((p) => p.src.split('/').pop()));
   for (const f of await readdir(DIR)) if (!f.startsWith('.') && !keep.has(f)) await unlink(resolve(DIR, f));
 
-  await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), photos: kept }, null, 2) + '\n');
-  console.log(`Wrote ${kept.length} photos to data/facebook.json`);
+  await saveStatus(`ok, ${kept.length} photos`, { updated: new Date().toISOString(), photos: kept });
 }
 
-main().catch((e) => { console.error(e.message); process.exitCode = 1; });
+main().catch(async (e) => {
+  const msg = String(e.message || e).replaceAll(TOKEN || '\u0000', '***').slice(0, 200);
+  await saveStatus(`error: ${msg}`).catch(() => {});
+  process.exitCode = 1;
+});
