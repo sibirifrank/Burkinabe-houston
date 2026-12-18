@@ -17,7 +17,7 @@ visitor presses FR / EN and remembers the choice. Search boxes use `data-i18n-ph
 ## Homepage sections
 Hero with slideshow · À propos · Activités · Événements · Actualités du Burkina (latest headlines and
 a **"▶ Regarder le JT de la RTB"** button) · Culture · Adhésion (choose Étudiant $25, Individuel $60
-or Famille $100 per year) · Contact (with the Facebook link) · footer with credits, takedown
+or Famille $100 per year) · Contact (email contact@burkinabehouston.org and the Facebook page https://www.facebook.com/abhouston.org) · footer with credits, takedown
 contact, privacy link, the copyright notice « © <year> Association des Burkinabè de Houston. Tous droits réservés. » and the credit « Réalisation : S. F. Sanou » (English: « Website by S. F. Sanou »).
 
 ### Culture Shorts

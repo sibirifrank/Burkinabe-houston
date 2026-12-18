@@ -43,5 +43,5 @@ Start with the latest **Daily website check** report (Actions tab, see [15-daily
 ## Still to provide (content)
 Real figures for the homepage statistics; real events and venues; the contact email, phone and
 address (contact cards are hidden until then); YouTube links for vlogs; the payment details (Step 8);
-the Facebook page's exact address, WhatsApp and Instagram links; a reply-to mailbox for emails; a
+WhatsApp and Instagram links; a reply-to mailbox for emails; a
 destination for "Faire un don".
