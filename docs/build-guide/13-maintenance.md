@@ -41,7 +41,7 @@ Start with the latest **Daily website check** report (Actions tab, see [15-daily
 | Site down / certificate warning | GitHub Settings → Pages; Namecheap DNS records (Step 3); domain not expired |
 
 ## Still to provide (content)
-Real figures for the homepage statistics; real events and venues; the contact email, phone and
-address (contact cards are hidden until then); YouTube links for vlogs; the payment details (Step 8);
+Real figures for the homepage statistics; real event venues and times; the contact phone and
+address (their cards are hidden until then); YouTube links for vlogs; the payment details (Step 8);
 WhatsApp and Instagram links; a reply-to mailbox for emails; a
 destination for "Faire un don".
