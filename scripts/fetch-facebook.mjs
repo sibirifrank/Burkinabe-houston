@@ -20,7 +20,9 @@ const DIR = resolve(ROOT, 'images/facebook');
 const MAX_PHOTOS = 30;
 const API = 'https://graph.facebook.com/v21.0';
 
-const { FB_PAGE_ID: PAGE, FB_PAGE_TOKEN: TOKEN } = process.env;
+// Clean values pasted with quotes, spaces, line breaks or a leading "access_token": label.
+const clean = (v) => (v || '').replace(/^\s*"?(access_token|id)"?\s*:\s*/i, '').replace(/["',\s]/g, '');
+const PAGE = clean(process.env.FB_PAGE_ID), TOKEN = clean(process.env.FB_PAGE_TOKEN);
 
 async function graph(path, params) {
   const url = new URL(`${API}/${path}`);
