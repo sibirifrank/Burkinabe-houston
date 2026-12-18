@@ -137,7 +137,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);b
 .band p{opacity:.9;max-width:40rem}
 
 /* Contact */
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem}
 .contact-card{background:var(--white);padding:1.6rem;border-radius:var(--radius);box-shadow:var(--shadow)}
 .contact-card h3{font-size:1.1rem;margin-bottom:.4rem}
 .contact-card p,.contact-card a{color:var(--muted);text-decoration:none}
@@ -695,3 +695,4 @@ body.sv-open{overflow:hidden}
 .btn-ghost-dark{border-color:#151413;color:#151413}
 .btn-ghost-dark:hover{background:rgba(0,0,0,.06)}
 @media (max-width:600px){.notice{flex-direction:column;gap:.6rem;padding:1.2rem}.notice-ctas .btn{flex:1 1 100%;text-align:center}}
+.contact-card a[href^="mailto"]{color:var(--ink);font-weight:600;font-size:1.05rem;word-break:break-word}
