@@ -175,3 +175,72 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   if (isIOSSafari) setTimeout(() => show('ios'), 6000);
   document.addEventListener('langchange', () => { if (banner) show(deferred ? 'android' : 'ios'); });
 })();
+
+/* ---------- Falling snow, only between SNOW_FROM and SNOW_TO (Houston time) ----------
+   To show it again another day, change the two dates. A ❄ button lets visitors turn it off. */
+(function(){
+  const SNOW_FROM = new Date('2026-12-18T00:00:00-06:00');
+  const SNOW_TO   = new Date('2026-12-19T00:00:00-06:00');
+  const now = Date.now();
+  if (now < SNOW_FROM || now >= SNOW_TO) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let off = false;
+  try { off = sessionStorage.getItem('abh-snow') === 'off'; } catch (e) {}
+
+  const cv = document.createElement('canvas');
+  cv.className = 'snow'; cv.setAttribute('aria-hidden', 'true');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'snow-btn'; btn.textContent = '❄';
+  const label = () => {
+    const en = document.documentElement.lang === 'en';
+    const t = off ? (en ? 'Show the snow' : 'Afficher la neige') : (en ? 'Stop the snow' : 'Arrêter la neige');
+    btn.setAttribute('aria-label', t); btn.title = t; btn.setAttribute('aria-pressed', String(!off));
+  };
+  document.body.append(cv, btn);
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [], raf = 0, last = 0;
+
+  function size(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(140, Math.max(40, W * H / 12000)));
+    while (flakes.length < n) flakes.push(make(true));
+    flakes.length = n;
+  }
+  function make(anywhere){
+    const r = 1.2 + Math.random() * 3.2;
+    return { x: Math.random() * W, y: anywhere ? Math.random() * H : -10, r,
+             vy: 22 + r * 14 + Math.random() * 18, sway: 12 + Math.random() * 22,
+             ph: Math.random() * 6.28, f: .4 + Math.random() * .8 };
+  }
+  function frame(t){
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const s of flakes){
+      s.y += s.vy * dt; s.ph += s.f * dt;
+      const x = s.x + Math.sin(s.ph) * s.sway;
+      if (s.y > H + 10) Object.assign(s, make(false));
+      ctx.beginPath(); ctx.arc(x, s.y, s.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
+      ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(120,140,170,.38)'; ctx.stroke();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if (off || raf || document.hidden) return; cv.hidden = false; last = 0; raf = requestAnimationFrame(frame); }
+  function stop(){ cancelAnimationFrame(raf); raf = 0; }
+
+  btn.addEventListener('click', () => {
+    off = !off;
+    try { sessionStorage.setItem('abh-snow', off ? 'off' : 'on'); } catch (e) {}
+    if (off){ stop(); cv.hidden = true; } else start();
+    label();
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  document.addEventListener('langchange', label);
+  addEventListener('resize', size);
+  // Turn off by itself at the end of the day even if the page stays open.
+  setTimeout(() => { stop(); cv.remove(); btn.remove(); }, Math.min(SNOW_TO - now, 2147483647));
+  size(); label();
+  if (off) cv.hidden = true; else start();
+})();

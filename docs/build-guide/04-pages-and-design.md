@@ -39,6 +39,12 @@ The **Événements à venir** list in `index.html` holds the real events (FR tex
 To publish a new communiqué: put the PDF in `communiques/` (name `ABH-communique-YYYY-MM-DD.pdf`),
 then change the card's link, date (`cq.kicker`), title (`cq.t`) and summary (`cq.p`) in French and English.
 
+### Falling snow (seasonal)
+At the end of `js/site.js`, a small block shows falling snow on every page between `SNOW_FROM` and `SNOW_TO`
+(Houston time), with a ❄ button (bottom left) to turn it off. Outside those dates it does nothing.
+It is skipped for visitors who turned off animations on their device. To show snow again, change the two
+dates, raise `VERSION` in `sw.js`, and push.
+
 ## Blog & Vlog page (`blog.html`)
 Tabs: Tout · **Journal RTB** · Vlogs · Articles · **Musique** · Actualités.
 Direct links: `blog.html#journal`, `#musique`, `#actualites`.
