@@ -244,3 +244,78 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   size(); label();
   if (off) cv.hidden = true; else start();
 })();
+
+/* ---------- New Year: national anthem at midnight (Houston time) ----------
+   From 10 seconds before midnight on Dec 31, a countdown appears; at midnight a "Bonne année" window
+   opens and plays the national anthem (Ditanyè) with YouTube's official player. Visitors who come on
+   Jan 1 see the same window once. Browsers may block sound until the visitor taps ▶.
+   Preview at any time: add ?nouvelan to the address. */
+(function(){
+  const MIDNIGHT = new Date('2027-01-01T00:00:00-06:00');
+  const UNTIL    = new Date('2027-01-02T00:00:00-06:00');
+  const ANTHEM = { id: 'fKS5kg8dHnI', channel: 'DiscAfri' }; // « Hymne National du Burkina Faso - Ditanyè | Version Officielle »
+  const preview = /[?&]nouvelan\b/.test(location.search);
+  const year = MIDNIGHT.getFullYear();
+  const en = () => document.documentElement.lang === 'en';
+  const KEY = 'abh-ny-' + year;
+
+  function open(countdown){
+    if (document.querySelector('.ny')) return;
+    const box = document.createElement('div');
+    box.className = 'ny'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.innerHTML = `
+      <div class="ny-box">
+        <button type="button" class="ny-close">×</button>
+        <div class="ny-flag" aria-hidden="true"><span></span><span></span><b>★</b></div>
+        <p class="ny-count" aria-live="assertive"></p>
+        <h2 class="ny-title"></h2>
+        <p class="ny-sub"></p>
+        <div class="ny-video"></div>
+        <a class="ny-credit" target="_blank" rel="noopener"></a>
+      </div>`;
+    document.body.append(box); document.body.classList.add('ny-open');
+    const $ = (s) => box.querySelector(s);
+    const texts = () => {
+      $('.ny-close').setAttribute('aria-label', en() ? 'Close' : 'Fermer');
+      $('.ny-title').textContent = en() ? `Happy New Year ${year}!` : `Bonne année ${year} !`;
+      $('.ny-sub').textContent = en() ? 'The Association des Burkinabè de Houston wishes you peace, health and success. Our national anthem, the Ditanyè:'
+                                      : "L'Association des Burkinabè de Houston vous souhaite paix, santé et réussite. Notre hymne national, le Ditanyè :";
+      $('.ny-credit').textContent = (en() ? '© ' + ANTHEM.channel + ' · Watch on YouTube ↗' : '© ' + ANTHEM.channel + ' · Voir sur YouTube ↗');
+      box.setAttribute('aria-label', $('.ny-title').textContent);
+    };
+    $('.ny-credit').href = 'https://www.youtube.com/watch?v=' + ANTHEM.id;
+    texts(); document.addEventListener('langchange', texts);
+    const close = () => { box.remove(); document.body.classList.remove('ny-open'); document.removeEventListener('langchange', texts); };
+    $('.ny-close').onclick = close;
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    document.addEventListener('keydown', function esc(e){ if (e.key === 'Escape'){ close(); document.removeEventListener('keydown', esc); } });
+
+    const play = () => {
+      box.classList.add('ny-now'); $('.ny-count').textContent = '';
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${ANTHEM.id}?autoplay=1&rel=0&playsinline=1`;
+      f.title = 'Ditanyè'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      $('.ny-video').replaceChildren(f);
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+      $('.ny-close').focus();
+    };
+    if (!countdown) return play();
+    const tick = () => {
+      const s = Math.ceil((MIDNIGHT - Date.now()) / 1000);
+      if (s <= 0) return play();
+      $('.ny-count').textContent = s; setTimeout(tick, 250);
+    };
+    tick(); $('.ny-close').focus();
+  }
+
+  const now = Date.now();
+  if (preview) return open(false);
+  if (now >= MIDNIGHT && now < UNTIL){
+    let seen = false; try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (!seen) setTimeout(() => open(false), 800);
+    return;
+  }
+  // Page open before midnight: start the countdown 10 seconds before (only if that is within a day).
+  const wait = MIDNIGHT - 10000 - now;
+  if (wait > -10000 && wait < 864e5) setTimeout(() => open(true), Math.max(0, wait));
+})();

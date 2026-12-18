@@ -701,3 +701,23 @@ body.sv-open{overflow:hidden}
 .snow[hidden]{display:none}
 .snow-btn{position:fixed;left:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:79;width:42px;height:42px;border-radius:50%;border:1px solid rgba(120,140,170,.4);background:rgba(255,255,255,.92);color:#5d7aa3;font-size:1.25rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .snow-btn[aria-pressed="false"]{opacity:.55}
+/* New Year window with the national anthem (js/site.js) */
+.ny{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(12,10,8,.86)}
+.ny-box{position:relative;width:min(560px,100%);max-height:calc(100vh - 2rem);overflow:auto;background:#1d1b19;color:#fff;border-radius:20px;padding:1.6rem 1.4rem 1.2rem;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ny-flag{position:relative;width:78px;height:52px;margin:0 auto .8rem;border-radius:6px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ny-flag span{display:block;height:50%;background:#ef2b2d}.ny-flag span+span{background:#009e49}
+.ny-flag b{position:absolute;inset:0;display:grid;place-items:center;color:#fcd116;font-size:1.5rem}
+.ny-count{font:700 5rem/1 Fraunces,serif;color:#fcd116;margin:.2rem 0}
+.ny-count:empty{display:none}
+.ny-title{font:700 2rem/1.15 Fraunces,serif;margin:.2rem 0 .5rem;color:#fcd116}
+.ny:not(.ny-now) .ny-title,.ny:not(.ny-now) .ny-sub{opacity:.35}
+.ny-sub{color:#e9e2d6;margin:0 0 1rem;font-size:.98rem}
+.ny-video{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.ny-video:empty{display:none}
+.ny-video iframe{width:100%;height:100%;border:0;display:block}
+.ny-credit{display:inline-block;margin-top:.6rem;color:#fcd116;font-size:.85rem}
+.ny-close{position:absolute;top:.6rem;right:.6rem;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#1d1b19;font-size:1.5rem;line-height:1;cursor:pointer}
+.ny-now .ny-box{animation:ny-pop .5s ease-out}
+@keyframes ny-pop{from{transform:scale(.92);opacity:.4}to{transform:none;opacity:1}}
+body.ny-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ny-now .ny-box{animation:none}}

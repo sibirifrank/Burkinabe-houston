@@ -45,6 +45,14 @@ At the end of `js/site.js`, a small block shows falling snow on every page betwe
 It is skipped for visitors who turned off animations on their device. To show snow again, change the two
 dates, raise `VERSION` in `sw.js`, and push.
 
+### New Year greeting with the national anthem
+At the end of `js/site.js`: on every page open just before midnight on Dec 31 (Houston time), a 10-second
+countdown appears, then a « Bonne année 2027 ! » / « Happy New Year 2027! » window plays the national anthem
+« Ditanyè » (official recording © DiscAfri, YouTube video `fKS5kg8dHnI`, played with YouTube's player, credited
+with a link). Visitors who come on Jan 1 see the window once per visit. Browsers may block sound until the
+visitor taps ▶ in the player. Preview it any day: https://burkinabehouston.org/?nouvelan
+For another year, change `MIDNIGHT` and `UNTIL`, raise `VERSION` in `sw.js`, and push.
+
 ## Blog & Vlog page (`blog.html`)
 Tabs: Tout · **Journal RTB** · Vlogs · Articles · **Musique** · Actualités.
 Direct links: `blog.html#journal`, `#musique`, `#actualites`.

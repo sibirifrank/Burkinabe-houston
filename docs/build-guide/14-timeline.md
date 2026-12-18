@@ -32,5 +32,6 @@
 | Dec 18 | Facebook banner and footer link now open the association's page facebook.com/abhouston.org (also given to Google as the association's profile) |
 | Dec 18 | Facebook photo import tried (secrets not valid) and put aside; the slideshow keeps the Presidency photos. The script now records its result in `data/facebook.json` (`status`) and the daily news job also runs when its scripts change |
 | Dec 18 | Falling snow on every page for one day (Dec 18, Houston time), with a ❄ button to turn it off; it stops by itself at midnight |
+| Dec 18 | New Year: 10-second countdown before midnight Dec 31 (Houston time), then a « Bonne année 2027 ! » window that plays the national anthem (Ditanyè, official DiscAfri recording, YouTube player); shown once to visitors on Jan 1. Preview: `?nouvelan` |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.
