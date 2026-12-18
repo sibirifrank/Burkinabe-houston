@@ -22,7 +22,11 @@ const API = 'https://graph.facebook.com/v21.0';
 
 // Clean values pasted with quotes, spaces, line breaks or a leading "access_token": label.
 const clean = (v) => (v || '').replace(/^\s*"?(access_token|id)"?\s*:\s*/i, '').replace(/["',\s]/g, '');
-const PAGE = clean(process.env.FB_PAGE_ID), TOKEN = clean(process.env.FB_PAGE_TOKEN);
+let PAGE = clean(process.env.FB_PAGE_ID), TOKEN = clean(process.env.FB_PAGE_TOKEN);
+// The two secrets swapped (number in FB_PAGE_TOKEN, long token in FB_PAGE_ID): put them back.
+if (/^\d+$/.test(TOKEN) && PAGE.length > 50) [PAGE, TOKEN] = [TOKEN, PAGE];
+// Shape only (never the value), to explain a refusal: length and first 3 characters.
+const SHAPE = `id: ${/^\d+$/.test(PAGE) ? 'number' : PAGE ? `text of ${PAGE.length} characters` : 'empty'}; token: ${TOKEN.length} characters${/^EAA/.test(TOKEN) ? ', starts like a Facebook token' : ', does not start like a Facebook token (EAA…)'}`;
 
 async function graph(path, params) {
   const url = new URL(`${API}/${path}`);
@@ -104,6 +108,6 @@ async function main() {
 
 main().catch(async (e) => {
   const msg = String(e.message || e).replaceAll(TOKEN || '\u0000', '***').slice(0, 200);
-  await saveStatus(`error: ${msg}`).catch(() => {});
+  await saveStatus(`error: ${msg} [${SHAPE}]`).catch(() => {});
   process.exitCode = 1;
 });
