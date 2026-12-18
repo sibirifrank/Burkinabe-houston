@@ -30,5 +30,6 @@
 | Dec 18 | Communiqué of the new executive board (Dec 14, 2026) published: PDF in `communiques/`, summary card under the agenda; agenda replaced with the real events (Dec 27 gala match & Christmas gifts, Jan 16 gala dinner, monthly meeting with the board) |
 | Dec 18 | Email address contact@burkinabehouston.org (Zoho Mail Lite, forwarded to the webmaster); shown in the Contact section, the privacy page and Google's structured data |
 | Dec 18 | Facebook banner and footer link now open the association's page facebook.com/abhouston.org (also given to Google as the association's profile) |
+| Dec 18 | Facebook photo import tried (secrets not valid) and put aside; the slideshow keeps the Presidency photos. The script now records its result in `data/facebook.json` (`status`) and the daily news job also runs when its scripts change |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.
