@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 11 * * *"   # every day at 11:17 UTC (about 5:17 AM in Houston)
   workflow_dispatch:         # lets you run it by hand from the Actions tab
+  push:                      # also runs when these scripts or this file change
+    branches: [main]
+    paths:
+      - "scripts/fetch-*.mjs"
+      - ".github/workflows/daily-news.yml"
 
 permissions:
   contents: write
