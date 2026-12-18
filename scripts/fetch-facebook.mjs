@@ -54,10 +54,16 @@ async function saveStatus(status, extra = {}) {
 async function main() {
   try { previous = JSON.parse(await readFile(OUT, 'utf-8')); } catch {}
   if (!PAGE || !TOKEN) return saveStatus('not configured (FB_PAGE_ID / FB_PAGE_TOKEN secrets missing)');
-  if (!/^\d+$/.test(PAGE.trim())) return saveStatus('FB_PAGE_ID should be the numeric page id');
+  // FB_PAGE_ID should be the page's number; if it is a name or a link instead, ask Facebook which page
+  // the token belongs to (a Page token answers "me" with the page itself).
+  let pageId = PAGE.trim(), pageName = '';
+  if (!/^\d+$/.test(pageId)) {
+    const me = await graph('me', { fields: 'id,name' });
+    pageId = me.id; pageName = me.name || '';
+  }
   const known = new Map((previous.photos || []).map((p) => [p.id, p]));
 
-  const posts = (await graph(`${PAGE.trim()}/posts`, {
+  const posts = (await graph(`${pageId}/posts`, {
     fields: 'id,created_time,message,permalink_url,full_picture,attachments{type,media,subattachments.limit(20){type,media}}',
     limit: '40',
   })).data || [];
@@ -84,13 +90,14 @@ async function main() {
     }
     kept.push({ id: p.id, src: file, date: p.date, link: /^https:\/\/(www\.)?facebook\.com\//.test(p.link || '') ? p.link : '', caption: p.caption });
   }
-  if (!kept.length) return saveStatus(`ok, but no photos found in the ${posts.length} latest posts`);
+  const from = pageName ? ` (page: ${pageName})` : '';
+  if (!kept.length) return saveStatus(`ok${from}, but no photos found in the ${posts.length} latest posts`);
 
   // Remove downloaded photos that dropped out of the newest MAX_PHOTOS.
   const keep = new Set(kept.map((p) => p.src.split('/').pop()));
   for (const f of await readdir(DIR)) if (!f.startsWith('.') && !keep.has(f)) await unlink(resolve(DIR, f));
 
-  await saveStatus(`ok, ${kept.length} photos`, { updated: new Date().toISOString(), photos: kept });
+  await saveStatus(`ok${from}, ${kept.length} photos`, { updated: new Date().toISOString(), photos: kept });
 }
 
 main().catch(async (e) => {
