@@ -27,5 +27,6 @@
 | Dec 12 | Culture section: 3 YouTube Shorts under each topic (Faso Dan Fani, FESPACO, Cuisine, Masques & musique) with a vertical player; list in `data/shorts.json` |
 | Dec 12 | The FESPACO title in the culture section links to the festival's official site (fespaco.bf) |
 | Dec 12 | Culture titles link out: Faso Dan Fani → monfasodanfani.com, Cuisine → Wikipédia « Cuisine burkinabè », Masques & musique → kumakonda.com; the Shorts now scroll slowly in a loop (pause on hover) |
+| Dec 18 | Communiqué of the new executive board (Dec 14, 2026) published: PDF in `communiques/`, summary card under the agenda; agenda replaced with the real events (Dec 27 gala match & Christmas gifts, Jan 16 gala dinner, monthly meeting with the board) |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.

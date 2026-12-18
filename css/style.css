@@ -685,3 +685,13 @@ body.sv-open{overflow:hidden}
 .cult h3 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .cult h3 a:hover{opacity:.8}
 .cult h3 a span[aria-hidden]{font-size:.75em}
+/* Communiqué card under the agenda */
+.notice{display:flex;gap:1.2rem;align-items:flex-start;margin-top:1.6rem;background:var(--white);border-radius:var(--radius);padding:1.4rem 1.6rem;box-shadow:var(--shadow);border-left:6px solid var(--green)}
+.notice-ico{font-size:2rem;line-height:1}
+.notice .kicker{color:var(--red);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem}
+.notice h3{font-size:1.25rem;margin:.2rem 0 .4rem}
+.notice p{color:var(--muted);margin:0}
+.notice-ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.btn-ghost-dark{border-color:#151413;color:#151413}
+.btn-ghost-dark:hover{background:rgba(0,0,0,.06)}
+@media (max-width:600px){.notice{flex-direction:column;gap:.6rem;padding:1.2rem}.notice-ctas .btn{flex:1 1 100%;text-align:center}}

@@ -33,6 +33,12 @@ close, and a « © channel · Voir sur YouTube » credit. To change a Short, cop
 `youtube.com/shorts/ID`, check that the video allows embedding, and edit the JSON. The daily website
 check tests that every Short can still be embedded.
 
+### Agenda and communiqués
+The **Événements à venir** list in `index.html` holds the real events (FR text in the page, EN text in
+`I18N_EN` under `e1.*`, `e2.*`, `e3.*`). Below it, a card links to the latest communiqué of the board.
+To publish a new communiqué: put the PDF in `communiques/` (name `ABH-communique-YYYY-MM-DD.pdf`),
+then change the card's link, date (`cq.kicker`), title (`cq.t`) and summary (`cq.p`) in French and English.
+
 ## Blog & Vlog page (`blog.html`)
 Tabs: Tout · **Journal RTB** · Vlogs · Articles · **Musique** · Actualités.
 Direct links: `blog.html#journal`, `#musique`, `#actualites`.
