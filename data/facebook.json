@@ -1,6 +1,6 @@
 {
   "updated": null,
   "photos": [],
-  "status": "FB_PAGE_ID should be the numeric page id",
-  "checked": "2026-12-18T06:27:14.009Z"
+  "status": "error: Graph API 400: Invalid OAuth access token - Cannot parse access token",
+  "checked": "2026-12-18T06:28:03.413Z"
 }
