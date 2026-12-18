@@ -1,13 +1,20 @@
 {
-  "updated": "2026-12-18T19:16:53.728Z",
+  "updated": "2026-12-18T23:05:28.194Z",
   "channel": "https://www.youtube.com/channel/UCZl9utbYlPMssMhgrGUqXZA",
   "items": [
     {
-      "id": "DypNWtnoOB4",
-      "title": "RTB - JT de 19H du 18 décembre 2026",
+      "id": "EVsZYpgfk3w",
+      "title": "RTB - JT de 20H du 18 décembre 2026",
+      "edition": "20H",
+      "aired": "2026-12-18T20:00:00.000Z",
+      "date": "2026-12-18T20:53:20.000Z"
+    },
+    {
+      "id": "9l1W5gx_lWg",
+      "title": "JT de 19H du 18 décembre 2026",
       "edition": "19H",
       "aired": "2026-12-18T19:00:00.000Z",
-      "date": "2026-12-18T16:58:28.000Z"
+      "date": "2026-12-18T19:36:44.000Z"
     },
     {
       "id": "zQj47kPibxU",
