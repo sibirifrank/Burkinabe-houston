@@ -90,3 +90,7 @@ Direct links: `blog.html#journal`, `#musique`, `#actualites`.
   `abh-v23`) so installed copies refresh at once.
 - Android visitors see an **Installer** banner; iPhone visitors see how to use Share → Add to Home
   Screen.
+
+The Dec 27 match card has a « Voir l'affiche » button that opens the flyer kept in `archives/photos/`
+(a smaller copy, `images/affiche-match-gala-2026-12-27.jpg`, is the event picture for Google).
+For a future event, put its flyer in `archives/photos/` with the date first and link it the same way.

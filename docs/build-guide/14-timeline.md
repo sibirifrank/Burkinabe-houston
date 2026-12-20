@@ -43,5 +43,6 @@
 | Dec 20 | Blog: sample post « Vlog : notre Fête nationale 2026 à Houston » (no video) removed |
 | Dec 20 | Blog → Vlogs: « Vidéos du jour », 3 new videos a day per topic (Informatique, Cuisine, Philosophie, Figures historiques africaines, Géographie des États-Unis) chosen by the daily job from trusted channels; sample cuisine post removed |
 | Dec 20 | Blog → Archives tab: every document and photo put in `communiques/` or `archives/` is listed automatically (step 17) |
+| Dec 20 | Dec 27 match flyer added (Facebook icons removed): « Voir l'affiche » button on the event, image in the event data, and in Archives with the flag-and-logo picture |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.

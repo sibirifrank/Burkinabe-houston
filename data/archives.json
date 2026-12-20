@@ -2,6 +2,22 @@
   "_help": "Built by scripts/build-archives.mjs from communiques/ and archives/. You may correct title, title_en and date; other fields are filled automatically.",
   "items": [
     {
+      "file": "archives/photos/2026-12-27-affiche-grand-match-de-gala.jpg",
+      "type": "photo",
+      "title": "Affiche — Grand match de gala ABH & Étalons de Houston, 27 décembre 2026",
+      "date": "2026-12-27",
+      "size": 301706,
+      "title_en": "Flyer — ABH & Étalons de Houston gala match, December 27, 2026"
+    },
+    {
+      "file": "archives/photos/2026-12-20-drapeau-et-logo-abh.jpg",
+      "type": "photo",
+      "title": "Drapeau du Burkina Faso et logo de l'ABH",
+      "date": "2026-12-20",
+      "size": 42733,
+      "title_en": "Burkina Faso flag and ABH logo"
+    },
+    {
       "file": "communiques/ABH-communique-2026-12-14.pdf",
       "type": "document",
       "title": "Communiqué du Bureau exécutif — 14 décembre 2026",
