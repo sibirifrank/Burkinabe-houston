@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T04:54:43.187Z",
+  "updated": "2026-12-20T05:04:49.510Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "SeQXCpZhbjc",
-          "title": "Il a laissé l'IA gérer sa vie pendant 6 mois",
-          "channel": "Underscore_",
-          "published": "2026-09-29T13:43:18+00:00"
+          "id": "1HoU17dIEos",
+          "title": "J'ai infiltré les escrocs qui vous harcèlent au téléphone, et ils fabriquent des faux",
+          "channel": "Micode",
+          "published": "2026-05-19T13:00:06+00:00"
         },
         {
-          "id": "ch8J7uVEddc",
-          "title": "Un chasseur de bot raconte comment il traque des ados millionnaires (le vrai magot est ailleurs)",
-          "channel": "Underscore_",
-          "published": "2026-09-21T12:31:36+00:00"
+          "id": "q7y1JqERuQc",
+          "title": "Data Lake : comprendre l'essentiel en 3 minutes",
+          "channel": "Cookie connecté",
+          "published": "2026-05-18T15:30:59+00:00"
         },
         {
-          "id": "EAIr6CO2Q6k",
-          "title": "Il marchande avec les pires criminels (et ils sont très polis)",
-          "channel": "Underscore_",
-          "published": "2026-09-14T14:31:10+00:00"
+          "id": "HiCwEeGNDD0",
+          "title": "Cryptographie : comprendre l'essentiel en 9 minutes",
+          "channel": "Cookie connecté",
+          "published": "2026-04-26T13:00:33+00:00"
         }
       ]
     },
@@ -60,22 +60,23 @@
       "icon": "🤔",
       "picks": [
         {
-          "id": "I8MluAD8QfM",
-          "title": "Je n'arrête pas YouTube",
-          "channel": "Monsieur Phi",
-          "published": "2026-04-03T15:12:05+00:00"
+          "id": "eDpBeo5D7mA",
+          "title": "HUBRIS - Le fantasme de toute-puissance",
+          "channel": "Le Précepteur",
+          "published": "2026-12-18T16:00:34+00:00",
+          "isNew": true
         },
         {
-          "id": "_P7v2OJgYnU",
-          "title": "Duel épique de philosophie médiévale",
+          "id": "fFyveQxiyEE",
+          "title": "Le plus sulfureux des philosophes | Epicure",
           "channel": "Monsieur Phi",
-          "published": "2026-03-27T15:50:05+00:00"
+          "published": "2025-09-28T16:02:00+00:00"
         },
         {
-          "id": "u7SCxlg26Pc",
-          "title": "Le plus gros projet de ma chaîne !",
+          "id": "e5kDHL-nnh4",
+          "title": "Luc Julia au Sénat : autopsie d'un grand N'IMPORTE QUOI",
           "channel": "Monsieur Phi",
-          "published": "2026-03-20T15:29:12+00:00"
+          "published": "2025-08-11T13:59:51+00:00"
         }
       ]
     },
@@ -85,6 +86,13 @@
       "en": "African historical figures",
       "icon": "📜",
       "picks": [
+        {
+          "id": "qY6FtuSXpEo",
+          "title": "Le libérateur des africains en Colombie | LES IMMORTELS par Princesse ASET",
+          "channel": "Alain Foka Officiel",
+          "published": "2026-12-13T17:00:14+00:00",
+          "isNew": true
+        },
         {
           "id": "485hZsESo-c",
           "title": "Nelson Mandela, une vie d'injustices - Les Odyssées",
@@ -96,12 +104,6 @@
           "title": "NZINGA, la reine qui a terrorisé le Portugal | Les Immortels",
           "channel": "Alain Foka Officiel",
           "published": ""
-        },
-        {
-          "id": "5Yj618-O2Sw",
-          "title": "LUMUMBA : LA MÉMOIRE D'UN PÈRE",
-          "channel": "AJ+ français",
-          "published": ""
         }
       ]
     },
@@ -112,6 +114,12 @@
       "icon": "🗺️",
       "picks": [
         {
+          "id": "-_sIOI1YtyM",
+          "title": "15 faits géographiques incroyables sur les Etats-Unis !",
+          "channel": "César - Culture G",
+          "published": ""
+        },
+        {
           "id": "BVBHlg8xDUA",
           "title": "Les États-Unis d'Amérique - Résumé sur cartes",
           "channel": "Histoire Géo",
@@ -121,12 +129,6 @@
           "id": "tcwZS5XcSDA",
           "title": "Comment le Texas est-il devenu un état si puissant ?",
           "channel": "GeoStoryUSA",
-          "published": ""
-        },
-        {
-          "id": "FDlxncAhf6k",
-          "title": "Le Mississippi, de la source à la mer : le fleuve qui a coulé à l'envers",
-          "channel": " Géo Secrètes",
           "published": ""
         }
       ]
@@ -141,6 +143,12 @@
         "published": "2026-12-08T16:00:23+00:00"
       },
       {
+        "id": "DeUJltBK0f4",
+        "title": "Bases de données vectorielles : Pourquoi elles sont indispensables à l'IA moderne?",
+        "channel": "Cookie connecté",
+        "published": "2026-12-06T14:00:04+00:00"
+      },
+      {
         "id": "7Jk8FFFqLW0",
         "title": "Cette limite physique va faire tomber Nvidia",
         "channel": "Underscore_",
@@ -151,6 +159,18 @@
         "title": "Ce que sa machine voit dans une photo (et pas vous)",
         "channel": "Underscore_",
         "published": "2026-11-17T16:36:59+00:00"
+      },
+      {
+        "id": "5WG377R4fSw",
+        "title": "Conteneurisation : comprendre l'essentiel en 4 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-11-15T14:22:31+00:00"
+      },
+      {
+        "id": "x8csw1oU7nk",
+        "title": "Le livre qu'on ne pouvait pas ouvrir",
+        "channel": "Micode",
+        "published": "2026-11-12T19:52:30+00:00"
       },
       {
         "id": "TMRT1mObK8U",
@@ -165,16 +185,34 @@
         "published": "2026-11-02T14:38:22+00:00"
       },
       {
+        "id": "XZDaI0YOaCM",
+        "title": "IA, Machine Learning & LLM expliqués en 8 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-10-18T13:00:02+00:00"
+      },
+      {
         "id": "_FGfw1Co36A",
         "title": "Pourquoi les dernières adresses IP s'arrachent à prix d'or ?",
         "channel": "Underscore_",
         "published": "2026-10-14T15:00:10+00:00"
       },
       {
+        "id": "Q86la2sHlYo",
+        "title": "Elasticsearch : comprendre l'essentiel en 4 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-09-29T16:13:55+00:00"
+      },
+      {
         "id": "SeQXCpZhbjc",
         "title": "Il a laissé l'IA gérer sa vie pendant 6 mois",
         "channel": "Underscore_",
         "published": "2026-09-29T13:43:18+00:00"
+      },
+      {
+        "id": "e7jw5PL3o5A",
+        "title": "Comment les Médecins fraudent la Sécu ?",
+        "channel": "Micode",
+        "published": "2026-09-27T11:00:21+00:00"
       },
       {
         "id": "ch8J7uVEddc",
@@ -189,6 +227,18 @@
         "published": "2026-09-14T14:31:10+00:00"
       },
       {
+        "id": "53q9-X-9D5I",
+        "title": "La certification HDS expliquée en emojis",
+        "channel": "Cookie connecté",
+        "published": "2026-09-13T14:01:51+00:00"
+      },
+      {
+        "id": "gn3vLuxl-Y8",
+        "title": "SSH : comprendre l'essentiel en 3 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-09-10T07:15:44+00:00"
+      },
+      {
         "id": "AiytemqB_F0",
         "title": "On ne paie plus les développeurs pour écrire du code ? (même le code critique)",
         "channel": "Underscore_",
@@ -199,6 +249,12 @@
         "title": "Il a eu accès à Mythos, l'IA trop dangereuse pour le public",
         "channel": "Underscore_",
         "published": "2026-08-31T15:46:54+00:00"
+      },
+      {
+        "id": "65WcnNsAkL4",
+        "title": "Comment Internet a démasqué des assassins d’élite",
+        "channel": "Micode",
+        "published": "2026-07-07T08:00:33+00:00"
       },
       {
         "id": "q90GAJFq9wU",
@@ -219,13 +275,223 @@
         "published": "2026-06-08T15:29:54+00:00"
       },
       {
+        "id": "V9X6IcxHSYk",
+        "title": "Data Lakehouse : comprendre l'essentiel en 5 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-06-01T15:17:42+00:00"
+      },
+      {
         "id": "gtIwKyWDtj8",
         "title": "Cette pénurie de RAM arrange beaucoup trop de monde (et les usines tournent à plein)",
         "channel": "Underscore_",
         "published": "2026-05-26T12:00:06+00:00"
+      },
+      {
+        "id": "1HoU17dIEos",
+        "title": "J'ai infiltré les escrocs qui vous harcèlent au téléphone, et ils fabriquent des faux",
+        "channel": "Micode",
+        "published": "2026-05-19T13:00:06+00:00"
+      },
+      {
+        "id": "q7y1JqERuQc",
+        "title": "Data Lake : comprendre l'essentiel en 3 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-05-18T15:30:59+00:00"
+      },
+      {
+        "id": "HiCwEeGNDD0",
+        "title": "Cryptographie : comprendre l'essentiel en 9 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-04-26T13:00:33+00:00"
+      },
+      {
+        "id": "3z76VXVzcZ8",
+        "title": "Monitoring : comprendre l'essentiel en 5 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-04-19T16:48:45+00:00"
+      },
+      {
+        "id": "oOsl-Cgu34g",
+        "title": "En cherchant nos origines, on est remonté avant la Terre",
+        "channel": "Micode",
+        "published": "2026-04-19T14:30:39+00:00"
+      },
+      {
+        "id": "3B9EvxOkOGY",
+        "title": "Data Warehouse : comprendre l'essentiel en 4 minutes",
+        "channel": "Cookie connecté",
+        "published": "2026-01-22T09:45:25+00:00"
+      },
+      {
+        "id": "4xq6bVbS-Pw",
+        "title": "La Fabrique à Idiots : le vrai danger de l'IA",
+        "channel": "Micode",
+        "published": "2026-01-15T13:00:20+00:00"
+      },
+      {
+        "id": "kISRpDfbS4Y",
+        "title": "LLM, RAG et IA agentique : comprendre l'évolution de l'IA",
+        "channel": "Cookie connecté",
+        "published": "2025-12-22T15:58:23+00:00"
+      },
+      {
+        "id": "mKGFsDbvBsA",
+        "title": "Corruption : de la plus simple à la plus sophistiquée",
+        "channel": "Micode",
+        "published": "2025-12-20T15:57:51+00:00"
+      },
+      {
+        "id": "2wMxldl3Alk",
+        "title": "Le jour où la CIA a trahi la France",
+        "channel": "Micode",
+        "published": "2025-11-26T17:51:32+00:00"
+      },
+      {
+        "id": "c7eD7pOfWCo",
+        "title": "L'essentiel de Google Cloud : 40 services GCP à connaitre absolument!",
+        "channel": "Cookie connecté",
+        "published": "2025-11-11T17:11:29+00:00"
+      },
+      {
+        "id": "JTmUUofSt7I",
+        "title": "Visitons un datacenter ensemble! - Infomaniak",
+        "channel": "Cookie connecté",
+        "published": "2025-09-21T13:57:15+00:00"
+      },
+      {
+        "id": "aKDkPgFv7Lg",
+        "title": "La directive NIS2 expliquée en emojis",
+        "channel": "Cookie connecté",
+        "published": "2025-09-02T20:16:49+00:00"
       }
     ],
     "cuisine": [
+      {
+        "id": "F6pBsPIzpMw",
+        "title": "Croquettes sucrees Beignets africains  recette",
+        "channel": "Le bon mange burkinabé",
+        "published": "2026-11-19T14:33:27+00:00"
+      },
+      {
+        "id": "bcF94UVONpI",
+        "title": "Recette de gesiers.  de poulet aux legumes",
+        "channel": "Le bon mange burkinabé",
+        "published": "2026-10-29T14:30:07+00:00"
+      },
+      {
+        "id": "8ndE2v9Wt0o",
+        "title": "Gnon=gnonkon=gaonré =gonré =boules de feuilles d'haricot et cereale cuites a la vapeur",
+        "channel": "Le bon mange burkinabé",
+        "published": "2026-10-13T12:28:24+00:00"
+      },
+      {
+        "id": "6RfS818-HNg",
+        "title": "La grande sauce🇧🇫 vegetables soup from burkina",
+        "channel": "Le bon mange burkinabé",
+        "published": "2026-09-08T13:35:27+00:00"
+      },
+      {
+        "id": "UsL2UFJBxXc",
+        "title": "Spaghetti façon burkinabe",
+        "channel": "Le bon mange burkinabé",
+        "published": "2026-09-03T13:26:40+00:00"
+      },
+      {
+        "id": "IfEy0gNESwU",
+        "title": "Tripes de  boeuf cette maniere tres bonne",
+        "channel": "Le bon mange burkinabé",
+        "published": "2026-08-25T13:28:02+00:00"
+      },
+      {
+        "id": "VNCSbJw_b3M",
+        "title": "#Génereuses_Boullettes_de_viande😋😋👌🙏",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2024-04-25T02:05:50+00:00"
+      },
+      {
+        "id": "Z1FX3siDX5k",
+        "title": "Plat très réconfortant à l’haricot vert,carottes et petits pois",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-06-07T10:00:19+00:00"
+      },
+      {
+        "id": "O5jMF2fSsso",
+        "title": "Savoureux jus de manioc",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-06-02T09:25:01+00:00"
+      },
+      {
+        "id": "nX3KUFSP7Jg",
+        "title": "Jus de curcuma à l’ananas",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-26T06:00:21+00:00"
+      },
+      {
+        "id": "kX_jH0x1WR8",
+        "title": "Délicieux Jus dé Bissap à l’ananas et gingembre",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-23T01:00:13+00:00"
+      },
+      {
+        "id": "qTJZrfP1sXE",
+        "title": "Smoothie à la fraise très facile à réaliser @CuisineBurkinabèetDAilleurs",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-18T09:00:25+00:00"
+      },
+      {
+        "id": "qJF51pbH8i0",
+        "title": "Poisson grillé au four au goût extra de @CuisineBurkinabèetDAilleurs",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-16T09:00:32+00:00"
+      },
+      {
+        "id": "q_GHFn0EmF4",
+        "title": "Une belle marinade maison",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-14T09:00:33+00:00"
+      },
+      {
+        "id": "4yajgpUvBxU",
+        "title": "Un bon, juteux et croustillant poulet à la @CuisineBurkinabèetDAilleurs",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-12T09:00:02+00:00"
+      },
+      {
+        "id": "kiJli4ehKfo",
+        "title": "Pommes de terre juteuses aux carottes et petit pois",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-09T06:00:08+00:00"
+      },
+      {
+        "id": "RmmhtXoTjXo",
+        "title": "Pommes de terre très juteuses aux carottes et petit pois",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-09T06:00:05+00:00"
+      },
+      {
+        "id": "cmPtAdwoqS8",
+        "title": "Délicieux jus de curcuma au gingembre,dattes,orange et citron",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-05-04T22:03:32+00:00"
+      },
+      {
+        "id": "cA4CXgdsR7o",
+        "title": "Belle recette de vermicelles à la sauce yassa et pilons de poulet",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-04-21T06:00:14+00:00"
+      },
+      {
+        "id": "8-0-VRoCPqg",
+        "title": "Jus d’orchata aux dattes,noix de coco et gingembre frais",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-04-18T06:00:01+00:00"
+      },
+      {
+        "id": "JCtqtMDL6LA",
+        "title": "Riz gras au poisson au soumbala",
+        "channel": "Cuisine Burkinabè et D'Ailleurs",
+        "published": "2022-04-14T06:00:07+00:00"
+      },
       {
         "id": "azq8dHFStHw",
         "title": "riz gras recette simple.",
@@ -246,6 +512,24 @@
       }
     ],
     "philosophie": [
+      {
+        "id": "eDpBeo5D7mA",
+        "title": "HUBRIS - Le fantasme de toute-puissance",
+        "channel": "Le Précepteur",
+        "published": "2026-12-18T16:00:34+00:00"
+      },
+      {
+        "id": "XoZtVg9j6nA",
+        "title": "MICHEL CLOUSCARD - Comment le capitalisme nous manipule",
+        "channel": "Le Précepteur",
+        "published": "2026-12-16T16:00:36+00:00"
+      },
+      {
+        "id": "6O6fpILrYNw",
+        "title": "LE SECTARISME, MALADIE INFANTILE DU MILITANTISME",
+        "channel": "Le Précepteur",
+        "published": "2026-12-04T16:00:16+00:00"
+      },
       {
         "id": "PUxgpy81Cnc",
         "title": "Généalogie des grands modèles de langage",
@@ -339,6 +623,12 @@
     ],
     "histoire": [
       {
+        "id": "qY6FtuSXpEo",
+        "title": "Le libérateur des africains en Colombie | LES IMMORTELS par Princesse ASET",
+        "channel": "Alain Foka Officiel",
+        "published": "2026-12-13T17:00:14+00:00"
+      },
+      {
         "id": "IYk6sCMqlvQ",
         "title": "L'histoire extraordinaire de Thomas Sankara (épisode 1/2)",
         "channel": "Brut",
@@ -406,6 +696,18 @@
       }
     ],
     "usa": [
+      {
+        "id": "ai7VnznVjk8",
+        "title": "Pourquoi le littoral de l’Alaska est-il si peu habité ?",
+        "channel": "Mappack FR",
+        "published": "2026-10-30T18:36:11+00:00"
+      },
+      {
+        "id": "JqdI91rWCFA",
+        "title": "Pourquoi ce désert est le plus grand atout des États-Unis",
+        "channel": "Mappack FR",
+        "published": "2026-08-13T16:00:31+00:00"
+      },
       {
         "id": "-_sIOI1YtyM",
         "title": "15 faits géographiques incroyables sur les Etats-Unis !",
