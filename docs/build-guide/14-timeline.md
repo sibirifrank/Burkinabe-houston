@@ -37,5 +37,6 @@
 | Dec 20 | Dec 27 gala match filled in from the flyer: Anciens joueurs vs Nouvelle génération, 1–7 PM, Burnett Bayland Park (6000 Chimney Rock Rd); « Itinéraire » (map) and « Ajouter au calendrier » (`events/*.ics`) buttons; event data for Google |
 | Dec 20 | « Ce que nous faisons ensemble » (6 activity cards) replaced by one box « Faites connaître votre entreprise » for members' businesses, with a « Présenter mon entreprise » email button; menu item « Activités » renamed « Entreprises » |
 | Dec 20 | Business box: arrows (→) instead of check marks in the list |
+| Dec 20 | The $100 membership is now « Famille / Entreprise » (« Family / Business »): membership form, payment page and welcome email (value `family` unchanged) |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.

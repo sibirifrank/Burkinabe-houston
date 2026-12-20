@@ -93,7 +93,7 @@
         <select id="payTier">
           <option value="student" data-i18n="t1.t">Étudiant</option>
           <option value="individual" data-i18n="t2.t">Individuel</option>
-          <option value="family" data-i18n="t3.t">Famille</option>
+          <option value="family" data-i18n="t3.t">Famille / Entreprise</option>
         </select>
       </label>
       <label><span data-i18n="pw.name">Nom du membre</span><input id="payName" autocomplete="name" placeholder="Prénom Nom"></label>
@@ -157,7 +157,7 @@ window.I18N_EN = {
   "ph.eyebrow":"💳 Annual dues","ph.title":"Pay my membership dues",
   "ph.p":"Choose your membership type and how to pay: debit/credit card, Cash App or Zelle.",
   "pw.tier":"Membership","pw.name":"Member's name","pw.amount":"Amount","pw.memo":"Note to add with your payment:","pw.copy":"Copy",
-  "t1.t":"Student","t2.t":"Individual","t3.t":"Family",
+  "t1.t":"Student","t2.t":"Individual","t3.t":"Family / Business",
   "mc.t":"Debit / credit card","mc.p":"Visa, Mastercard, American Express, Apple Pay or Google Pay, on Stripe's secure payment page. A receipt is emailed to you.","mc.b":"Pay by card",
   "ma.p":"Opens Cash App with the amount filled in. Add the note above before sending.","ma.to":"Send to","ma.b":"Pay with Cash App",
   "mz.1":"Open your bank's app and choose “Zelle”.","mz.2":"Send to:","mz.n":"Name shown:","mz.3":"Amount:","mz.4":"In the memo, paste the note above.",
@@ -172,8 +172,8 @@ window.I18N_EN = {
 // Payment options come from data/payments.json; an option with no setting is hidden.
 const $ = (id) => document.getElementById(id);
 const isEn = () => document.documentElement.lang === 'en';
-const TIER_FR = { student: 'Étudiant', individual: 'Individuel', family: 'Famille' };
-const TIER_EN = { student: 'Student', individual: 'Individual', family: 'Family' };
+const TIER_FR = { student: 'Étudiant', individual: 'Individuel', family: 'Famille / Entreprise' };
+const TIER_EN = { student: 'Student', individual: 'Individual', family: 'Family / Business' };
 const params = new URLSearchParams(location.search);
 let cfg = null;
 let stored = {};

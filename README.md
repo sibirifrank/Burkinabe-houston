@@ -122,7 +122,7 @@ The website never sees card or bank details.
 
 **Stripe Payment Links:** stripe.com → create an account for the association
 (nonprofits can ask Stripe for reduced fees) → **Product catalog → Add product**
-"Cotisation ABH – Famille", one-time price $100 → **Create payment link**. Repeat for
+"Cotisation ABH – Famille / Entreprise", one-time price $100 → **Create payment link**. Repeat for
 Individuel and Étudiant. Copy each `https://buy.stripe.com/...` link into the file.
 
 **Cash App:** use a Cash App for Business account for the association

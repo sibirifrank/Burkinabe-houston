@@ -17,7 +17,7 @@
 //   MAIL_REPLY_TO   (Text, optional) the board's mailbox, where members' replies should go
 
 const COLUMNS = ['date', 'prenom', 'nom', 'courriel', 'telephone', 'formule', 'ville', 'message', 'nouvelles', 'langue', 'statut'];
-const TIERS = { student: 'Étudiant', individual: 'Individuel', family: 'Famille' };
+const TIERS = { student: 'Étudiant', individual: 'Individuel', family: 'Famille / Entreprise' };
 const LIMITS = { first: 80, last: 80, email: 120, phone: 40, city: 120, msg: 1000 };
 
 // ---------- Protection layer: rate limits and security headers on every response ----------
@@ -279,8 +279,8 @@ async function appendRow(env, row) {
 
 // ---------- Welcome email (sent through resend.com) ----------
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const TIERS_EN = { 'Étudiant': 'Student', 'Individuel': 'Individual', 'Famille': 'Family' };
-const TIER_KEY = { 'Étudiant': 'student', 'Individuel': 'individual', 'Famille': 'family' };
+const TIERS_EN = { 'Étudiant': 'Student', 'Individuel': 'Individual', 'Famille': 'Family', 'Famille / Entreprise': 'Family / Business' };
+const TIER_KEY = { 'Étudiant': 'student', 'Individuel': 'individual', 'Famille': 'family', 'Famille / Entreprise': 'family' };
 
 function welcomeMessage(row) {
   const en = row.langue === 'en';

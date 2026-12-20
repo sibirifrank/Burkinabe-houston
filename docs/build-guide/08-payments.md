@@ -8,7 +8,7 @@ page says online payment opens soon.
 
 | Option | Field to fill | How to get it |
 |---|---|---|
-| Card (also Apple Pay / Google Pay) | `card.student`, `card.individual`, `card.family` | stripe.com → association account → Product catalog → Add product "Cotisation ABH – Famille", one-time $100 → **Create payment link** → copy `https://buy.stripe.com/…`. Repeat for Individuel ($60) and Étudiant ($25). |
+| Card (also Apple Pay / Google Pay) | `card.student`, `card.individual`, `card.family` | stripe.com → association account → Product catalog → Add product "Cotisation ABH – Famille / Entreprise", one-time $100 → **Create payment link** → copy `https://buy.stripe.com/…`. Repeat for Individuel ($60) and Étudiant ($25). |
 | Cash App | `cashapp.cashtag` (e.g. `$ABHouston`) | Cash App for Business account for the association |
 | Zelle | `zelle.recipient` (email or US phone) and `zelle.name` | The association's bank Zelle enrollment |
 
