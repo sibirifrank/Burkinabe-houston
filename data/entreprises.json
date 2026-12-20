@@ -1,0 +1,15 @@
+{
+  "note": "Entreprises des membres de l'ABH, affichées sous « Faites connaître votre entreprise » sur l'accueil. Une entrée par entreprise : name (obligatoire), category, activity (fr), activity_en, city, phone, website, facebook, logo (fichier dans images/entreprises/, facultatif). Ajoutez seulement des entreprises qui ont donné leur accord.",
+  "categories": {
+    "restauration": ["Restauration", "Food"],
+    "beaute": ["Beauté & coiffure", "Beauty & hair"],
+    "transport": ["Transport", "Transportation"],
+    "argent": ["Transfert d'argent", "Money transfer"],
+    "immobilier": ["Immobilier", "Real estate"],
+    "services": ["Services", "Services"],
+    "commerce": ["Commerce", "Retail"],
+    "sante": ["Santé", "Health"],
+    "autre": ["Autre", "Other"]
+  },
+  "businesses": []
+}

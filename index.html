@@ -239,6 +239,18 @@
         </div>
       </div>
     </div>
+    <div class="biz-dir reveal" id="entreprises">
+      <div class="biz-dir-head">
+        <h3 data-i18n="bd.title">Nos entreprises</h3>
+        <span class="biz-dir-count" id="bizCount"></span>
+      </div>
+      <div class="chips biz-chips" id="bizChips" hidden></div>
+      <div class="biz-grid" id="bizGrid"></div>
+      <div class="biz-empty" id="bizEmpty" hidden>
+        <p data-i18n="bd.empty">Aucune entreprise présentée pour le moment. Soyez la première !</p>
+        <a class="btn btn-dark" href="#programs" data-i18n="bd.emptycta">Présenter mon entreprise</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -478,7 +490,7 @@ window.I18N_EN = {
   "v1.t":"Solidarity","v1.p":"Support in every circumstance","v2.t":"Integration","v2.p":"Welcoming newcomers","v3.t":"Culture","v3.p":"Passing on our traditions","v4.t":"Education","v4.p":"Supporting students",
   "about.fdf":"The handwoven cloth of Faso, a symbol of pride and craftsmanship, inspires our association's identity.",
   "biz.kicker":"Burkinabè businesses in Houston","biz.title":"Promote your business","biz.p":"Restaurant, hair salon, transportation, money transfer, real estate, services, retail… ABH helps our community's entrepreneurs get known and find new customers.",
-  "biz.l1":"Your business featured on our website","biz.l2":"Shared on the association's Facebook page","biz.l3":"Visibility at our events and gatherings","biz.l4":"A network to help each other and do business together","biz.cta":"Present my business","biz.join":"Become a member",
+  "biz.l1":"Your business featured on our website","biz.l2":"Shared on the association's Facebook page","biz.l3":"Visibility at our events and gatherings","biz.l4":"A network to help each other and do business together","biz.cta":"Present my business","biz.join":"Become a member","bd.title":"Our businesses","bd.empty":"No business featured yet. Be the first!","bd.emptycta":"Present my business",
   "ev.kicker":"Calendar","ev.title":"Upcoming events","ev.p":"The whole community and friends of Burkina are welcome.",
   "m.dec":"Dec","m.jan":"Jan","m.month":"a month","m.feb":"Feb","m.apr":"Apr",
   "e1.t":"Grand gala match: Former players vs New generation","e1.m":"Sunday, December 27, 2026 · 1 PM – 7 PM · With the Étalons de Houston · Soccer, grill and Christmas gifts for the children","ev.map":"Directions","ev.cal":"Add to calendar",
@@ -738,6 +750,59 @@ joinForm.addEventListener('submit', async e => {
       data[k] = (arr || []).filter(v => v && SHORT_ID.test(v.id) && typeof v.title === 'string' && typeof v.channel === 'string');
     render();
   }).catch(() => document.querySelectorAll('.shorts').forEach(b => b.hidden = true));
+  document.addEventListener('langchange', render);
+})();
+</script>
+<script>
+/* « Nos entreprises »: list from data/entreprises.json (see the note in that file). */
+(function(){
+  const grid = document.getElementById('bizGrid'); if (!grid) return;
+  const chips = document.getElementById('bizChips'), empty = document.getElementById('bizEmpty'), count = document.getElementById('bizCount');
+  const en = () => document.documentElement.lang === 'en';
+  const mk = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const safeUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+  const link = (txt, href, ext) => { const a = mk('a', '', txt); a.href = href; if (ext){ a.target = '_blank'; a.rel = 'noopener'; } return a; };
+  let data = { categories: {}, businesses: [] }, pick = '';
+  const mail = document.querySelector('.biz .btn-dark'); if (mail) empty.querySelector('a').href = mail.href;
+
+  function render(){
+    const cats = data.categories || {}, list = data.businesses;
+    const label = (k) => (cats[k] || [k, k])[en() ? 1 : 0] || k;
+    const used = [...new Set(list.map(b => b.category).filter(Boolean))];
+    chips.hidden = used.length < 2;
+    chips.replaceChildren(...['', ...used].map(k => {
+      const b = mk('button', '', k ? label(k) : (en() ? 'All' : 'Toutes')); b.type = 'button';
+      b.setAttribute('aria-pressed', String(k === pick)); b.onclick = () => { pick = k; render(); }; return b;
+    }));
+    const shown = list.filter(b => !pick || b.category === pick);
+    count.textContent = list.length ? String(list.length) : '';
+    empty.hidden = list.length > 0;
+    grid.replaceChildren(...shown.map(b => {
+      const card = mk('article', 'biz-card'), top = mk('div', 'biz-card-top');
+      const logo = typeof b.logo === 'string' && /^images\/entreprises\/[\w.-]+\.(png|jpe?g|webp|svg)$/i.test(b.logo) ? b.logo : '';
+      if (logo){ const im = mk('img'); im.src = logo; im.alt = ''; im.loading = 'lazy'; top.append(im); }
+      else top.append(mk('span', 'biz-initial', b.name.trim().charAt(0).toUpperCase()));
+      const tt = mk('div'); tt.append(mk('h4', '', b.name));
+      if (b.category) tt.append(mk('span', 'biz-cat', label(b.category)));
+      top.append(tt); card.append(top);
+      const act = en() ? (b.activity_en || b.activity) : b.activity;
+      if (act) card.append(mk('p', 'biz-act', act));
+      if (b.city) card.append(mk('p', 'biz-city', '📍 ' + b.city));
+      const links = mk('div', 'biz-links');
+      const tel = String(b.phone || '').replace(/[^\d+]/g, '');
+      if (tel.length >= 7) links.append(link('📞 ' + b.phone, 'tel:' + tel));
+      const web = safeUrl(b.website); if (web) links.append(link(en() ? 'Website ↗' : 'Site web ↗', web, true));
+      const fb = safeUrl(b.facebook); if (fb && /^https:\/\/(www\.|m\.)?facebook\.com\//.test(fb)) links.append(link('Facebook ↗', fb, true));
+      if (links.children.length) card.append(links);
+      return card;
+    }));
+  }
+  fetch('data/entreprises.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    data.categories = d.categories || {};
+    data.businesses = (d.businesses || []).filter(b => b && typeof b.name === 'string' && b.name.trim())
+      .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    render();
+  }).catch(() => { empty.hidden = false; });
   document.addEventListener('langchange', render);
 })();
 </script>

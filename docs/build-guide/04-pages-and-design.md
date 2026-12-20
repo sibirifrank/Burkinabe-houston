@@ -56,6 +56,25 @@ with a link). Visitors who come on Jan 1 see the window once per visit. Browsers
 visitor taps ▶ in the player. Preview it any day: https://burkinabehouston.org/?nouvelan
 For another year, change `MIDNIGHT` and `UNTIL`, raise `VERSION` in `sw.js`, and push.
 
+### « Nos entreprises » (members' businesses)
+Under the box « Faites connaître votre entreprise », the list comes from `data/entreprises.json`.
+When a member sends their details (the button opens an email to contact@ with a short form), add one entry in
+`businesses`, only with their agreement:
+
+```json
+{ "name": "Nom de l'entreprise", "category": "restauration",
+  "activity": "Ce qu'elle fait, en français", "activity_en": "What it does, in English",
+  "city": "Houston (Alief)", "phone": "(713) 555-0100",
+  "website": "https://...", "facebook": "https://www.facebook.com/...",
+  "logo": "images/entreprises/nom.png" }
+```
+
+Only `name` is required. Categories: restauration, beaute, transport, argent, immobilier, services, commerce,
+sante, autre (their FR/EN names are in `categories`). Logos go in `images/entreprises/` (square image, about
+200×200). Links must start with `https://`. The list is sorted by name; category buttons appear from two
+categories on. While the list is empty, visitors see « Soyez la première ! » with the email button.
+To remove a business, delete its entry.
+
 ## Blog & Vlog page (`blog.html`)
 Tabs: Tout · **Journal RTB** · Vlogs · Articles · **Musique** · Actualités.
 Direct links: `blog.html#journal`, `#musique`, `#actualites`.

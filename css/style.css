@@ -740,3 +740,26 @@ body.ny-open{overflow:hidden}
 .biz-list li::before{content:"→";position:absolute;left:0;top:0;color:var(--red);font-weight:700}
 .biz-ctas{display:flex;flex-wrap:wrap;gap:.6rem}
 @media (max-width:700px){.biz{flex-direction:column;padding:1.5rem;gap:1rem}.biz-list{grid-template-columns:1fr}.biz-ctas .btn{flex:1 1 100%;text-align:center}}
+/* « Nos entreprises » list under the business box */
+.biz-dir{margin-top:1.8rem}
+.biz-dir-head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.9rem}
+.biz-dir-head h3{font-size:1.4rem;margin:0}
+.biz-dir-count{background:var(--ink);color:#fff;border-radius:999px;font-size:.8rem;font-weight:600;padding:.1rem .6rem}
+.biz-dir-count:empty{display:none}
+.biz-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.biz-chips button{border:1px solid rgba(0,0,0,.15);background:var(--white);border-radius:999px;padding:.35rem .9rem;font:inherit;font-size:.88rem;cursor:pointer}
+.biz-chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.biz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.biz-card{background:var(--white);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.45rem}
+.biz-card-top{display:flex;gap:.8rem;align-items:center}
+.biz-card-top img,.biz-initial{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover}
+.biz-initial{display:grid;place-items:center;background:#fff4c2;font:700 1.3rem Fraunces,serif;color:var(--ink)}
+.biz-card h4{margin:0;font-size:1.05rem}
+.biz-cat{font-size:.78rem;color:var(--red);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.biz-act,.biz-city{margin:0;color:var(--muted);font-size:.92rem}
+.biz-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.4rem}
+.biz-links a{font-size:.85rem;font-weight:600;color:var(--green);text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:.22rem .7rem}
+.biz-links a:hover{background:var(--green);color:#fff}
+.biz-empty{background:var(--white);border:2px dashed rgba(0,0,0,.15);border-radius:var(--radius);padding:1.4rem;text-align:center}
+.biz-empty p{margin:0 0 .8rem;color:var(--muted)}
+.biz-chips[hidden]{display:none}
