@@ -737,6 +737,6 @@ body.ny-open{overflow:hidden}
 .biz p{color:var(--muted);margin:0 0 1rem;max-width:62ch}
 .biz-list{list-style:none;padding:0;margin:0 0 1.3rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.4rem}
 .biz-list li{position:relative;padding-left:1.6rem}
-.biz-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+.biz-list li::before{content:"→";position:absolute;left:0;top:0;color:var(--red);font-weight:700}
 .biz-ctas{display:flex;flex-wrap:wrap;gap:.6rem}
 @media (max-width:700px){.biz{flex-direction:column;padding:1.5rem;gap:1rem}.biz-list{grid-template-columns:1fr}.biz-ctas .btn{flex:1 1 100%;text-align:center}}
