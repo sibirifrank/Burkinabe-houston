@@ -1,6 +1,6 @@
 # Step 11: Android app for Google Play
 
-The app (package `org.burkinabehouston.app`) opens burkinabehouston.org full screen with the flag icon
+The app (package `org.burkinabehouston.app`) opens burkinabehouston.org full screen with the ABH logo icon
 and a splash screen (a "Trusted Web Activity"). Website changes appear in the app at once; a new app
 version is only needed to change its icon, name or colors.
 

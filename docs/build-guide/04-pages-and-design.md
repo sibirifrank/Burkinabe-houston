@@ -3,8 +3,11 @@
 ## Design
 - Colors of the Burkina Faso flag: red `#d32f2f`, green `#009a44`, gold star `#fcd116`, on a warm
   cream background. Fonts: Fraunces (titles) and Inter (text), from Google Fonts (free license).
-- The logo, flag, Faso Dan Fani pattern and icons were drawn for the site in code (SVG), so there
-  are no copyright problems.
+- **Logo:** the association's own ABH emblem (globe, « A.B.H » banner, U.S. and Texas flags), taken from the
+  picture the bureau posts on Facebook. Files: `images/logo-abh.png` (512 px), `images/logo-abh-128.png`
+  (top-left of every page), the favicons and app icons in `icons/`, and the sharing picture `images/og-abh.png`.
+  To replace it with a sharper original, send the file and regenerate these same files.
+- The flag, star and Faso Dan Fani pattern are drawn in code (SVG), so there are no copyright problems.
 - The motto **« La Patrie ou la Mort, nous vaincrons »** appears on the homepage.
 - Header: logo, menu (À propos, Activités, Événements, Blog & Vlog, Contact ▾ with Organigramme),
   **Adhérer** button and **FR / EN** switch. On phones the menu folds into ☰.

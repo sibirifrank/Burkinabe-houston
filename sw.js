@@ -3,11 +3,11 @@
 // - Styles, scripts and icons: served from the cache, refreshed in the background.
 // - data/*.json (news, posts, team): fetched fresh when online, cached copy when offline.
 // Bump VERSION whenever you want every phone to drop its old cache.
-const VERSION = 'abh-v42';
+const VERSION = 'abh-v43';
 const SHELL = [
   './', 'index.html', 'blog.html', 'organigramme.html', 'payer.html', 'confidentialite.html',
   'css/style.css', 'js/site.js', 'js/news.js',
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg',
+  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg', 'images/logo-abh-128.png',
   'data/news.json', 'data/posts.json', 'data/team.json', 'data/music.json', 'data/payments.json', 'data/facebook.json', 'data/presidence.json', 'data/rtb.json', 'data/shorts.json', 'data/entreprises.json', 'data/vlogs.json', 'data/archives.json',
 ];
 
