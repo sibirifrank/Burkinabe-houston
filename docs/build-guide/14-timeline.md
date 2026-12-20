@@ -34,5 +34,6 @@
 | Dec 18 | Falling snow on every page for one day (Dec 18, Houston time), with a ❄ button to turn it off; it stops by itself at midnight |
 | Dec 18 | New Year: 10-second countdown before midnight Dec 31 (Houston time), then a « Bonne année 2027 ! » window that plays the national anthem (Ditanyè, official DiscAfri recording, YouTube player); shown once to visitors on Jan 1. Preview: `?nouvelan` |
 | Dec 18 | Homepage « membres & familles » now counts the real sign-ups (distinct emails in `members.csv`, given as a number only by the relay's `?count`) and links to the membership form |
+| Dec 20 | Dec 27 gala match filled in from the flyer: Anciens joueurs vs Nouvelle génération, 1–7 PM, Burnett Bayland Park (6000 Chimney Rock Rd); « Itinéraire » (map) and « Ajouter au calendrier » (`events/*.ics`) buttons; event data for Google |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.

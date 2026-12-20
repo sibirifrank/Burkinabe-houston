@@ -38,6 +38,9 @@ The **Événements à venir** list in `index.html` holds the real events (FR tex
 `I18N_EN` under `e1.*`, `e2.*`, `e3.*`). Below it, a card links to the latest communiqué of the board.
 To publish a new communiqué: put the PDF in `communiques/` (name `ABH-communique-YYYY-MM-DD.pdf`),
 then change the card's link, date (`cq.kicker`), title (`cq.t`) and summary (`cq.p`) in French and English.
+An event can have an « Itinéraire » button (Google Maps link) and an « Ajouter au calendrier » button pointing to a
+`.ics` file in `events/` (copy `events/ABH-match-de-gala-2026-12-27.ics` and change the date, times, title and place).
+The `SportsEvent` block in the `<head>` of `index.html` describes the event for Google; update or remove it after the event.
 
 ### Falling snow (seasonal)
 At the end of `js/site.js`, a small block shows falling snow on every page between `SNOW_FROM` and `SNOW_TO`

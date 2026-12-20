@@ -725,3 +725,7 @@ body.ny-open{overflow:hidden}
 .stat-link:hover,.stat-link:focus-visible{background:rgba(255,255,255,.06)}
 .stat-link span::after{content:" →";opacity:0;transition:opacity .2s}
 .stat-link:hover span::after,.stat-link:focus-visible span::after{opacity:1}
+.ev-place{margin-top:.15rem}
+.ev-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.55rem}
+.ev-links a{font-size:.85rem;font-weight:600;color:var(--green);text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:.25rem .75rem}
+.ev-links a:hover{background:var(--green);color:#fff}
