@@ -31,6 +31,7 @@ With it, someone new can understand, maintain or rebuild the whole site.
 | 14 | Timeline of the project | [14-timeline.md](14-timeline.md) |
 | 15 | Daily website check | [15-daily-check.md](15-daily-check.md) |
 | 16 | The association's email address (Zoho Mail) | [16-email-address.md](16-email-address.md) |
+| 17 | Archives (documents and photos) | [17-archives.md](17-archives.md) |
 
 ## How it all fits together
 

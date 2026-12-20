@@ -1,0 +1,13 @@
+{
+  "_help": "Built by scripts/build-archives.mjs from communiques/ and archives/. You may correct title, title_en and date; other fields are filled automatically.",
+  "items": [
+    {
+      "file": "communiques/ABH-communique-2026-12-14.pdf",
+      "type": "document",
+      "title": "Communiqué du Bureau exécutif — 14 décembre 2026",
+      "date": "2026-12-14",
+      "size": 1909777,
+      "title_en": "Statement from the executive board — December 14, 2026"
+    }
+  ]
+}

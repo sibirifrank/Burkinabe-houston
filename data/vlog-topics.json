@@ -1,0 +1,137 @@
+{
+  "_help": "Topics of the daily videos (Blog & Vlog → Vlogs). Each day scripts/fetch-vlogs.mjs reads the public feeds of these YouTube channels, keeps videos that can be played on other sites (no Shorts), and picks new videos for each topic. 'seeds' are extra chosen videos (YouTube IDs). 'include' / 'exclude' filter titles (regular expressions, optional). To add a channel: its id starts with UC (YouTube → channel → Share → Copy channel ID).",
+  "per_topic": 3,
+  "topics": [
+    {
+      "key": "informatique",
+      "fr": "Informatique",
+      "en": "Technology",
+      "icon": "💻",
+      "channels": [
+        {
+          "name": "Underscore_",
+          "id": "UCWedHS9qKebauVIK2J7383g"
+        },
+        {
+          "name": "Micode",
+          "id": "UCYnvxJ-PKiGXo_tYXpWAC-w"
+        },
+        {
+          "name": "Cookie connecté",
+          "id": "UC5cs06DgLFeyLIF_II7lWCQ"
+        }
+      ],
+      "seeds": []
+    },
+    {
+      "key": "cuisine",
+      "fr": "Cuisine",
+      "en": "Cooking",
+      "icon": "🍲",
+      "channels": [
+        {
+          "name": "Le bon mange burkinabé",
+          "id": "UCGobcEPbhCAJhBCMQhwRp_Q"
+        },
+        {
+          "name": "Cuisine Burkinabè et D'Ailleurs",
+          "id": "UCAzaSU1jhLSnq3TBbC4WWTw"
+        }
+      ],
+      "seeds": [
+        "azq8dHFStHw",
+        "GSowHOnPF_U",
+        "5nbHxRW-wyo"
+      ]
+    },
+    {
+      "key": "philosophie",
+      "fr": "Philosophie",
+      "en": "Philosophy",
+      "icon": "🤔",
+      "channels": [
+        {
+          "name": "Le Précepteur",
+          "id": "UCvRgiAmogg7a_BgQ_Ftm6fA"
+        },
+        {
+          "name": "Monsieur Phi",
+          "id": "UCqA8H22FwgBVcF3GJpp0MQw"
+        }
+      ],
+      "seeds": []
+    },
+    {
+      "key": "histoire",
+      "fr": "Figures historiques africaines",
+      "en": "African historical figures",
+      "icon": "📜",
+      "channels": [
+        {
+          "name": "Alain Foka Officiel (Les Immortels, Archives d'Afrique)",
+          "id": "UCXrQcA_W0gh3scPu1aB-AVQ"
+        },
+        {
+          "name": "Quelle Histoire (TV5MONDE)",
+          "id": "UCoejzfiaEjCusdpdX9W8jBQ"
+        },
+        {
+          "name": "Histoire Géo",
+          "id": "UCYP6V7c4M026AXMr4ng6aQA"
+        },
+        {
+          "name": "César - Culture G",
+          "id": "UCCxs4A2RvS0l-HpnG8xxAsw"
+        }
+      ],
+      "seeds": [
+        "IYk6sCMqlvQ",
+        "O606sMnAPuQ",
+        "kqctc2gV6Hk",
+        "sfNAYw4dcH0",
+        "xNRkaw9LFVc",
+        "dvjwyb8t7wY",
+        "-DnOxmCgeUU",
+        "F25a9UOo4MQ",
+        "485hZsESo-c",
+        "3t8YLcg7Wps",
+        "5Yj618-O2Sw"
+      ],
+      "include": "Immortels|Archives d'Afrique|Sankara|Mansa|Moussa|Soundiata|Sundiata|Yennenga|Ouedraogo|Naaba|Mossi|Mogho|Songha[iï]|Askia|Sonni Ali|Lumumba|Mandela|Nkrumah|Sékou Touré|Samory|Samori|Béhanzin|Behanzin|Nzinga|Kimpa Vita|Abla Pokou|Chaka|Shaka|Menelik|Ménélik|S[ée]lassi[ée]|Taharqa|Kandake|Amanirenas|Hannibal|Cheikh Anta Diop|Um Nyob[eè]|Kenyatta|Lat Dior|El Hadj Omar|Yaa Asantewaa|Toussaint Louverture|Tombouctou|Kongo|Dahomey|Zimbabwe|Ashanti|Kush|Nubie|Afrique|africain|africaine|Africa|African",
+      "exclude": "Trump|Biden|\\bguerre en\\b|Macron|réaction|live|direct|débat"
+    },
+    {
+      "key": "usa",
+      "fr": "Géographie des États-Unis",
+      "en": "U.S. geography",
+      "icon": "🗺️",
+      "channels": [
+        {
+          "name": "Mappack FR",
+          "id": "UCMUeIcdFdJ1V8PqkxDcG21Q"
+        },
+        {
+          "name": "César - Culture G",
+          "id": "UCCxs4A2RvS0l-HpnG8xxAsw"
+        },
+        {
+          "name": "Histoire Géo",
+          "id": "UCYP6V7c4M026AXMr4ng6aQA"
+        },
+        {
+          "name": "Le Dessous des Cartes - ARTE",
+          "id": "UCHGMBrXUzClgjEzBMei-Jdw"
+        }
+      ],
+      "include": "[ÉE]tats-Unis|\\bUSA\\b|\\bU\\.S\\.|Am[ée]rique du Nord|am[ée]ricain|Texas|Houston|Californie|Floride|New York|Mississippi|Alaska|Hawa[iï]|Rocheuses|Grand Canyon|Yellowstone|Louisiane",
+      "exclude": "Trump|Biden|Harris|[ée]lection|midterm|guerre|militaire|arme",
+      "seeds": [
+        "-_sIOI1YtyM",
+        "BVBHlg8xDUA",
+        "tcwZS5XcSDA",
+        "FDlxncAhf6k",
+        "Bp5Luxfp3T4"
+      ]
+    }
+  ]
+}

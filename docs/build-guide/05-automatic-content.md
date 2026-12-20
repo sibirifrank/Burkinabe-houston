@@ -25,3 +25,18 @@ and official players, so nothing is copied illegally (see "Copyright & credits" 
 - **Run now**: Actions → choose the workflow → **Run workflow**.
 - **Stop**: Actions → choose the workflow → ⋯ → **Disable workflow**.
 - A failed run sends an email to the repository owner; the site keeps the previous data.
+
+## Daily videos by topic (Blog & Vlog → Vlogs)
+`scripts/fetch-vlogs.mjs` runs in the daily job. Topics and channels are in `data/vlog-topics.json`:
+Informatique (Underscore_, Micode, Cookie connecté), Cuisine (Le bon mange burkinabé, Cuisine Burkinabè et
+D'Ailleurs), Philosophie (Le Précepteur, Monsieur Phi), Figures historiques africaines (Alain Foka – Les Immortels,
+Quelle Histoire – TV5MONDE, Histoire Géo, César – Culture G, with a title filter on African figures) and Géographie
+des États-Unis (Mappack FR, César – Culture G, Histoire Géo, Le Dessous des Cartes, with a filter on U.S. places
+that leaves out politics). `seeds` are chosen videos added by hand.
+The script reads each channel's public feed, skips Shorts and videos that can't be played on other sites, and
+remembers everything it found in `data/vlogs.json` (`pool`, up to 80 per topic). Each day it shows 3 videos per
+topic: the newest one if it is less than 10 days old, then a daily rotation through the pool, so the page changes
+every day. Videos play with YouTube's player and show "© channel · Voir sur YouTube".
+To add a channel: copy its id (starts with `UC`) into the topic's `channels`. To add one video: put its 11-character
+id in `seeds`. To remove a video for good: delete it from `pool` in `data/vlogs.json` and from `seeds`.
+YouTube's feeds sometimes answer "busy"; the script retries, and a channel missed today is read again tomorrow.

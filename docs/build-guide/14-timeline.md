@@ -41,5 +41,7 @@
 | Dec 20 | « Nos entreprises » list under the business box, read from `data/entreprises.json` (empty for now: shows an invitation to be the first), with category buttons, phone, website and Facebook links |
 | Dec 20 | Blog: the sample post « le riz gras de Tantie Awa » replaced by a real riz gras recipe video (© Le bon mange burkinabé, YouTube player) |
 | Dec 20 | Blog: sample post « Vlog : notre Fête nationale 2026 à Houston » (no video) removed |
+| Dec 20 | Blog → Vlogs: « Vidéos du jour », 3 new videos a day per topic (Informatique, Cuisine, Philosophie, Figures historiques africaines, Géographie des États-Unis) chosen by the daily job from trusted channels; sample cuisine post removed |
+| Dec 20 | Blog → Archives tab: every document and photo put in `communiques/` or `archives/` is listed automatically (step 17) |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.

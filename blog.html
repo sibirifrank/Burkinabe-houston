@@ -90,6 +90,7 @@
       <button data-tab="music" data-i18n="tab.music">Musique</button>
       <button data-tab="article" data-i18n="tab.article">Articles</button>
       <button data-tab="news" data-i18n="tab.news">Actualités du Faso</button>
+      <button data-tab="archives" data-i18n="tab.archives">Archives</button>
     </div>
   </div>
 </section>
@@ -120,7 +121,17 @@
 
 <section class="blog-sec" id="posts-sec">
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:1.8rem">
+    <div class="vlogs" id="vlogs" hidden>
+      <div class="sec-head" style="margin-bottom:1.2rem">
+        <span class="kicker" data-i18n="vl.kicker">🎬 Chaque jour, de nouvelles vidéos</span>
+        <h2 data-i18n="vl.title">Vidéos du jour</h2>
+        <p data-i18n="vl.p">Une sélection quotidienne pour apprendre et se cultiver : informatique, cuisine, philosophie, grandes figures de l'histoire africaine et géographie des États-Unis.</p>
+      </div>
+      <div class="chips vl-chips" id="vlChips"></div>
+      <div class="vl-grid" id="vlGrid"></div>
+      <p class="disclaimer" data-i18n="vl.credit">Vidéos © leurs auteurs, lues avec le lecteur officiel de YouTube depuis leurs chaînes. Sélection mise à jour chaque jour.</p>
+    </div>
+    <div class="sec-head" id="postsHead" style="margin-bottom:1.8rem">
       <span class="kicker" data-i18n="ps.kicker">De la communauté</span>
       <h2 data-i18n="ps.title">Nos vlogs & articles</h2>
     </div>
@@ -158,6 +169,24 @@
     <p class="music-note" data-i18n="ms.note">Les clips sont lus depuis les chaînes YouTube officielles des artistes, avec le lecteur YouTube : les vues et les revenus restent aux artistes, qui conservent tous leurs droits. Abonnez-vous à leurs chaînes pour les soutenir !</p>
   </div>
 </section>
+
+<section class="blog-sec" id="archives-sec" hidden>
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:1.2rem">
+      <span class="kicker" data-i18n="ar.kicker">🗂️ Mémoire de l'association</span>
+      <h2 data-i18n="ar.title">Archives : documents et photos</h2>
+      <p data-i18n="ar.p">Tous les documents et photos publiés par l'ABH : communiqués, programmes, comptes rendus et souvenirs de nos événements.</p>
+    </div>
+    <div class="chips" id="arChips"></div>
+    <div id="arList"></div>
+  </div>
+</section>
+<dialog class="ar-lb" id="arLb" aria-label="Photo">
+  <button type="button" class="ar-x" id="arX">×</button>
+  <button type="button" class="ar-prev" id="arPrev">‹</button>
+  <figure><img id="arImg" alt=""><figcaption id="arCap"></figcaption></figure>
+  <button type="button" class="ar-next" id="arNext">›</button>
+</dialog>
 
 <section class="blog-sec" id="news-sec" style="background:var(--clay)">
   <div class="wrap">
@@ -204,7 +233,7 @@ window.I18N_EN = {
   "ns.disc":"Headlines automatically selected from the media outlets' public feeds, with a link to the original article: click to read it on the publisher's website. Articles belong to their publishers, who are solely responsible for them; they do not reflect the association's positions.",
   "ns.empty":"Headlines will appear here after the first daily update.",
   "ns.offline":"News could not be loaded. Please try again later.",
-  "p.read":"Read more →","p.soon":"Video coming soon","p.play":"Play video","p.video":"Vlog","p.article":"Article","p.none":"No posts yet."
+  "vl.kicker":"🎬 New videos every day","vl.title":"Videos of the day","vl.p":"A daily selection to learn and explore: technology, cooking, philosophy, great figures of African history and U.S. geography (videos mostly in French).","vl.credit":"Videos © their creators, played with YouTube's official player from their channels. Selection updated every day.","vl.all":"All topics","tab.archives":"Archives","ar.kicker":"🗂️ The association's memory","ar.title":"Archives: documents and photos","ar.p":"Every document and photo published by ABH: statements, programs, reports and memories of our events.","p.read":"Read more →","p.soon":"Video coming soon","p.play":"Play video","p.video":"Vlog","p.article":"Article","p.none":"No posts yet."
 };
 </script>
 <script src="js/site.js"></script>
@@ -348,18 +377,109 @@ fetch('data/rtb.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
 }).catch(() => renderJt());
 
 /* ---------- Tabs ---------- */
+/* ---------- Archives: documents and photos (data/archives.json, built from communiques/ and archives/) ---------- */
+const ar = { items: [], kind: 'all', photos: [], i: 0 };
+const arSize = (n) => n > 1e6 ? (n / 1e6).toFixed(1) + ' Mo' : Math.max(1, Math.round(n / 1e3)) + ' Ko';
+const arSafe = (f) => typeof f === 'string' && /^(communiques|archives)\/[\w.\/ -]+$/.test(f) && !f.includes('..');
+function arOpen(i){
+  ar.i = (i + ar.photos.length) % ar.photos.length;
+  const p = ar.photos[ar.i];
+  document.getElementById('arImg').src = encodeURI(p.file); document.getElementById('arImg').alt = pick(p, 'title');
+  document.getElementById('arCap').textContent = pick(p, 'title') + ' · ' + fmtDate(p.date);
+  const d = document.getElementById('arLb'); if (!d.open) (d.showModal ? d.showModal() : d.setAttribute('open', ''));
+}
+function renderArchives(){
+  const en = currentLang() === 'en';
+  const kinds = [['all', en ? 'All' : 'Tout'], ['document', en ? 'Documents' : 'Documents'], ['photo', en ? 'Photos' : 'Photos']];
+  document.getElementById('arChips').replaceChildren(...kinds.map(([k, l]) => el('button', {className: k === ar.kind ? 'on' : '', type:'button',
+    textContent: l + ' (' + ar.items.filter(i => k === 'all' || i.type === k).length + ')', onclick: () => { ar.kind = k; renderArchives(); }})));
+  const list = ar.items.filter(i => ar.kind === 'all' || i.type === ar.kind);
+  ar.photos = list.filter(i => i.type === 'photo');
+  const wrap = document.getElementById('arList');
+  if (!list.length){ wrap.replaceChildren(el('div', {className:'empty', textContent: en ? 'Nothing here yet.' : 'Rien pour le moment.'})); return; }
+  const years = [...new Set(list.map(i => (i.date || '').slice(0, 4)))];
+  wrap.replaceChildren(...years.flatMap(y => [
+    el('h3', {className:'ar-year', textContent: y || '—'}),
+    el('div', {className:'ar-grid'}, ...list.filter(i => (i.date || '').slice(0, 4) === y).map(i => {
+      if (i.type === 'photo'){
+        const b = el('button', {className:'ar-photo', type:'button', ariaLabel: (en ? 'View photo: ' : 'Voir la photo : ') + pick(i, 'title')},
+          el('img', {src: encodeURI(i.file), alt:'', loading:'lazy'}), el('span', {textContent: pick(i, 'title')}));
+        b.onclick = () => arOpen(ar.photos.indexOf(i));
+        return b;
+      }
+      const ext = (i.file.split('.').pop() || '').toUpperCase();
+      return el('a', {className:'ar-doc', href: encodeURI(i.file), target:'_blank', rel:'noopener'},
+        el('span', {className:'ar-ext', textContent: ext}),
+        el('span', {className:'ar-doc-txt'}, el('b', {textContent: pick(i, 'title')}),
+          el('small', {textContent: fmtDate(i.date) + (i.size ? ' · ' + arSize(i.size) : '')})),
+        el('span', {className:'ar-open', textContent: en ? 'Open ↗' : 'Ouvrir ↗'}));
+    }))]));
+}
+document.getElementById('arX').onclick = () => document.getElementById('arLb').close();
+document.getElementById('arPrev').onclick = () => arOpen(ar.i - 1);
+document.getElementById('arNext').onclick = () => arOpen(ar.i + 1);
+document.getElementById('arLb').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') arOpen(ar.i - 1); if (e.key === 'ArrowRight') arOpen(ar.i + 1); });
+document.getElementById('arLb').addEventListener('click', (e) => { if (e.target.id === 'arLb') e.target.close(); });
+fetch('data/archives.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
+  ar.items = (d.items || []).filter(i => arSafe(i.file) && (i.type === 'photo' || i.type === 'document'));
+  renderArchives();
+}).catch(() => renderArchives());
+document.addEventListener('langchange', () => renderArchives());
+
+/* ---------- Daily videos by topic (data/vlogs.json, refreshed every day) ---------- */
+const vl = { topics: [], pick: 'all' };
+function vlCard(v, topic){
+  const box = el('div', {className:'media'}, el('img', {src:`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, alt:'', loading:'lazy'}));
+  const btn = el('button', {className:'play', type:'button', ariaLabel: T('Lire la vidéo','p.play') + ' : ' + v.title});
+  btn.innerHTML = '<span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>';
+  btn.onclick = () => box.replaceChildren(el('iframe', {src:`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`, title: v.title,
+    allow:'accelerometer; autoplay; encrypted-media; picture-in-picture', allowFullscreen:true}));
+  box.append(btn);
+  const label = (topic.icon ? topic.icon + ' ' : '') + (currentLang() === 'en' ? topic.en : topic.fr);
+  const credit = el('a', {className:'vl-ch', href:`https://www.youtube.com/watch?v=${v.id}`, target:'_blank', rel:'noopener',
+    textContent: '© ' + (v.channel || 'YouTube') + (currentLang() === 'en' ? ' · Watch on YouTube ↗' : ' · Voir sur YouTube ↗')});
+  return el('article', {className:'post vl-card'}, box,
+    el('div', {className:'post-body'},
+      el('div', {className:'post-meta'}, el('span', {className:'pill video', textContent: label}),
+        v.isNew ? el('span', {className:'vl-new', textContent: currentLang() === 'en' ? 'New' : 'Nouveau'}) : null),
+      el('h3', {textContent: v.title}), credit));
+}
+function renderVlogs(){
+  const box = document.getElementById('vlogs');
+  const topics = vl.topics.filter(t => t.picks?.length);
+  box.hidden = !topics.length || !(tab === 'all' || tab === 'video');
+  if (!topics.length) return;
+  document.getElementById('vlChips').replaceChildren(...[{key:'all'}, ...topics].map(t => el('button', {
+    className: t.key === vl.pick ? 'on' : '', type:'button',
+    textContent: t.key === 'all' ? T('Tous les sujets','vl.all') : (t.icon ? t.icon + ' ' : '') + (currentLang() === 'en' ? t.en : t.fr),
+    onclick: () => { vl.pick = t.key; renderVlogs(); }})));
+  const shown = topics.filter(t => vl.pick === 'all' || t.key === vl.pick);
+  const cards = vl.pick === 'all' ? shown.flatMap(t => t.picks.slice(0, 1).map(v => vlCard(v, t))) : shown.flatMap(t => t.picks.map(v => vlCard(v, t)));
+  document.getElementById('vlGrid').replaceChildren(...cards);
+}
+fetch('data/vlogs.json', {cache:'no-cache'}).then(r => r.json()).then(d => {
+  vl.topics = (d.topics || []).map(t => ({...t, picks: (t.picks || []).filter(v => /^[\w-]{11}$/.test(v.id) && v.title)}));
+  renderVlogs();
+}).catch(() => {});
+document.addEventListener('langchange', () => renderVlogs());
+
 function applyTab(){
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.getElementById('news-sec').hidden = !(tab === 'all' || tab === 'news');
   document.getElementById('jt-sec').hidden = !(tab === 'all' || tab === 'jt');
   document.getElementById('posts-sec').hidden = !(tab === 'all' || tab === 'video' || tab === 'article');
   document.getElementById('music-sec').hidden = !(tab === 'all' || tab === 'music');
-  document.querySelectorAll('.post').forEach(c => c.hidden = !(tab === 'all' || tab === c.dataset.type));
+  document.getElementById('archives-sec').hidden = tab !== 'archives';
+  document.querySelectorAll('.post:not(.vl-card)').forEach(c => c.hidden = !(tab === 'all' || tab === c.dataset.type));
+  if (typeof renderVlogs === 'function') renderVlogs();
+  const anyPost = [...document.querySelectorAll('#posts .post')].some(c => !c.hidden);
+  document.getElementById('postsHead').hidden = !anyPost; document.getElementById('posts').hidden = !anyPost && tab === 'video';
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; applyTab(); });
 if (location.hash === '#actualites' || location.hash === '#news') tab = 'news';
 if (location.hash === '#musique' || location.hash === '#music') tab = 'music';
 if (location.hash === '#journal' || location.hash === '#rtb') tab = 'jt';
+if (location.hash === '#archives') tab = 'archives';
 
 document.addEventListener('langchange', () => { if (jt.items.length && !document.querySelector('#jtPlayer iframe')) renderJt(); else if (jt.items.length) { document.getElementById('jtBadge').textContent = jtLabel(jt.items[jt.i]); document.getElementById('jtTitle').textContent = jtWhen(jt.items[jt.i]); renderJtFilters(); renderJtList(); } renderPosts(); renderNews(); });
 

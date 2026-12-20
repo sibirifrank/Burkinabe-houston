@@ -2,17 +2,6 @@
   "_help": "Add new posts at the top. type is \"video\" or \"article\". For a video, upload it to YouTube and paste the ID (the part after watch?v=) in youtube. Leave youtube empty to show a 'coming soon' card. Use the _en fields for the English version (optional).",
   "posts": [
     {
-      "id": "recette-riz-gras",
-      "type": "video",
-      "date": "2026-12-20",
-      "youtube": "azq8dHFStHw",
-      "title": "En cuisine : le riz gras burkinabè",
-      "title_en": "In the kitchen: Burkinabè riz gras",
-      "summary": "La recette simple du riz gras, pas à pas. Vidéo © Le bon mange burkinabé, lue avec le lecteur officiel de YouTube depuis sa chaîne.",
-      "summary_en": "A simple riz gras recipe, step by step. Video © Le bon mange burkinabé, played with YouTube's official player from its channel.",
-      "author": "Le bon mange burkinabé (YouTube)"
-    },
-    {
       "id": "bienvenue-houston",
       "type": "article",
       "date": "2026-11-20",

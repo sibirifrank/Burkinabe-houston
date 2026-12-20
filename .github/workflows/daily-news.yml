@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch-*.mjs"
+      - "data/vlog-topics.json"
       - ".github/workflows/daily-news.yml"
 
 permissions:
@@ -31,6 +32,9 @@ jobs:
       - name: Fetch new music
         run: node scripts/fetch-music.mjs
         continue-on-error: true
+      - name: Pick the daily videos by topic
+        run: node scripts/fetch-vlogs.mjs
+        continue-on-error: true
       - name: Fetch Facebook photos
         run: node scripts/fetch-facebook.mjs
         continue-on-error: true
@@ -44,7 +48,7 @@ jobs:
         run: |
           git config user.name "news-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/news.json data/music.json data/facebook.json images/facebook data/presidence.json images/presidence
+          git add data/news.json data/music.json data/vlogs.json data/facebook.json images/facebook data/presidence.json images/presidence
           if git diff --cached --quiet; then
             echo "No new headlines."
           else
