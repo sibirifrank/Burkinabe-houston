@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T05:04:49.510Z",
+  "updated": "2026-12-20T16:11:07.576Z",
   "topics": [
     {
       "key": "informatique",
@@ -87,22 +87,22 @@
       "icon": "📜",
       "picks": [
         {
-          "id": "qY6FtuSXpEo",
-          "title": "Le libérateur des africains en Colombie | LES IMMORTELS par Princesse ASET",
+          "id": "fqi-ZTIKRCI",
+          "title": "Le premier inventeur noir breveté aux États-Unis. | LES IMMORTELS par Princesse ASET",
           "channel": "Alain Foka Officiel",
-          "published": "2026-12-13T17:00:14+00:00",
+          "published": "2026-12-20T10:00:35+00:00",
           "isNew": true
         },
         {
-          "id": "485hZsESo-c",
-          "title": "Nelson Mandela, une vie d'injustices - Les Odyssées",
-          "channel": "France Inter",
+          "id": "-DnOxmCgeUU",
+          "title": "Découvrez pourquoi Patrice Lumumba a été tué",
+          "channel": "BBC Afrique",
           "published": ""
         },
         {
-          "id": "3t8YLcg7Wps",
-          "title": "NZINGA, la reine qui a terrorisé le Portugal | Les Immortels",
-          "channel": "Alain Foka Officiel",
+          "id": "F25a9UOo4MQ",
+          "title": "Nelson Mandela I Quelle Histoire - TV5 Monde",
+          "channel": "Quelle Histoire",
           "published": ""
         }
       ]
@@ -622,6 +622,12 @@
       }
     ],
     "histoire": [
+      {
+        "id": "fqi-ZTIKRCI",
+        "title": "Le premier inventeur noir breveté aux États-Unis. | LES IMMORTELS par Princesse ASET",
+        "channel": "Alain Foka Officiel",
+        "published": "2026-12-20T10:00:35+00:00"
+      },
       {
         "id": "qY6FtuSXpEo",
         "title": "Le libérateur des africains en Colombie | LES IMMORTELS par Princesse ASET",
