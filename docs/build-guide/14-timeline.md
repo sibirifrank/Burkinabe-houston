@@ -40,5 +40,6 @@
 | Dec 20 | The $100 membership is now « Famille / Entreprise » (« Family / Business »): membership form, payment page and welcome email (value `family` unchanged) |
 | Dec 20 | « Nos entreprises » list under the business box, read from `data/entreprises.json` (empty for now: shows an invitation to be the first), with category buttons, phone, website and Facebook links |
 | Dec 20 | Blog: the sample post « le riz gras de Tantie Awa » replaced by a real riz gras recipe video (© Le bon mange burkinabé, YouTube player) |
+| Dec 20 | Blog: sample post « Vlog : notre Fête nationale 2026 à Houston » (no video) removed |
 
 The full list of changes is in the repository's history: GitHub → **Commits**.
