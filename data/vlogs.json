@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T16:11:07.576Z",
+  "updated": "2026-12-21T20:16:52.574Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "1HoU17dIEos",
-          "title": "J'ai infiltré les escrocs qui vous harcèlent au téléphone, et ils fabriquent des faux",
+          "id": "3z76VXVzcZ8",
+          "title": "Monitoring : comprendre l'essentiel en 5 minutes",
+          "channel": "Cookie connecté",
+          "published": "2026-04-19T16:48:45+00:00"
+        },
+        {
+          "id": "oOsl-Cgu34g",
+          "title": "En cherchant nos origines, on est remonté avant la Terre",
           "channel": "Micode",
-          "published": "2026-05-19T13:00:06+00:00"
+          "published": "2026-04-19T14:30:39+00:00"
         },
         {
-          "id": "q7y1JqERuQc",
-          "title": "Data Lake : comprendre l'essentiel en 3 minutes",
+          "id": "3B9EvxOkOGY",
+          "title": "Data Warehouse : comprendre l'essentiel en 4 minutes",
           "channel": "Cookie connecté",
-          "published": "2026-05-18T15:30:59+00:00"
-        },
-        {
-          "id": "HiCwEeGNDD0",
-          "title": "Cryptographie : comprendre l'essentiel en 9 minutes",
-          "channel": "Cookie connecté",
-          "published": "2026-04-26T13:00:33+00:00"
+          "published": "2026-01-22T09:45:25+00:00"
         }
       ]
     },
@@ -34,22 +34,22 @@
       "icon": "🍲",
       "picks": [
         {
-          "id": "azq8dHFStHw",
-          "title": "riz gras recette simple.",
+          "id": "F6pBsPIzpMw",
+          "title": "Croquettes sucrees Beignets africains  recette",
           "channel": "Le bon mange burkinabé",
-          "published": ""
+          "published": "2026-11-19T14:33:27+00:00"
         },
         {
-          "id": "GSowHOnPF_U",
-          "title": "Riz gras rapide ",
+          "id": "bcF94UVONpI",
+          "title": "Recette de gesiers.  de poulet aux legumes",
           "channel": "Le bon mange burkinabé",
-          "published": ""
+          "published": "2026-10-29T14:30:07+00:00"
         },
         {
-          "id": "5nbHxRW-wyo",
-          "title": "Riz gras aux légumes croquants 😋😋",
-          "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": ""
+          "id": "8ndE2v9Wt0o",
+          "title": "Gnon=gnonkon=gaonré =gonré =boules de feuilles d'haricot et cereale cuites a la vapeur",
+          "channel": "Le bon mange burkinabé",
+          "published": "2026-10-13T12:28:24+00:00"
         }
       ]
     },
@@ -67,16 +67,16 @@
           "isNew": true
         },
         {
-          "id": "fFyveQxiyEE",
-          "title": "Le plus sulfureux des philosophes | Epicure",
-          "channel": "Monsieur Phi",
-          "published": "2025-09-28T16:02:00+00:00"
+          "id": "XoZtVg9j6nA",
+          "title": "MICHEL CLOUSCARD - Comment le capitalisme nous manipule",
+          "channel": "Le Précepteur",
+          "published": "2026-12-16T16:00:36+00:00"
         },
         {
-          "id": "e5kDHL-nnh4",
-          "title": "Luc Julia au Sénat : autopsie d'un grand N'IMPORTE QUOI",
-          "channel": "Monsieur Phi",
-          "published": "2025-08-11T13:59:51+00:00"
+          "id": "6O6fpILrYNw",
+          "title": "LE SECTARISME, MALADIE INFANTILE DU MILITANTISME",
+          "channel": "Le Précepteur",
+          "published": "2026-12-04T16:00:16+00:00"
         }
       ]
     },
@@ -94,15 +94,15 @@
           "isNew": true
         },
         {
-          "id": "-DnOxmCgeUU",
-          "title": "Découvrez pourquoi Patrice Lumumba a été tué",
-          "channel": "BBC Afrique",
+          "id": "3t8YLcg7Wps",
+          "title": "NZINGA, la reine qui a terrorisé le Portugal | Les Immortels",
+          "channel": "Alain Foka Officiel",
           "published": ""
         },
         {
-          "id": "F25a9UOo4MQ",
-          "title": "Nelson Mandela I Quelle Histoire - TV5 Monde",
-          "channel": "Quelle Histoire",
+          "id": "5Yj618-O2Sw",
+          "title": "LUMUMBA : LA MÉMOIRE D'UN PÈRE",
+          "channel": "AJ+ français",
           "published": ""
         }
       ]
@@ -114,22 +114,22 @@
       "icon": "🗺️",
       "picks": [
         {
-          "id": "-_sIOI1YtyM",
-          "title": "15 faits géographiques incroyables sur les Etats-Unis !",
-          "channel": "César - Culture G",
+          "id": "FDlxncAhf6k",
+          "title": "Le Mississippi, de la source à la mer : le fleuve qui a coulé à l'envers",
+          "channel": " Géo Secrètes",
           "published": ""
         },
         {
-          "id": "BVBHlg8xDUA",
-          "title": "Les États-Unis d'Amérique - Résumé sur cartes",
-          "channel": "Histoire Géo",
+          "id": "Bp5Luxfp3T4",
+          "title": "TEXAS: The Geography That Defines America | Travel Documentary",
+          "channel": "Orion Hidden Planet 4K",
           "published": ""
         },
         {
-          "id": "tcwZS5XcSDA",
-          "title": "Comment le Texas est-il devenu un état si puissant ?",
-          "channel": "GeoStoryUSA",
-          "published": ""
+          "id": "ai7VnznVjk8",
+          "title": "Pourquoi le littoral de l’Alaska est-il si peu habité ?",
+          "channel": "Mappack FR",
+          "published": "2026-10-30T18:36:11+00:00"
         }
       ]
     }
