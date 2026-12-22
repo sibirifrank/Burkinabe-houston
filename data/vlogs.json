@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T20:16:52.574Z",
+  "updated": "2026-12-22T17:59:26.711Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "3z76VXVzcZ8",
-          "title": "Monitoring : comprendre l'essentiel en 5 minutes",
-          "channel": "Cookie connecté",
-          "published": "2026-04-19T16:48:45+00:00"
-        },
-        {
-          "id": "oOsl-Cgu34g",
-          "title": "En cherchant nos origines, on est remonté avant la Terre",
+          "id": "4xq6bVbS-Pw",
+          "title": "La Fabrique à Idiots : le vrai danger de l'IA",
           "channel": "Micode",
-          "published": "2026-04-19T14:30:39+00:00"
+          "published": "2026-01-15T13:00:20+00:00"
         },
         {
-          "id": "3B9EvxOkOGY",
-          "title": "Data Warehouse : comprendre l'essentiel en 4 minutes",
+          "id": "kISRpDfbS4Y",
+          "title": "LLM, RAG et IA agentique : comprendre l'évolution de l'IA",
           "channel": "Cookie connecté",
-          "published": "2026-01-22T09:45:25+00:00"
+          "published": "2025-12-22T15:58:23+00:00"
+        },
+        {
+          "id": "mKGFsDbvBsA",
+          "title": "Corruption : de la plus simple à la plus sophistiquée",
+          "channel": "Micode",
+          "published": "2025-12-20T15:57:51+00:00"
         }
       ]
     },
@@ -34,22 +34,22 @@
       "icon": "🍲",
       "picks": [
         {
-          "id": "F6pBsPIzpMw",
-          "title": "Croquettes sucrees Beignets africains  recette",
+          "id": "6RfS818-HNg",
+          "title": "La grande sauce🇧🇫 vegetables soup from burkina",
           "channel": "Le bon mange burkinabé",
-          "published": "2026-11-19T14:33:27+00:00"
+          "published": "2026-09-08T13:35:27+00:00"
         },
         {
-          "id": "bcF94UVONpI",
-          "title": "Recette de gesiers.  de poulet aux legumes",
+          "id": "UsL2UFJBxXc",
+          "title": "Spaghetti façon burkinabe",
           "channel": "Le bon mange burkinabé",
-          "published": "2026-10-29T14:30:07+00:00"
+          "published": "2026-09-03T13:26:40+00:00"
         },
         {
-          "id": "8ndE2v9Wt0o",
-          "title": "Gnon=gnonkon=gaonré =gonré =boules de feuilles d'haricot et cereale cuites a la vapeur",
+          "id": "IfEy0gNESwU",
+          "title": "Tripes de  boeuf cette maniere tres bonne",
           "channel": "Le bon mange burkinabé",
-          "published": "2026-10-13T12:28:24+00:00"
+          "published": "2026-08-25T13:28:02+00:00"
         }
       ]
     },
@@ -67,16 +67,16 @@
           "isNew": true
         },
         {
-          "id": "XoZtVg9j6nA",
-          "title": "MICHEL CLOUSCARD - Comment le capitalisme nous manipule",
-          "channel": "Le Précepteur",
-          "published": "2026-12-16T16:00:36+00:00"
+          "id": "PUxgpy81Cnc",
+          "title": "Généalogie des grands modèles de langage",
+          "channel": "Monsieur Phi",
+          "published": "2026-10-10T16:31:43+00:00"
         },
         {
-          "id": "6O6fpILrYNw",
-          "title": "LE SECTARISME, MALADIE INFANTILE DU MILITANTISME",
-          "channel": "Le Précepteur",
-          "published": "2026-12-04T16:00:16+00:00"
+          "id": "cHmLvkvLKKI",
+          "title": "Ce qu'on sait de la philosophie antique pourrait bientôt radicalement changer",
+          "channel": "Monsieur Phi",
+          "published": "2026-08-14T15:57:07+00:00"
         }
       ]
     },
@@ -94,15 +94,15 @@
           "isNew": true
         },
         {
-          "id": "3t8YLcg7Wps",
-          "title": "NZINGA, la reine qui a terrorisé le Portugal | Les Immortels",
+          "id": "qY6FtuSXpEo",
+          "title": "Le libérateur des africains en Colombie | LES IMMORTELS par Princesse ASET",
           "channel": "Alain Foka Officiel",
-          "published": ""
+          "published": "2026-12-13T17:00:14+00:00"
         },
         {
-          "id": "5Yj618-O2Sw",
-          "title": "LUMUMBA : LA MÉMOIRE D'UN PÈRE",
-          "channel": "AJ+ français",
+          "id": "IYk6sCMqlvQ",
+          "title": "L'histoire extraordinaire de Thomas Sankara (épisode 1/2)",
+          "channel": "Brut",
           "published": ""
         }
       ]
@@ -114,22 +114,22 @@
       "icon": "🗺️",
       "picks": [
         {
-          "id": "FDlxncAhf6k",
-          "title": "Le Mississippi, de la source à la mer : le fleuve qui a coulé à l'envers",
-          "channel": " Géo Secrètes",
-          "published": ""
-        },
-        {
-          "id": "Bp5Luxfp3T4",
-          "title": "TEXAS: The Geography That Defines America | Travel Documentary",
-          "channel": "Orion Hidden Planet 4K",
-          "published": ""
-        },
-        {
-          "id": "ai7VnznVjk8",
-          "title": "Pourquoi le littoral de l’Alaska est-il si peu habité ?",
+          "id": "JqdI91rWCFA",
+          "title": "Pourquoi ce désert est le plus grand atout des États-Unis",
           "channel": "Mappack FR",
-          "published": "2026-10-30T18:36:11+00:00"
+          "published": "2026-08-13T16:00:31+00:00"
+        },
+        {
+          "id": "-_sIOI1YtyM",
+          "title": "15 faits géographiques incroyables sur les Etats-Unis !",
+          "channel": "César - Culture G",
+          "published": ""
+        },
+        {
+          "id": "BVBHlg8xDUA",
+          "title": "Les États-Unis d'Amérique - Résumé sur cartes",
+          "channel": "Histoire Géo",
+          "published": ""
         }
       ]
     }
