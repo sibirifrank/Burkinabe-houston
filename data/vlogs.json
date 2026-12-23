@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T17:59:26.711Z",
+  "updated": "2026-12-23T17:55:11.619Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "4xq6bVbS-Pw",
-          "title": "La Fabrique à Idiots : le vrai danger de l'IA",
+          "id": "2wMxldl3Alk",
+          "title": "Le jour où la CIA a trahi la France",
           "channel": "Micode",
-          "published": "2026-01-15T13:00:20+00:00"
+          "published": "2025-11-26T17:51:32+00:00"
         },
         {
-          "id": "kISRpDfbS4Y",
-          "title": "LLM, RAG et IA agentique : comprendre l'évolution de l'IA",
+          "id": "c7eD7pOfWCo",
+          "title": "L'essentiel de Google Cloud : 40 services GCP à connaitre absolument!",
           "channel": "Cookie connecté",
-          "published": "2025-12-22T15:58:23+00:00"
+          "published": "2025-11-11T17:11:29+00:00"
         },
         {
-          "id": "mKGFsDbvBsA",
-          "title": "Corruption : de la plus simple à la plus sophistiquée",
-          "channel": "Micode",
-          "published": "2025-12-20T15:57:51+00:00"
+          "id": "JTmUUofSt7I",
+          "title": "Visitons un datacenter ensemble! - Infomaniak",
+          "channel": "Cookie connecté",
+          "published": "2025-09-21T13:57:15+00:00"
         }
       ]
     },
@@ -34,22 +34,22 @@
       "icon": "🍲",
       "picks": [
         {
-          "id": "6RfS818-HNg",
-          "title": "La grande sauce🇧🇫 vegetables soup from burkina",
-          "channel": "Le bon mange burkinabé",
-          "published": "2026-09-08T13:35:27+00:00"
+          "id": "VNCSbJw_b3M",
+          "title": "#Génereuses_Boullettes_de_viande😋😋👌🙏",
+          "channel": "Cuisine Burkinabè et D'Ailleurs",
+          "published": "2024-04-25T02:05:50+00:00"
         },
         {
-          "id": "UsL2UFJBxXc",
-          "title": "Spaghetti façon burkinabe",
-          "channel": "Le bon mange burkinabé",
-          "published": "2026-09-03T13:26:40+00:00"
+          "id": "Z1FX3siDX5k",
+          "title": "Plat très réconfortant à l’haricot vert,carottes et petits pois",
+          "channel": "Cuisine Burkinabè et D'Ailleurs",
+          "published": "2022-06-07T10:00:19+00:00"
         },
         {
-          "id": "IfEy0gNESwU",
-          "title": "Tripes de  boeuf cette maniere tres bonne",
-          "channel": "Le bon mange burkinabé",
-          "published": "2026-08-25T13:28:02+00:00"
+          "id": "O5jMF2fSsso",
+          "title": "Savoureux jus de manioc",
+          "channel": "Cuisine Burkinabè et D'Ailleurs",
+          "published": "2022-06-02T09:25:01+00:00"
         }
       ]
     },
@@ -67,16 +67,16 @@
           "isNew": true
         },
         {
-          "id": "PUxgpy81Cnc",
-          "title": "Généalogie des grands modèles de langage",
+          "id": "7-Fo1OpOljQ",
+          "title": "Les derniers jours de Giordano Bruno",
           "channel": "Monsieur Phi",
-          "published": "2026-10-10T16:31:43+00:00"
+          "published": "2026-05-06T15:48:01+00:00"
         },
         {
-          "id": "cHmLvkvLKKI",
-          "title": "Ce qu'on sait de la philosophie antique pourrait bientôt radicalement changer",
+          "id": "dvcsvd-wNfE",
+          "title": "La vie extraordinaire de Giordano Bruno",
           "channel": "Monsieur Phi",
-          "published": "2026-08-14T15:57:07+00:00"
+          "published": "2026-04-23T16:26:02+00:00"
         }
       ]
     },
@@ -94,15 +94,15 @@
           "isNew": true
         },
         {
-          "id": "qY6FtuSXpEo",
-          "title": "Le libérateur des africains en Colombie | LES IMMORTELS par Princesse ASET",
-          "channel": "Alain Foka Officiel",
-          "published": "2026-12-13T17:00:14+00:00"
+          "id": "kqctc2gV6Hk",
+          "title": "L'histoire de Mansa Moussa",
+          "channel": "Histoire Géo",
+          "published": ""
         },
         {
-          "id": "IYk6sCMqlvQ",
-          "title": "L'histoire extraordinaire de Thomas Sankara (épisode 1/2)",
-          "channel": "Brut",
+          "id": "sfNAYw4dcH0",
+          "title": "L'empire AFRICAIN le plus puissant de l'Histoire",
+          "channel": "César - Culture G",
           "published": ""
         }
       ]
@@ -114,21 +114,21 @@
       "icon": "🗺️",
       "picks": [
         {
-          "id": "JqdI91rWCFA",
-          "title": "Pourquoi ce désert est le plus grand atout des États-Unis",
-          "channel": "Mappack FR",
-          "published": "2026-08-13T16:00:31+00:00"
-        },
-        {
-          "id": "-_sIOI1YtyM",
-          "title": "15 faits géographiques incroyables sur les Etats-Unis !",
-          "channel": "César - Culture G",
+          "id": "tcwZS5XcSDA",
+          "title": "Comment le Texas est-il devenu un état si puissant ?",
+          "channel": "GeoStoryUSA",
           "published": ""
         },
         {
-          "id": "BVBHlg8xDUA",
-          "title": "Les États-Unis d'Amérique - Résumé sur cartes",
-          "channel": "Histoire Géo",
+          "id": "FDlxncAhf6k",
+          "title": "Le Mississippi, de la source à la mer : le fleuve qui a coulé à l'envers",
+          "channel": " Géo Secrètes",
+          "published": ""
+        },
+        {
+          "id": "Bp5Luxfp3T4",
+          "title": "TEXAS: The Geography That Defines America | Travel Documentary",
+          "channel": "Orion Hidden Planet 4K",
           "published": ""
         }
       ]
