@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:55:11.619Z",
+  "updated": "2026-12-24T17:47:03.061Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "2wMxldl3Alk",
-          "title": "Le jour où la CIA a trahi la France",
-          "channel": "Micode",
-          "published": "2025-11-26T17:51:32+00:00"
+          "id": "aKDkPgFv7Lg",
+          "title": "La directive NIS2 expliquée en emojis",
+          "channel": "Cookie connecté",
+          "published": "2025-09-02T20:16:49+00:00"
         },
         {
-          "id": "c7eD7pOfWCo",
-          "title": "L'essentiel de Google Cloud : 40 services GCP à connaitre absolument!",
-          "channel": "Cookie connecté",
-          "published": "2025-11-11T17:11:29+00:00"
+          "id": "-RZ42Cb2h-g",
+          "title": "La trouvaille inquiétante d'un crypto-bro dans son Ledger",
+          "channel": "Underscore_",
+          "published": "2026-12-08T16:00:23+00:00"
         },
         {
-          "id": "JTmUUofSt7I",
-          "title": "Visitons un datacenter ensemble! - Infomaniak",
+          "id": "DeUJltBK0f4",
+          "title": "Bases de données vectorielles : Pourquoi elles sont indispensables à l'IA moderne?",
           "channel": "Cookie connecté",
-          "published": "2025-09-21T13:57:15+00:00"
+          "published": "2026-12-06T14:00:04+00:00"
         }
       ]
     },
@@ -34,22 +34,22 @@
       "icon": "🍲",
       "picks": [
         {
-          "id": "VNCSbJw_b3M",
-          "title": "#Génereuses_Boullettes_de_viande😋😋👌🙏",
+          "id": "nX3KUFSP7Jg",
+          "title": "Jus de curcuma à l’ananas",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2024-04-25T02:05:50+00:00"
+          "published": "2022-05-26T06:00:21+00:00"
         },
         {
-          "id": "Z1FX3siDX5k",
-          "title": "Plat très réconfortant à l’haricot vert,carottes et petits pois",
+          "id": "kX_jH0x1WR8",
+          "title": "Délicieux Jus dé Bissap à l’ananas et gingembre",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-06-07T10:00:19+00:00"
+          "published": "2022-05-23T01:00:13+00:00"
         },
         {
-          "id": "O5jMF2fSsso",
-          "title": "Savoureux jus de manioc",
+          "id": "qTJZrfP1sXE",
+          "title": "Smoothie à la fraise très facile à réaliser @CuisineBurkinabèetDAilleurs",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-06-02T09:25:01+00:00"
+          "published": "2022-05-18T09:00:25+00:00"
         }
       ]
     },
@@ -67,16 +67,16 @@
           "isNew": true
         },
         {
-          "id": "7-Fo1OpOljQ",
-          "title": "Les derniers jours de Giordano Bruno",
+          "id": "I8MluAD8QfM",
+          "title": "Je n'arrête pas YouTube",
           "channel": "Monsieur Phi",
-          "published": "2026-05-06T15:48:01+00:00"
+          "published": "2026-04-03T15:12:05+00:00"
         },
         {
-          "id": "dvcsvd-wNfE",
-          "title": "La vie extraordinaire de Giordano Bruno",
+          "id": "_P7v2OJgYnU",
+          "title": "Duel épique de philosophie médiévale",
           "channel": "Monsieur Phi",
-          "published": "2026-04-23T16:26:02+00:00"
+          "published": "2026-03-27T15:50:05+00:00"
         }
       ]
     },
@@ -94,15 +94,15 @@
           "isNew": true
         },
         {
-          "id": "kqctc2gV6Hk",
-          "title": "L'histoire de Mansa Moussa",
-          "channel": "Histoire Géo",
+          "id": "dvjwyb8t7wY",
+          "title": "Princesse Yennenga, Mere fondatrice du Royaume Mossi -MYTHES & LEGENDES D'AFRIQUE",
+          "channel": "Tales of the Motherland",
           "published": ""
         },
         {
-          "id": "sfNAYw4dcH0",
-          "title": "L'empire AFRICAIN le plus puissant de l'Histoire",
-          "channel": "César - Culture G",
+          "id": "-DnOxmCgeUU",
+          "title": "Découvrez pourquoi Patrice Lumumba a été tué",
+          "channel": "BBC Afrique",
           "published": ""
         }
       ]
@@ -114,21 +114,21 @@
       "icon": "🗺️",
       "picks": [
         {
-          "id": "tcwZS5XcSDA",
-          "title": "Comment le Texas est-il devenu un état si puissant ?",
-          "channel": "GeoStoryUSA",
-          "published": ""
+          "id": "ai7VnznVjk8",
+          "title": "Pourquoi le littoral de l’Alaska est-il si peu habité ?",
+          "channel": "Mappack FR",
+          "published": "2026-10-30T18:36:11+00:00"
         },
         {
-          "id": "FDlxncAhf6k",
-          "title": "Le Mississippi, de la source à la mer : le fleuve qui a coulé à l'envers",
-          "channel": " Géo Secrètes",
-          "published": ""
+          "id": "JqdI91rWCFA",
+          "title": "Pourquoi ce désert est le plus grand atout des États-Unis",
+          "channel": "Mappack FR",
+          "published": "2026-08-13T16:00:31+00:00"
         },
         {
-          "id": "Bp5Luxfp3T4",
-          "title": "TEXAS: The Geography That Defines America | Travel Documentary",
-          "channel": "Orion Hidden Planet 4K",
+          "id": "-_sIOI1YtyM",
+          "title": "15 faits géographiques incroyables sur les Etats-Unis !",
+          "channel": "César - Culture G",
           "published": ""
         }
       ]
