@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T17:47:03.061Z",
+  "updated": "2026-12-25T17:48:40.462Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "aKDkPgFv7Lg",
-          "title": "La directive NIS2 expliquée en emojis",
-          "channel": "Cookie connecté",
-          "published": "2025-09-02T20:16:49+00:00"
-        },
-        {
-          "id": "-RZ42Cb2h-g",
-          "title": "La trouvaille inquiétante d'un crypto-bro dans son Ledger",
+          "id": "7Jk8FFFqLW0",
+          "title": "Cette limite physique va faire tomber Nvidia",
           "channel": "Underscore_",
-          "published": "2026-12-08T16:00:23+00:00"
+          "published": "2026-11-20T16:11:01+00:00"
         },
         {
-          "id": "DeUJltBK0f4",
-          "title": "Bases de données vectorielles : Pourquoi elles sont indispensables à l'IA moderne?",
+          "id": "D-NRC_wnJbc",
+          "title": "Ce que sa machine voit dans une photo (et pas vous)",
+          "channel": "Underscore_",
+          "published": "2026-11-17T16:36:59+00:00"
+        },
+        {
+          "id": "5WG377R4fSw",
+          "title": "Conteneurisation : comprendre l'essentiel en 4 minutes",
           "channel": "Cookie connecté",
-          "published": "2026-12-06T14:00:04+00:00"
+          "published": "2026-11-15T14:22:31+00:00"
         }
       ]
     },
@@ -34,22 +34,22 @@
       "icon": "🍲",
       "picks": [
         {
-          "id": "nX3KUFSP7Jg",
-          "title": "Jus de curcuma à l’ananas",
+          "id": "qJF51pbH8i0",
+          "title": "Poisson grillé au four au goût extra de @CuisineBurkinabèetDAilleurs",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-05-26T06:00:21+00:00"
+          "published": "2022-05-16T09:00:32+00:00"
         },
         {
-          "id": "kX_jH0x1WR8",
-          "title": "Délicieux Jus dé Bissap à l’ananas et gingembre",
+          "id": "q_GHFn0EmF4",
+          "title": "Une belle marinade maison",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-05-23T01:00:13+00:00"
+          "published": "2022-05-14T09:00:33+00:00"
         },
         {
-          "id": "qTJZrfP1sXE",
-          "title": "Smoothie à la fraise très facile à réaliser @CuisineBurkinabèetDAilleurs",
+          "id": "4yajgpUvBxU",
+          "title": "Un bon, juteux et croustillant poulet à la @CuisineBurkinabèetDAilleurs",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-05-18T09:00:25+00:00"
+          "published": "2022-05-12T09:00:02+00:00"
         }
       ]
     },
@@ -60,23 +60,23 @@
       "icon": "🤔",
       "picks": [
         {
-          "id": "eDpBeo5D7mA",
-          "title": "HUBRIS - Le fantasme de toute-puissance",
+          "id": "DI1GRr_luwI",
+          "title": "4H DE PLATON",
           "channel": "Le Précepteur",
-          "published": "2026-12-18T16:00:34+00:00",
+          "published": "2026-12-25T16:00:13+00:00",
           "isNew": true
         },
         {
-          "id": "I8MluAD8QfM",
-          "title": "Je n'arrête pas YouTube",
+          "id": "nqFlQJI6OrE",
+          "title": "L'autonomie des IA expliquée aux humains",
           "channel": "Monsieur Phi",
-          "published": "2026-04-03T15:12:05+00:00"
+          "published": "2025-11-15T12:25:21+00:00"
         },
         {
-          "id": "_P7v2OJgYnU",
-          "title": "Duel épique de philosophie médiévale",
+          "id": "fFyveQxiyEE",
+          "title": "Le plus sulfureux des philosophes | Epicure",
           "channel": "Monsieur Phi",
-          "published": "2026-03-27T15:50:05+00:00"
+          "published": "2025-09-28T16:02:00+00:00"
         }
       ]
     },
@@ -94,15 +94,15 @@
           "isNew": true
         },
         {
-          "id": "dvjwyb8t7wY",
-          "title": "Princesse Yennenga, Mere fondatrice du Royaume Mossi -MYTHES & LEGENDES D'AFRIQUE",
-          "channel": "Tales of the Motherland",
+          "id": "485hZsESo-c",
+          "title": "Nelson Mandela, une vie d'injustices - Les Odyssées",
+          "channel": "France Inter",
           "published": ""
         },
         {
-          "id": "-DnOxmCgeUU",
-          "title": "Découvrez pourquoi Patrice Lumumba a été tué",
-          "channel": "BBC Afrique",
+          "id": "3t8YLcg7Wps",
+          "title": "NZINGA, la reine qui a terrorisé le Portugal | Les Immortels",
+          "channel": "Alain Foka Officiel",
           "published": ""
         }
       ]
@@ -114,21 +114,21 @@
       "icon": "🗺️",
       "picks": [
         {
-          "id": "ai7VnznVjk8",
-          "title": "Pourquoi le littoral de l’Alaska est-il si peu habité ?",
-          "channel": "Mappack FR",
-          "published": "2026-10-30T18:36:11+00:00"
+          "id": "BVBHlg8xDUA",
+          "title": "Les États-Unis d'Amérique - Résumé sur cartes",
+          "channel": "Histoire Géo",
+          "published": ""
         },
         {
-          "id": "JqdI91rWCFA",
-          "title": "Pourquoi ce désert est le plus grand atout des États-Unis",
-          "channel": "Mappack FR",
-          "published": "2026-08-13T16:00:31+00:00"
+          "id": "tcwZS5XcSDA",
+          "title": "Comment le Texas est-il devenu un état si puissant ?",
+          "channel": "GeoStoryUSA",
+          "published": ""
         },
         {
-          "id": "-_sIOI1YtyM",
-          "title": "15 faits géographiques incroyables sur les Etats-Unis !",
-          "channel": "César - Culture G",
+          "id": "FDlxncAhf6k",
+          "title": "Le Mississippi, de la source à la mer : le fleuve qui a coulé à l'envers",
+          "channel": " Géo Secrètes",
           "published": ""
         }
       ]
@@ -512,6 +512,18 @@
       }
     ],
     "philosophie": [
+      {
+        "id": "DI1GRr_luwI",
+        "title": "4H DE PLATON",
+        "channel": "Le Précepteur",
+        "published": "2026-12-25T16:00:13+00:00"
+      },
+      {
+        "id": "-95fdopZ9sQ",
+        "title": "Why ROCKY still makes grown men cry",
+        "channel": "Le Précepteur",
+        "published": "2026-12-24T23:45:19+00:00"
+      },
       {
         "id": "eDpBeo5D7mA",
         "title": "HUBRIS - Le fantasme de toute-puissance",
