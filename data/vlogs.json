@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T16:52:51.125Z",
+  "updated": "2026-12-27T17:24:17.996Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "x8csw1oU7nk",
-          "title": "Le livre qu'on ne pouvait pas ouvrir",
-          "channel": "Micode",
-          "published": "2026-11-12T19:52:30+00:00"
+          "id": "XZDaI0YOaCM",
+          "title": "IA, Machine Learning & LLM expliqués en 8 minutes",
+          "channel": "Cookie connecté",
+          "published": "2026-10-18T13:00:02+00:00"
         },
         {
-          "id": "TMRT1mObK8U",
-          "title": "Polymarket : il traque les parieurs qui ne perdent jamais (tout est sur la blockchain)",
+          "id": "_FGfw1Co36A",
+          "title": "Pourquoi les dernières adresses IP s'arrachent à prix d'or ?",
           "channel": "Underscore_",
-          "published": "2026-11-05T14:45:58+00:00"
+          "published": "2026-10-14T15:00:10+00:00"
         },
         {
-          "id": "nj02jmGlZwc",
-          "title": "Moshi : pourquoi les géants de la tech s'appuie sur cette IA parisienne",
-          "channel": "Underscore_",
-          "published": "2026-11-02T14:38:22+00:00"
+          "id": "Q86la2sHlYo",
+          "title": "Elasticsearch : comprendre l'essentiel en 4 minutes",
+          "channel": "Cookie connecté",
+          "published": "2026-09-29T16:13:55+00:00"
         }
       ]
     },
@@ -34,22 +34,22 @@
       "icon": "🍲",
       "picks": [
         {
-          "id": "kiJli4ehKfo",
-          "title": "Pommes de terre juteuses aux carottes et petit pois",
+          "id": "cA4CXgdsR7o",
+          "title": "Belle recette de vermicelles à la sauce yassa et pilons de poulet",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-05-09T06:00:08+00:00"
+          "published": "2022-04-21T06:00:14+00:00"
         },
         {
-          "id": "RmmhtXoTjXo",
-          "title": "Pommes de terre très juteuses aux carottes et petit pois",
+          "id": "8-0-VRoCPqg",
+          "title": "Jus d’orchata aux dattes,noix de coco et gingembre frais",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-05-09T06:00:05+00:00"
+          "published": "2022-04-18T06:00:01+00:00"
         },
         {
-          "id": "cmPtAdwoqS8",
-          "title": "Délicieux jus de curcuma au gingembre,dattes,orange et citron",
+          "id": "JCtqtMDL6LA",
+          "title": "Riz gras au poisson au soumbala",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-05-04T22:03:32+00:00"
+          "published": "2022-04-14T06:00:07+00:00"
         }
       ]
     },
@@ -67,16 +67,16 @@
           "isNew": true
         },
         {
-          "id": "AwUpxjODogQ",
-          "title": "Comment parler intelligemment d'intelligence ?",
-          "channel": "Monsieur Phi",
-          "published": "2025-07-05T12:19:48+00:00"
+          "id": "eDpBeo5D7mA",
+          "title": "HUBRIS - Le fantasme de toute-puissance",
+          "channel": "Le Précepteur",
+          "published": "2026-12-18T16:00:34+00:00"
         },
         {
-          "id": "-95fdopZ9sQ",
-          "title": "Why ROCKY still makes grown men cry",
+          "id": "XoZtVg9j6nA",
+          "title": "MICHEL CLOUSCARD - Comment le capitalisme nous manipule",
           "channel": "Le Précepteur",
-          "published": "2026-12-24T23:45:19+00:00"
+          "published": "2026-12-16T16:00:36+00:00"
         }
       ]
     },
@@ -87,10 +87,10 @@
       "icon": "📜",
       "picks": [
         {
-          "id": "1GZkrV1irWQ",
-          "title": "Combien coûte Noël à l’Afrique ? | TOUR D’AFRIQUE par Alain Foka",
+          "id": "oXTQnVxb7QE",
+          "title": "Le frigo zéro électricité créé par un Africain | LES IMMORTELS par Princesse ASET",
           "channel": "Alain Foka Officiel",
-          "published": "2026-12-25T18:31:40+00:00",
+          "published": "2026-12-27T10:00:04+00:00",
           "isNew": true
         },
         {
@@ -114,22 +114,22 @@
       "icon": "🗺️",
       "picks": [
         {
-          "id": "Bp5Luxfp3T4",
-          "title": "TEXAS: The Geography That Defines America | Travel Documentary",
-          "channel": "Orion Hidden Planet 4K",
+          "id": "-_sIOI1YtyM",
+          "title": "15 faits géographiques incroyables sur les Etats-Unis !",
+          "channel": "César - Culture G",
           "published": ""
         },
         {
-          "id": "ai7VnznVjk8",
-          "title": "Pourquoi le littoral de l’Alaska est-il si peu habité ?",
-          "channel": "Mappack FR",
-          "published": "2026-10-30T18:36:11+00:00"
+          "id": "BVBHlg8xDUA",
+          "title": "Les États-Unis d'Amérique - Résumé sur cartes",
+          "channel": "Histoire Géo",
+          "published": ""
         },
         {
-          "id": "JqdI91rWCFA",
-          "title": "Pourquoi ce désert est le plus grand atout des États-Unis",
-          "channel": "Mappack FR",
-          "published": "2026-08-13T16:00:31+00:00"
+          "id": "tcwZS5XcSDA",
+          "title": "Comment le Texas est-il devenu un état si puissant ?",
+          "channel": "GeoStoryUSA",
+          "published": ""
         }
       ]
     }
@@ -634,6 +634,12 @@
       }
     ],
     "histoire": [
+      {
+        "id": "oXTQnVxb7QE",
+        "title": "Le frigo zéro électricité créé par un Africain | LES IMMORTELS par Princesse ASET",
+        "channel": "Alain Foka Officiel",
+        "published": "2026-12-27T10:00:04+00:00"
+      },
       {
         "id": "1GZkrV1irWQ",
         "title": "Combien coûte Noël à l’Afrique ? | TOUR D’AFRIQUE par Alain Foka",
