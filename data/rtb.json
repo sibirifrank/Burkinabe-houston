@@ -1,7 +1,21 @@
 {
-  "updated": "2026-12-31T00:03:36.678Z",
+  "updated": "2026-12-31T22:14:49.630Z",
   "channel": "https://www.youtube.com/channel/UCZl9utbYlPMssMhgrGUqXZA",
   "items": [
+    {
+      "id": "JYyhmC4Q5nM",
+      "title": "RTB - JT de 20H du 31 décembre 2026",
+      "edition": "20H",
+      "aired": "2026-12-31T20:00:00.000Z",
+      "date": "2026-12-31T21:20:37.000Z"
+    },
+    {
+      "id": "p516ZPLlFW0",
+      "title": "RTB - JT de 19H du 31 décembre 2026",
+      "edition": "19H",
+      "aired": "2026-12-31T19:00:00.000Z",
+      "date": "2026-12-31T19:39:48.000Z"
+    },
     {
       "id": "bNEgCyCOM3c",
       "title": "RTB - JT de 20H du 30 décembre 2026",
