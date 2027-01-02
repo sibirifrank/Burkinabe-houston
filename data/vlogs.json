@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T18:53:14.890Z",
+  "updated": "2027-01-02T17:26:45.024Z",
   "topics": [
     {
       "key": "informatique",
@@ -8,22 +8,22 @@
       "icon": "💻",
       "picks": [
         {
-          "id": "V9X6IcxHSYk",
-          "title": "Data Lakehouse : comprendre l'essentiel en 5 minutes",
+          "id": "q7y1JqERuQc",
+          "title": "Data Lake : comprendre l'essentiel en 3 minutes",
           "channel": "Cookie connecté",
-          "published": "2026-06-01T15:17:42+00:00"
+          "published": "2026-05-18T15:30:59+00:00"
         },
         {
-          "id": "gtIwKyWDtj8",
-          "title": "Cette pénurie de RAM arrange beaucoup trop de monde (et les usines tournent à plein)",
-          "channel": "Underscore_",
-          "published": "2026-05-26T12:00:06+00:00"
+          "id": "HiCwEeGNDD0",
+          "title": "Cryptographie : comprendre l'essentiel en 9 minutes",
+          "channel": "Cookie connecté",
+          "published": "2026-04-26T13:00:33+00:00"
         },
         {
-          "id": "1HoU17dIEos",
-          "title": "J'ai infiltré les escrocs qui vous harcèlent au téléphone, et ils fabriquent des faux",
-          "channel": "Micode",
-          "published": "2026-05-19T13:00:06+00:00"
+          "id": "3z76VXVzcZ8",
+          "title": "Monitoring : comprendre l'essentiel en 5 minutes",
+          "channel": "Cookie connecté",
+          "published": "2026-04-19T16:48:45+00:00"
         }
       ]
     },
@@ -41,16 +41,16 @@
           "isNew": true
         },
         {
-          "id": "VNCSbJw_b3M",
-          "title": "#Génereuses_Boullettes_de_viande😋😋👌🙏",
+          "id": "nX3KUFSP7Jg",
+          "title": "Jus de curcuma à l’ananas",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2024-04-25T02:05:50+00:00"
+          "published": "2022-05-26T06:00:21+00:00"
         },
         {
-          "id": "Z1FX3siDX5k",
-          "title": "Plat très réconfortant à l’haricot vert,carottes et petits pois",
+          "id": "kX_jH0x1WR8",
+          "title": "Délicieux Jus dé Bissap à l’ananas et gingembre",
           "channel": "Cuisine Burkinabè et D'Ailleurs",
-          "published": "2022-06-07T10:00:19+00:00"
+          "published": "2022-05-23T01:00:13+00:00"
         }
       ]
     },
@@ -68,16 +68,16 @@
           "isNew": true
         },
         {
-          "id": "dvcsvd-wNfE",
-          "title": "La vie extraordinaire de Giordano Bruno",
+          "id": "_P7v2OJgYnU",
+          "title": "Duel épique de philosophie médiévale",
           "channel": "Monsieur Phi",
-          "published": "2026-04-23T16:26:02+00:00"
+          "published": "2026-03-27T15:50:05+00:00"
         },
         {
-          "id": "JBaBAg4ny6U",
-          "title": "Il faut qu'on parle de Claude Mythos",
+          "id": "u7SCxlg26Pc",
+          "title": "Le plus gros projet de ma chaîne !",
           "channel": "Monsieur Phi",
-          "published": "2026-04-11T15:29:10+00:00"
+          "published": "2026-03-20T15:29:12+00:00"
         }
       ]
     },
@@ -95,16 +95,16 @@
           "isNew": true
         },
         {
-          "id": "485hZsESo-c",
-          "title": "Nelson Mandela, une vie d'injustices - Les Odyssées",
-          "channel": "France Inter",
-          "published": ""
+          "id": "CysPsYXg93s",
+          "title": "La résistance africaine à Cuba | REPORTAGE par Princesse ASET",
+          "channel": "Alain Foka Officiel",
+          "published": "2026-12-31T14:34:54+00:00"
         },
         {
-          "id": "3t8YLcg7Wps",
-          "title": "NZINGA, la reine qui a terrorisé le Portugal | Les Immortels",
+          "id": "oXTQnVxb7QE",
+          "title": "Le frigo zéro électricité créé par un Africain | LES IMMORTELS par Princesse ASET",
           "channel": "Alain Foka Officiel",
-          "published": ""
+          "published": "2026-12-27T10:00:04+00:00"
         }
       ]
     },
@@ -115,22 +115,22 @@
       "icon": "🗺️",
       "picks": [
         {
-          "id": "BVBHlg8xDUA",
-          "title": "Les États-Unis d'Amérique - Résumé sur cartes",
-          "channel": "Histoire Géo",
+          "id": "Bp5Luxfp3T4",
+          "title": "TEXAS: The Geography That Defines America | Travel Documentary",
+          "channel": "Orion Hidden Planet 4K",
           "published": ""
         },
         {
-          "id": "tcwZS5XcSDA",
-          "title": "Comment le Texas est-il devenu un état si puissant ?",
-          "channel": "GeoStoryUSA",
-          "published": ""
+          "id": "ai7VnznVjk8",
+          "title": "Pourquoi le littoral de l’Alaska est-il si peu habité ?",
+          "channel": "Mappack FR",
+          "published": "2026-10-30T18:36:11+00:00"
         },
         {
-          "id": "FDlxncAhf6k",
-          "title": "Le Mississippi, de la source à la mer : le fleuve qui a coulé à l'envers",
-          "channel": " Géo Secrètes",
-          "published": ""
+          "id": "JqdI91rWCFA",
+          "title": "Pourquoi ce désert est le plus grand atout des États-Unis",
+          "channel": "Mappack FR",
+          "published": "2026-08-13T16:00:31+00:00"
         }
       ]
     }
